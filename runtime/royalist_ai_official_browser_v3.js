@@ -2911,7 +2911,41 @@ function britishPlan(m,c){
  return finalize(rows,m,c,BRITISH);
 }
 function plan(m,c,faction){return faction===PATRIOT?patriotPlan(m,c):britishPlan(m,c);}
-function execute(m,c,faction){let state=m;const results=[];for(const step of plan(state,c,faction)){try{if(step.target)globalThis.__pendingPoliticalProposalTarget=step.target;const out=P.submitProposal(state,c,faction,step.id,config);state=out.state;results.push(out.result);}catch(error){if(!['POLITICAL_PROPOSAL_LIMIT_REACHED','POLITICAL_PROPOSAL_ALREADY_USED','STATE_VOTES_INSUFFICIENT','NATIONAL_BUDGET_INSUFFICIENT','DISPATCH_CANDIDATE_EMPTY','PROPOSAL_TARGET_REQUIRED','THEATER_COMMANDER_LIMIT','COMMANDER_NOT_ELIGIBLE'].includes(error.message))throw error;}finally{globalThis.__pendingPoliticalProposalTarget=null;}}return{state,results};}
+function execute(m,c,faction){
+ let state=m;const results=[];
+ const initialCash=Number(state.factions?.[faction]?.treasury)||0;
+ const steps=plan(state,c,faction);
+ const recoverableErrors=['POLITICAL_PROPOSAL_LIMIT_REACHED','POLITICAL_PROPOSAL_ALREADY_USED','STATE_VOTES_INSUFFICIENT','NATIONAL_BUDGET_INSUFFICIENT','DISPATCH_CANDIDATE_EMPTY','PROPOSAL_TARGET_REQUIRED','THEATER_COMMANDER_LIMIT','COMMANDER_NOT_ELIGIBLE'];
+ for(const step of steps){
+  try{
+   if(step.target)globalThis.__pendingPoliticalProposalTarget=step.target;
+   const out=P.submitProposal(state,c,faction,step.id,config);
+   state=out.state;results.push(out.result);
+  }catch(error){if(!recoverableErrors.includes(error.message))throw error;}
+  finally{globalThis.__pendingPoliticalProposalTarget=null;}
+ }
+ // Council emergency budget fallback: use only a genuinely vacant third slot;
+ // never discard a commander, diplomatic, or military-aid motion to fund it.
+ if(faction==='BRITISH'&&initialCash<500&&results.some(r=>r.proposal_id?.includes('_BUDGET_')&&!r.approved)&&!results.some(r=>r.proposal_id?.includes('_BUDGET_')&&r.approved)){
+  const count=Number(state.political_phase?.proposal_count?.[faction])||0;
+  const limit=Number(config.proposal_limit_per_political_phase)||3;
+  if(count<limit){
+   const votes=P.voteTally(c,config)[faction];
+   const used=state.political_phase?.proposal_ids_used?.[faction]||[];
+   for(const id of ['BRI_BUDGET_STANDARD','BRI_BUDGET_SMALL']){
+    const proposal=P.proposalById(faction,id,config);
+    if(!proposal||used.includes(id)||votes<proposal.required_votes||!P.proposalAffordability(state,faction,proposal,config).affordable)continue;
+    try{
+     const out=P.submitProposal(state,c,faction,id,config);
+     state=out.state;results.push(out.result);
+    }catch(error){if(!recoverableErrors.includes(error.message))throw error;}
+    finally{globalThis.__pendingPoliticalProposalTarget=null;}
+    break;
+   }
+  }
+ }
+ return{state,results};
+}
 module.exports={plan,execute,approvedEver,budgetProposal,manpowerUrgency,theaterAppointmentCandidate,domesticSupportTarget,OFFICIAL_POLITICAL_AI_BASELINE:'2026-09-29-THEATER-APPOINTMENT-REVISION'};
 };
 const aliases=Object.create(null);
