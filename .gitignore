@@ -9,3 +9,6 @@ node_modules/
 *.cpuprofile
 *.zip
 validation/
+
+# Generated developer verification reports (never bundle or publish)
+verification/results/

@@ -1,0 +1,7474 @@
+{
+ "pr": {
+  "arrival": 1,
+  "fixture": "pressure",
+  "seed": 11,
+  "supply": false,
+  "approved": [
+   true,
+   true,
+   true
+  ],
+  "before": {
+   "armies": [
+    "ARM_BRI_GAGE",
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON",
+    "ARM_BRI_BURGOYNE"
+   ],
+   "field": 12200,
+   "guard": 0,
+   "control": "BRITISH"
+  },
+  "threat": 0.9716286500007596,
+  "next": 1.1108964335590583,
+  "orders": [
+   {
+    "type": "MOVE",
+    "origin": "VA_04",
+    "target": "GA_03",
+    "units": [
+     "ARM_BRI_DUNMORE"
+    ],
+    "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+    "route": "SEA_MOVE",
+    "after": {
+     "armies": [
+      "ARM_BRI_GAGE",
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON",
+      "ARM_BRI_BURGOYNE"
+     ],
+     "field": 12200,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   },
+   {
+    "type": "ATTACK",
+    "origin": "MA_03",
+    "target": "MA_04",
+    "units": [
+     "ARM_BRI_GAGE",
+     "ARM_BRI_HOWE",
+     "ARM_BRI_CLINTON",
+     "ARM_BRI_BURGOYNE"
+    ],
+    "reason": "CURRENT_FRONT_OPPORTUNITY",
+    "route": "ATTACK",
+    "men": 12200,
+    "during": {
+     "armies": [],
+     "field": 0,
+     "guard": 0,
+     "control": "BRITISH"
+    },
+    "outcome": "major_victory",
+    "after": {
+     "armies": [],
+     "field": 0,
+     "guard": 0,
+     "control": "UNCONTROLLED"
+    }
+   },
+   {
+    "type": "STOCKPILE_AID",
+    "target": "GA_03",
+    "reason": "CIVIL_CONSOLIDATION",
+    "after": {
+     "armies": [],
+     "field": 0,
+     "guard": 0,
+     "control": "UNCONTROLLED"
+    }
+   }
+  ],
+  "mode": "POLITICAL_POWER_CONVERSION",
+  "ranked": [
+   {
+    "score": 130.3,
+    "op": "CURRENT_FRONT_RETREAT",
+    "city": "GA_03",
+    "n": 1,
+    "ratio": 0,
+    "penalty": 31.696510245458825,
+    "cost": 16.096510245458823,
+    "canHold": 0.08152259194942935,
+    "classification": "STRATEGIC_REDEPLOYMENT"
+   },
+   {
+    "score": 130.3,
+    "op": "CURRENT_FRONT_RETREAT",
+    "city": "GA_04",
+    "n": 1,
+    "ratio": 0,
+    "penalty": 31.696510245458825,
+    "cost": 16.096510245458823,
+    "canHold": 0.08152259194942935,
+    "classification": "STRATEGIC_REDEPLOYMENT"
+   },
+   {
+    "score": 123.43,
+    "op": "FIELD_FORCE_VALUE",
+    "city": "VA_04"
+   },
+   {
+    "score": 119.57,
+    "op": "EFFECTIVE_POWER_ATTACK",
+    "city": "VA_05",
+    "n": 4,
+    "ratio": 0,
+    "penalty": 59.97414150581174,
+    "cost": 59.97414150581174,
+    "canHold": 0.7225800181423101,
+    "classification": "STRATEGIC_REDEPLOYMENT"
+   },
+   {
+    "score": 118.51,
+    "op": "EFFECTIVE_POWER_ATTACK",
+    "city": "NY_02",
+    "n": 4,
+    "ratio": 0,
+    "penalty": 59.97414150581174,
+    "cost": 59.97414150581174,
+    "canHold": 0.7225800181423101,
+    "classification": "STRATEGIC_REDEPLOYMENT"
+   },
+   {
+    "score": 118.48,
+    "op": "PURPOSEFUL_RESERVE_FORMATION",
+    "city": "VA_04"
+   }
+  ],
+  "landing": [
+   {
+    "score": 119.57,
+    "op": "EFFECTIVE_POWER_ATTACK",
+    "city": "VA_05",
+    "n": 4,
+    "ratio": 0,
+    "penalty": 59.97414150581174,
+    "cost": 59.97414150581174,
+    "canHold": 0.7225800181423101,
+    "classification": "STRATEGIC_REDEPLOYMENT"
+   }
+  ],
+  "remaining": 0,
+  "july": {
+   "home": {
+    "armies": [],
+    "field": 0,
+    "guard": 0,
+    "control": "UNCONTROLLED"
+   },
+   "homeThreat": 0,
+   "hq": "MA_04",
+   "threat": 0.10162441658971036,
+   "emergency": false
+  },
+  "georgia": {
+   "colony_id": "GA",
+   "city_count": 4,
+   "opinion": 46,
+   "vote": "NEUTRAL"
+  },
+  "end": {
+   "armies": [],
+   "field": 0,
+   "guard": 0,
+   "control": "UNCONTROLLED"
+  }
+ },
+ "crisis": {
+  "arrival": 1,
+  "fixture": "crisis",
+  "seed": 11,
+  "supply": false,
+  "approved": [
+   true,
+   true,
+   true
+  ],
+  "before": {
+   "armies": [
+    "ARM_BRI_GAGE",
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON",
+    "ARM_BRI_BURGOYNE"
+   ],
+   "field": 12200,
+   "guard": 0,
+   "control": "BRITISH"
+  },
+  "threat": 1.2455549405459374,
+  "next": 1.3781743357076057,
+  "orders": [
+   {
+    "type": "MOVE",
+    "origin": "MA_03",
+    "target": "VA_04",
+    "units": [
+     "ARM_BRI_GAGE",
+     "ARM_BRI_HOWE",
+     "ARM_BRI_CLINTON",
+     "ARM_BRI_BURGOYNE"
+    ],
+    "reason": "BREAKTHROUGH_CRISIS",
+    "route": "SEA_MOVE",
+    "after": {
+     "armies": [],
+     "field": 0,
+     "guard": 0,
+     "control": "UNCONTROLLED"
+    }
+   },
+   {
+    "type": "MOVE",
+    "origin": "VA_04",
+    "target": "GA_04",
+    "units": [
+     "ARM_BRI_DUNMORE"
+    ],
+    "reason": "CURRENT_FRONT_EXPANSION",
+    "route": "SEA_MOVE",
+    "after": {
+     "armies": [],
+     "field": 0,
+     "guard": 0,
+     "control": "UNCONTROLLED"
+    }
+   },
+   {
+    "type": "STOCKPILE_AID",
+    "target": "GA_04",
+    "reason": "CIVIL_CONSOLIDATION",
+    "after": {
+     "armies": [],
+     "field": 0,
+     "guard": 0,
+     "control": "UNCONTROLLED"
+    }
+   }
+  ],
+  "remaining": 0,
+  "july": {
+   "home": {
+    "armies": [],
+    "field": 0,
+    "guard": 0,
+    "control": "UNCONTROLLED"
+   },
+   "homeThreat": 0,
+   "hq": "VA_04",
+   "threat": 0.21777411183076575,
+   "emergency": false
+  },
+  "georgia": {
+   "colony_id": "GA",
+   "city_count": 4,
+   "opinion": 45,
+   "vote": "NEUTRAL"
+  },
+  "end": {
+   "armies": [],
+   "field": 0,
+   "guard": 0,
+   "control": "UNCONTROLLED"
+  }
+ },
+ "weak": {
+  "arrival": 1,
+  "fixture": "weak",
+  "seed": 11,
+  "supply": false,
+  "approved": [
+   true,
+   true,
+   true
+  ],
+  "before": {
+   "armies": [
+    "ARM_BRI_GAGE",
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON",
+    "ARM_BRI_BURGOYNE"
+   ],
+   "field": 12200,
+   "guard": 0,
+   "control": "BRITISH"
+  },
+  "threat": 0.40905460417290435,
+  "next": 0.5749830287186823,
+  "orders": [
+   {
+    "type": "ATTACK",
+    "origin": "MA_03",
+    "target": "VA_05",
+    "units": [
+     "ARM_BRI_GAGE",
+     "ARM_BRI_BURGOYNE"
+    ],
+    "reason": "CURRENT_FRONT_OPPORTUNITY",
+    "route": "LANDING_ATTACK",
+    "men": 6600,
+    "during": {
+     "armies": [
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON"
+     ],
+     "field": 5600,
+     "guard": 0,
+     "control": "BRITISH"
+    },
+    "outcome": "major_victory",
+    "after": {
+     "armies": [
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON"
+     ],
+     "field": 5600,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   },
+   {
+    "tier": "LARGE",
+    "type": "OPINION",
+    "target": "GA_04",
+    "reason": "EXPAND_NEUTRAL_GA",
+    "after": {
+     "armies": [
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON"
+     ],
+     "field": 5600,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   },
+   {
+    "type": "STOCKPILE_AID",
+    "target": "VA_05",
+    "reason": "CIVIL_CONSOLIDATION",
+    "after": {
+     "armies": [
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON"
+     ],
+     "field": 5600,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   }
+  ],
+  "remaining": 0,
+  "july": {
+   "home": {
+    "armies": [
+     "ARM_BRI_HOWE",
+     "ARM_BRI_CLINTON"
+    ],
+    "field": 5600,
+    "guard": 0,
+    "control": "BRITISH"
+   },
+   "homeThreat": 0.7052300961534289,
+   "hq": "VA_05",
+   "threat": 0.19854847613015963,
+   "emergency": false
+  },
+  "georgia": {
+   "colony_id": "GA",
+   "city_count": 4,
+   "opinion": 42,
+   "vote": "NEUTRAL"
+  },
+  "end": {
+   "armies": [
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON"
+   ],
+   "field": 5600,
+   "guard": 0,
+   "control": "BRITISH"
+  }
+ },
+ "shortage": {
+  "arrival": 1,
+  "fixture": "shortage",
+  "seed": 11,
+  "supply": false,
+  "approved": [
+   true,
+   true,
+   true
+  ],
+  "before": {
+   "armies": [
+    "ARM_BRI_GAGE",
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON",
+    "ARM_BRI_BURGOYNE"
+   ],
+   "field": 12200,
+   "guard": 0,
+   "control": "BRITISH"
+  },
+  "threat": 0.767053022188686,
+  "next": 0.9131970756586215,
+  "orders": [
+   {
+    "type": "TRANSPORT",
+    "origin": "VA_04",
+    "target": "MA_03",
+    "reason": "SUPPLY_COMMANDER_IN_CHIEF",
+    "route": "SEA_TRANSPORT",
+    "after": {
+     "armies": [
+      "ARM_BRI_GAGE",
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON",
+      "ARM_BRI_BURGOYNE"
+     ],
+     "field": 12200,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   },
+   {
+    "type": "MOVE",
+    "origin": "VA_04",
+    "target": "GA_03",
+    "units": [
+     "ARM_BRI_DUNMORE"
+    ],
+    "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+    "route": "SEA_MOVE",
+    "after": {
+     "armies": [
+      "ARM_BRI_GAGE",
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON",
+      "ARM_BRI_BURGOYNE"
+     ],
+     "field": 12200,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   },
+   {
+    "type": "STOCKPILE_AID",
+    "target": "GA_03",
+    "reason": "CIVIL_CONSOLIDATION",
+    "after": {
+     "armies": [
+      "ARM_BRI_GAGE",
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON",
+      "ARM_BRI_BURGOYNE"
+     ],
+     "field": 12200,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   }
+  ],
+  "remaining": 0,
+  "july": {
+   "home": {
+    "armies": [
+     "ARM_BRI_GAGE",
+     "ARM_BRI_HOWE",
+     "ARM_BRI_CLINTON",
+     "ARM_BRI_BURGOYNE"
+    ],
+    "field": 12200,
+    "guard": 0,
+    "control": "BRITISH"
+   },
+   "homeThreat": 0.7672115921231741,
+   "hq": "MA_03",
+   "threat": 0.7672115921231741,
+   "emergency": false
+  },
+  "georgia": {
+   "colony_id": "GA",
+   "city_count": 4,
+   "opinion": 46,
+   "vote": "NEUTRAL"
+  },
+  "end": {
+   "armies": [
+    "ARM_BRI_GAGE",
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON",
+    "ARM_BRI_BURGOYNE"
+   ],
+   "field": 12200,
+   "guard": 0,
+   "control": "BRITISH"
+  }
+ },
+ "standard": {
+  "arrival": 1,
+  "fixture": "standard",
+  "seed": 11,
+  "supply": false,
+  "approved": [
+   true,
+   true,
+   true
+  ],
+  "before": {
+   "armies": [
+    "ARM_BRI_GAGE",
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON",
+    "ARM_BRI_BURGOYNE"
+   ],
+   "field": 12200,
+   "guard": 0,
+   "control": "BRITISH"
+  },
+  "threat": 0.767053022188686,
+  "next": 0.9131970756586215,
+  "orders": [
+   {
+    "type": "MOVE",
+    "origin": "VA_04",
+    "target": "GA_03",
+    "units": [
+     "ARM_BRI_DUNMORE"
+    ],
+    "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+    "route": "SEA_MOVE",
+    "after": {
+     "armies": [
+      "ARM_BRI_GAGE",
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON",
+      "ARM_BRI_BURGOYNE"
+     ],
+     "field": 12200,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   },
+   {
+    "type": "STOCKPILE_AID",
+    "target": "GA_03",
+    "reason": "CIVIL_CONSOLIDATION",
+    "after": {
+     "armies": [
+      "ARM_BRI_GAGE",
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON",
+      "ARM_BRI_BURGOYNE"
+     ],
+     "field": 12200,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   },
+   {
+    "army": "ARM_BRI_GAGE",
+    "type": "RECRUIT",
+    "target": "MA_03",
+    "reason": "STRENGTHEN_EXISTING_FRONT",
+    "after": {
+     "armies": [
+      "ARM_BRI_GAGE",
+      "ARM_BRI_HOWE",
+      "ARM_BRI_CLINTON",
+      "ARM_BRI_BURGOYNE"
+     ],
+     "field": 12640,
+     "guard": 0,
+     "control": "BRITISH"
+    }
+   }
+  ],
+  "remaining": 0,
+  "july": {
+   "home": {
+    "armies": [
+     "ARM_BRI_GAGE",
+     "ARM_BRI_HOWE",
+     "ARM_BRI_CLINTON",
+     "ARM_BRI_BURGOYNE"
+    ],
+    "field": 12640,
+    "guard": 0,
+    "control": "BRITISH"
+   },
+   "homeThreat": 0.753607348828948,
+   "hq": "MA_03",
+   "threat": 0.753607348828948,
+   "emergency": false,
+   "lee": "VA_05",
+   "activePatriots": [
+    [
+     "CMD_PAT_WASHINGTON",
+     "MA_02",
+     6070
+    ],
+    [
+     "CMD_PAT_WARD",
+     "MA_04",
+     3200
+    ],
+    [
+     "CMD_PAT_SCHUYLER",
+     "NY_02",
+     2800
+    ],
+    [
+     "CMD_PAT_LEE",
+     "VA_05",
+     2200
+    ],
+    [
+     "CMD_PAT_PUTNAM",
+     "CT_01",
+     2600
+    ],
+    [
+     "CMD_PAT_GREENE",
+     "MA_02",
+     3200
+    ],
+    [
+     "CMD_PAT_KNOX",
+     "MA_02",
+     1000
+    ]
+   ],
+   "guard": 700,
+   "response": [
+    {
+     "type": "STOCKPILE_AID",
+     "target": "GA_03",
+     "reason": "CIVIL_CONSOLIDATION",
+     "after": {
+      "armies": [
+       "ARM_BRI_GAGE",
+       "ARM_BRI_HOWE",
+       "ARM_BRI_CLINTON",
+       "ARM_BRI_BURGOYNE"
+      ],
+      "field": 12640,
+      "guard": 0,
+      "control": "BRITISH"
+     }
+    },
+    {
+     "tier": "MEDIUM",
+     "type": "OPINION",
+     "target": "GA_03",
+     "reason": "EXPAND_NEUTRAL_GA",
+     "after": {
+      "armies": [
+       "ARM_BRI_GAGE",
+       "ARM_BRI_HOWE",
+       "ARM_BRI_CLINTON",
+       "ARM_BRI_BURGOYNE"
+      ],
+      "field": 12640,
+      "guard": 0,
+      "control": "BRITISH"
+     }
+    },
+    {
+     "army": "ARM_BRI_GAGE",
+     "type": "RECRUIT",
+     "target": "MA_03",
+     "reason": "STRENGTHEN_EXISTING_FRONT",
+     "after": {
+      "armies": [
+       "ARM_BRI_GAGE",
+       "ARM_BRI_HOWE",
+       "ARM_BRI_CLINTON",
+       "ARM_BRI_BURGOYNE"
+      ],
+      "field": 13080,
+      "guard": 0,
+      "control": "BRITISH"
+     }
+    }
+   ]
+  },
+  "georgia": {
+   "colony_id": "GA",
+   "city_count": 4,
+   "opinion": 44,
+   "vote": "NEUTRAL"
+  },
+  "end": {
+   "armies": [
+    "ARM_BRI_GAGE",
+    "ARM_BRI_HOWE",
+    "ARM_BRI_CLINTON",
+    "ARM_BRI_BURGOYNE"
+   ],
+   "field": 13080,
+   "guard": 0,
+   "control": "BRITISH"
+  }
+ },
+ "beta10_campaign_british_seed73": [
+  {
+   "month": 1,
+   "before": {
+    "period": "1775-06",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 17,
+     "BRITISH": 5
+    },
+    "support_mean": {
+     "PATRIOT": 59.22,
+     "BRITISH": 40.78
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 45
+    },
+    "troops": {
+     "PATRIOT": 19500,
+     "BRITISH": 14000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 5000
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 64,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 4,
+     "UNCLAIMED": 154
+    },
+    "national_budget": {
+     "PATRIOT": 88,
+     "BRITISH": 94
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-06",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 17,
+     "BRITISH": 5
+    },
+    "support_mean": {
+     "PATRIOT": 59.22,
+     "BRITISH": 40.78
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 45
+    },
+    "troops": {
+     "PATRIOT": 19500,
+     "BRITISH": 14000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 5000
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 64,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 4,
+     "UNCLAIMED": 154
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-07",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.04,
+     "BRITISH": 40.96
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 52,
+     "GA_04": 39
+    },
+    "troops": {
+     "PATRIOT": 19500,
+     "BRITISH": 14000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 4650
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [
+    {
+     "opening": {
+      "PATRIOT": {
+       "stars_delta": 0,
+       "votes_delta": 0,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      },
+      "BRITISH": {
+       "stars_delta": 0,
+       "votes_delta": 0,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      }
+     }
+    },
+    {
+     "f": "PATRIOT",
+     "proposals": [
+      {
+       "id": "PAT_THEATER_APPOINTMENT",
+       "approved": false,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_SPANISH_AID",
+       "approved": false,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_ADDITIONAL_MILITARY_SUPPORT_STANDARD",
+       "approved": false,
+       "grant": 0,
+       "finance_events": []
+      }
+     ]
+    },
+    {
+     "f": "BRITISH",
+     "proposals": []
+    }
+   ],
+   "actions": [
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 5000,
+       "funds_after": 5000,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -3,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_DUNMORE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "VA_04",
+       "target": "GA_03",
+       "route": "SEA_MOVE",
+       "result": "SEA_MOVE",
+       "command_remaining": 2
+      },
+      {
+       "type": "STOCKPILE_AID",
+       "funds_before": 5000,
+       "funds_after": 5000,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "DISTRIBUTE_SURPLUS_STOCKPILE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "GA_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 55,
+       "support_after": 52,
+       "cooperation_before": 46,
+       "cooperation_after": 52
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 5000,
+       "funds_after": 4650,
+       "reason": "EXPAND_NEUTRAL_GA",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "GA_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 0,
+       "support_before": 45,
+       "support_after": 39,
+       "cooperation_before": 44,
+       "cooperation_after": 44
+      }
+     ],
+     "duration_ms": 23581,
+     "guard": 4
+    },
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 3000,
+       "funds_after": 3000,
+       "reason": "BREAKTHROUGH_CRISIS",
+       "operational_reason": "PRESERVE_COMMANDER_IN_CHIEF",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -3,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WASHINGTON",
+        "ARM_PAT_GREENE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_02",
+       "target": "CT_01",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 2
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 3000,
+       "funds_after": 3000,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -3,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_LEE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "VA_05",
+       "target": "MD_01",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 1
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 3000,
+       "funds_after": 3000,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -3,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_SCHUYLER"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "NY_02",
+       "target": "PA_03",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 2694,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 26334
+  },
+  {
+   "month": 2,
+   "before": {
+    "period": "1775-07",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.04,
+     "BRITISH": 40.96
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 52,
+     "GA_04": 39
+    },
+    "troops": {
+     "PATRIOT": 19500,
+     "BRITISH": 14000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 4650
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-07",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.04,
+     "BRITISH": 40.96
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 52,
+     "GA_04": 39
+    },
+    "troops": {
+     "PATRIOT": 19500,
+     "BRITISH": 14000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 4650
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-08",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.96,
+     "BRITISH": 41.04
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 61,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 13780
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2850,
+     "BRITISH": 3950
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 5,
+     "BRITISH": 1,
+     "NEUTRAL": 7
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "ATTACK",
+       "funds_before": 4650,
+       "funds_after": 4650,
+       "reason": "CURRENT_FRONT_OPPORTUNITY",
+       "operational_reason": "EFFECTIVE_POWER_ATTACK",
+       "readiness": "ADVANCE_READY",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_GAGE",
+        "ARM_BRI_HOWE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_03",
+       "target": "MA_04",
+       "route": "ATTACK",
+       "result": "major_victory",
+       "command_remaining": 2
+      },
+      {
+       "type": "SECURITY",
+       "funds_before": 4650,
+       "funds_after": 4650,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "GA_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 52,
+       "support_after": 51,
+       "cooperation_before": 52,
+       "cooperation_after": 55
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 4650,
+       "funds_after": 3950,
+       "reason": "EXPAND_NEUTRAL_GA",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "GA_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 0,
+       "support_before": 39,
+       "support_after": 29,
+       "cooperation_before": 44,
+       "cooperation_after": 44
+      }
+     ],
+     "duration_ms": 12740,
+     "guard": 4
+    },
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 3000,
+       "funds_after": 3000,
+       "reason": "CURRENT_FRONT_EXPANSION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_PUTNAM"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "CT_01",
+       "target": "NY_03",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 2
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 3000,
+       "funds_after": 2850,
+       "reason": "EXPAND_NEUTRAL_PA",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "PA_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 62,
+       "support_after": 66,
+       "cooperation_before": 61,
+       "cooperation_after": 61
+      },
+      {
+       "type": "STOCKPILE_AID",
+       "funds_before": 2850,
+       "funds_after": 2850,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "DISTRIBUTE_SURPLUS_STOCKPILE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "MD_01",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 58,
+       "support_after": 61,
+       "cooperation_before": 56,
+       "cooperation_after": 62
+      }
+     ],
+     "duration_ms": 2340,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 41425
+  },
+  {
+   "month": 3,
+   "before": {
+    "period": "1775-08",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.96,
+     "BRITISH": 41.04
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 61,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 13780
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2850,
+     "BRITISH": 3950
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 5,
+     "BRITISH": 1,
+     "NEUTRAL": 7
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-08",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.96,
+     "BRITISH": 41.04
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 61,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 13780
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2850,
+     "BRITISH": 3950
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 5,
+     "BRITISH": 1,
+     "NEUTRAL": 7
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-09",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.12,
+     "BRITISH": 40.88
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 14220
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2480,
+     "BRITISH": 3849
+    },
+    "mobilizable": {
+     "PATRIOT": 23800,
+     "BRITISH": 25360
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "RECRUIT",
+       "funds_before": 3950,
+       "funds_after": 3869,
+       "reason": "STRENGTHEN_EXISTING_FRONT",
+       "operational_reason": "REGULAR_RECRUITMENT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "MA_03",
+       "route": null,
+       "result": "RECRUIT",
+       "command_remaining": 2,
+       "support_before": 77,
+       "support_after": 77,
+       "cooperation_before": 48,
+       "cooperation_after": 48
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 3869,
+       "funds_after": 3849,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "MA_03",
+       "route": null,
+       "result": "GARRISON",
+       "command_remaining": 1,
+       "support_before": 77,
+       "support_after": 77,
+       "cooperation_before": 48,
+       "cooperation_after": 48
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 3849,
+       "funds_after": 3849,
+       "reason": "CURRENT_FRONT_EXPANSION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_DUNMORE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "GA_03",
+       "target": "SC_04",
+       "route": "SEA_MOVE",
+       "result": "SEA_MOVE",
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 9194,
+     "guard": 4
+    },
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "OPINION",
+       "funds_before": 2850,
+       "funds_after": 2500,
+       "reason": "EXPAND_NEUTRAL_MD",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "MD_01",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 61,
+       "support_after": 69,
+       "cooperation_before": 62,
+       "cooperation_after": 62
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 2500,
+       "funds_after": 2480,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "CT_01",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 78,
+       "support_after": 78,
+       "cooperation_before": 76,
+       "cooperation_after": 76
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 2480,
+       "funds_after": 2480,
+       "reason": "CURRENT_FRONT_EXPANSION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WASHINGTON",
+        "ARM_PAT_GREENE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "CT_01",
+       "target": "NY_04",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 2907,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 53535
+  },
+  {
+   "month": 4,
+   "before": {
+    "period": "1775-09",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.12,
+     "BRITISH": 40.88
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 14220
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2480,
+     "BRITISH": 3849
+    },
+    "mobilizable": {
+     "PATRIOT": 23800,
+     "BRITISH": 25360
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-09",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.12,
+     "BRITISH": 40.88
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 14220
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2480,
+     "BRITISH": 4149
+    },
+    "mobilizable": {
+     "PATRIOT": 23800,
+     "BRITISH": 25360
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-10",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.32,
+     "BRITISH": 40.68
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 56,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 15220
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 6
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 1760,
+     "BRITISH": 3999
+    },
+    "mobilizable": {
+     "PATRIOT": 23600,
+     "BRITISH": 24360
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 7,
+     "BRITISH": 1,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [
+    {
+     "opening": {
+      "PATRIOT": {
+       "stars_delta": -5,
+       "votes_delta": 2,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      },
+      "BRITISH": {
+       "stars_delta": -4,
+       "votes_delta": 1,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      }
+     }
+    },
+    {
+     "f": "PATRIOT",
+     "proposals": [
+      {
+       "id": "PAT_THEATER_APPOINTMENT",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_FRENCH_SUPPORT",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_SPANISH_AID",
+       "approved": false,
+       "grant": 0,
+       "finance_events": []
+      }
+     ]
+    },
+    {
+     "f": "BRITISH",
+     "proposals": [
+      {
+       "id": "BRI_GERMAN_AUXILIARIES",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "BRI_ADDITIONAL_MILITARY_SUPPORT_SMALL",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "BRI_BUDGET_SMALL",
+       "approved": true,
+       "grant": 300,
+       "finance_events": []
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 4149,
+       "funds_after": 4149,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_DUNMORE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "SC_04",
+       "target": "NC_02",
+       "route": "MOVE",
+       "result": "MOVE",
+       "command_remaining": 2
+      },
+      {
+       "type": "FORM",
+       "funds_before": 4149,
+       "funds_after": 3999,
+       "reason": "SECOND_VOTE_DETACHMENT",
+       "operational_reason": "CREATE_SAFE_POLITICAL_DETACHMENT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NC_02",
+       "route": null,
+       "result": "FORM",
+       "command_remaining": 1,
+       "support_before": 65,
+       "support_after": 65,
+       "cooperation_before": 62,
+       "cooperation_after": 62
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 3999,
+       "funds_after": 3999,
+       "reason": "SECOND_VOTE_DETACHMENT",
+       "operational_reason": "SAFE_POLITICAL_DETACHMENT_ADVANCE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_RES_BRI_PERCY"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "NC_02",
+       "target": "SC_02",
+       "route": "MOVE",
+       "result": "MOVE",
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 11138,
+     "guard": 4
+    },
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "GARRISON",
+       "funds_before": 2480,
+       "funds_after": 2460,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 64,
+       "support_after": 64,
+       "cooperation_before": 59,
+       "cooperation_after": 59
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 2460,
+       "funds_after": 2460,
+       "reason": "CURRENT_FRONT_CONCENTRATION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_PUTNAM"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "NY_03",
+       "target": "NY_04",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 1
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 2460,
+       "funds_after": 1760,
+       "reason": "EXPAND_NEUTRAL_NJ",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NJ_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 46,
+       "support_after": 56,
+       "cooperation_before": 44,
+       "cooperation_after": 44
+      }
+     ],
+     "duration_ms": 4249,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 68972
+  },
+  {
+   "month": 5,
+   "before": {
+    "period": "1775-10",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.32,
+     "BRITISH": 40.68
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 56,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 15220
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 6
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 1760,
+     "BRITISH": 3999
+    },
+    "mobilizable": {
+     "PATRIOT": 23600,
+     "BRITISH": 24360
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 7,
+     "BRITISH": 1,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-10",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.32,
+     "BRITISH": 40.68
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 56,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 15220
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 6
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 1760,
+     "BRITISH": 3999
+    },
+    "mobilizable": {
+     "PATRIOT": 23600,
+     "BRITISH": 24360
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 7,
+     "BRITISH": 1,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 0,
+     "UNCLAIMED": 163
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-11",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 15,
+     "BRITISH": 7
+    },
+    "support_mean": {
+     "PATRIOT": 59.22,
+     "BRITISH": 40.78
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 65,
+     "NY_04": 39,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 56,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 42,
+     "SC_03": 50,
+     "SC_04": 51,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 15670
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 6
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 1740,
+     "BRITISH": 3559
+    },
+    "mobilizable": {
+     "PATRIOT": 23400,
+     "BRITISH": 23910
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 7,
+     "BRITISH": 1,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 3,
+     "UNCLAIMED": 160
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "SECURITY",
+       "funds_before": 3999,
+       "funds_after": 3999,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "SC_02",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 43,
+       "support_after": 42,
+       "cooperation_before": 38,
+       "cooperation_after": 41
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 3999,
+       "funds_after": 3649,
+       "reason": "EXPAND_NEUTRAL_SC",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "SC_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 1,
+       "support_before": 57,
+       "support_after": 51,
+       "cooperation_before": 55,
+       "cooperation_after": 55
+      },
+      {
+       "type": "RECRUIT",
+       "funds_before": 3649,
+       "funds_after": 3559,
+       "reason": "STRENGTHEN_EXISTING_FRONT",
+       "operational_reason": "REGULAR_RECRUITMENT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NC_02",
+       "route": null,
+       "result": "RECRUIT",
+       "command_remaining": 0,
+       "support_before": 65,
+       "support_after": 65,
+       "cooperation_before": 62,
+       "cooperation_after": 62
+      }
+     ],
+     "duration_ms": 8641,
+     "guard": 4
+    },
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "SECURITY",
+       "funds_before": 1760,
+       "funds_after": 1760,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 38,
+       "support_after": 39,
+       "cooperation_before": 35,
+       "cooperation_after": 38
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 1760,
+       "funds_after": 1740,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 39,
+       "support_after": 39,
+       "cooperation_before": 38,
+       "cooperation_after": 38
+      },
+      {
+       "type": "SECURITY",
+       "funds_before": 1740,
+       "funds_after": 1740,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 64,
+       "support_after": 65,
+       "cooperation_before": 59,
+       "cooperation_after": 62
+      }
+     ],
+     "duration_ms": 5002,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 82625
+  },
+  {
+   "month": 6,
+   "before": {
+    "period": "1775-11",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 15,
+     "BRITISH": 7
+    },
+    "support_mean": {
+     "PATRIOT": 59.22,
+     "BRITISH": 40.78
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 65,
+     "NY_04": 39,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 56,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 42,
+     "SC_03": 50,
+     "SC_04": 51,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 15670
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 6
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 1740,
+     "BRITISH": 3559
+    },
+    "mobilizable": {
+     "PATRIOT": 23400,
+     "BRITISH": 23910
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 7,
+     "BRITISH": 1,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 3,
+     "UNCLAIMED": 160
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-11",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 15,
+     "BRITISH": 7
+    },
+    "support_mean": {
+     "PATRIOT": 59.22,
+     "BRITISH": 40.78
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 65,
+     "NY_04": 39,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 56,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 42,
+     "SC_03": 50,
+     "SC_04": 51,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 15670
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 6
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 1740,
+     "BRITISH": 3559
+    },
+    "mobilizable": {
+     "PATRIOT": 23400,
+     "BRITISH": 23910
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 7,
+     "BRITISH": 1,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 3,
+     "UNCLAIMED": 160
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-12",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.18,
+     "BRITISH": 40.82
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 66,
+     "NY_04": 48,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 56,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 69,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 64,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 31,
+     "SC_03": 50,
+     "SC_04": 51,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 51,
+     "GA_04": 29
+    },
+    "troops": {
+     "PATRIOT": 16300,
+     "BRITISH": 15670
+    },
+    "armies": {
+     "PATRIOT": 5,
+     "BRITISH": 6
+    },
+    "reserves": {
+     "PATRIOT": 1,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 1390,
+     "BRITISH": 3209
+    },
+    "mobilizable": {
+     "PATRIOT": 23400,
+     "BRITISH": 23910
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 59
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 7,
+     "BRITISH": 1,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 13,
+     "BRITISH": 3,
+     "UNCLAIMED": 160
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "SECURITY",
+       "funds_before": 3559,
+       "funds_after": 3559,
+       "reason": "SECOND_VOTE_CIVIC_MISSION",
+       "operational_reason": "DETACHED_FORCE_SECURITY",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "SC_02",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 42,
+       "support_after": 39,
+       "cooperation_before": 41,
+       "cooperation_after": 47
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 3559,
+       "funds_after": 3209,
+       "reason": "EXPAND_NEUTRAL_SC",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "SC_02",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 1,
+       "support_before": 39,
+       "support_after": 31,
+       "cooperation_before": 47,
+       "cooperation_after": 47
+      },
+      {
+       "type": "SECURITY",
+       "funds_before": 3209,
+       "funds_after": 3209,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NC_02",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 65,
+       "support_after": 64,
+       "cooperation_before": 62,
+       "cooperation_after": 65
+      }
+     ],
+     "duration_ms": 9064,
+     "guard": 4
+    },
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "SECURITY",
+       "funds_before": 1740,
+       "funds_after": 1740,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 39,
+       "support_after": 40,
+       "cooperation_before": 38,
+       "cooperation_after": 41
+      },
+      {
+       "type": "SECURITY",
+       "funds_before": 1740,
+       "funds_after": 1740,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 65,
+       "support_after": 66,
+       "cooperation_before": 62,
+       "cooperation_after": 65
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 1740,
+       "funds_after": 1390,
+       "reason": "EXPAND_NEUTRAL_NY",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 40,
+       "support_after": 48,
+       "cooperation_before": 41,
+       "cooperation_after": 41
+      }
+     ],
+     "duration_ms": 5521,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 97220
+  }
+ ],
+ "beta10_campaign_patriot_seed11": [
+  {
+   "month": 1,
+   "before": {
+    "period": "1775-06",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 17,
+     "BRITISH": 5
+    },
+    "support_mean": {
+     "PATRIOT": 59.22,
+     "BRITISH": 40.78
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 45
+    },
+    "troops": {
+     "PATRIOT": 19500,
+     "BRITISH": 14000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 5000
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 64,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 4,
+     "UNCLAIMED": 154
+    },
+    "national_budget": {
+     "PATRIOT": 88,
+     "BRITISH": 94
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-06",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 17,
+     "BRITISH": 5
+    },
+    "support_mean": {
+     "PATRIOT": 59.22,
+     "BRITISH": 40.78
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 45
+    },
+    "troops": {
+     "PATRIOT": 19500,
+     "BRITISH": 14000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 5000
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 64,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 4,
+     "UNCLAIMED": 154
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-07",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.02,
+     "BRITISH": 40.98
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 35
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 4300
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 14,
+     "BRITISH": 4,
+     "UNCLAIMED": 158
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [
+    {
+     "opening": {
+      "PATRIOT": {
+       "stars_delta": 0,
+       "votes_delta": 0,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      },
+      "BRITISH": {
+       "stars_delta": 0,
+       "votes_delta": 0,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      }
+     }
+    },
+    {
+     "f": "PATRIOT",
+     "proposals": [
+      {
+       "id": "PAT_THEATER_APPOINTMENT",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_SPANISH_AID",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_ADDITIONAL_MILITARY_SUPPORT_STANDARD",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      }
+     ]
+    },
+    {
+     "f": "BRITISH",
+     "proposals": []
+    }
+   ],
+   "actions": [
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 3000,
+       "funds_after": 3000,
+       "reason": "BREAKTHROUGH_CRISIS",
+       "operational_reason": "PRESERVE_COMMANDER_IN_CHIEF",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -3,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WASHINGTON",
+        "ARM_PAT_GREENE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_02",
+       "target": "CT_01",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 2
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 3000,
+       "funds_after": 3000,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -3,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_LEE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "VA_05",
+       "target": "MD_01",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 1
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 3000,
+       "funds_after": 3000,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -3,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_SCHUYLER"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "NY_02",
+       "target": "PA_03",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 3102,
+     "guard": 4
+    },
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "ATTACK",
+       "funds_before": 5000,
+       "funds_after": 5000,
+       "reason": "CURRENT_FRONT_OPPORTUNITY",
+       "operational_reason": "EFFECTIVE_POWER_ATTACK",
+       "readiness": "ADVANCE_READY",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_GAGE",
+        "ARM_BRI_HOWE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_03",
+       "target": "MA_04",
+       "route": "ATTACK",
+       "result": "major_victory",
+       "command_remaining": 2
+      },
+      {
+       "type": "ATTACK",
+       "funds_before": 5000,
+       "funds_after": 5000,
+       "reason": "CURRENT_FRONT_OPPORTUNITY",
+       "operational_reason": "EFFECTIVE_POWER_ATTACK",
+       "readiness": "ADVANCE_READY",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_CLINTON"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_03",
+       "target": "CT_03",
+       "route": "ATTACK",
+       "result": "victory",
+       "command_remaining": 1
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 5000,
+       "funds_after": 4300,
+       "reason": "EXPAND_NEUTRAL_GA",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "GA_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 0,
+       "support_before": 45,
+       "support_after": 35,
+       "cooperation_before": 44,
+       "cooperation_after": 44
+      }
+     ],
+     "duration_ms": 14269,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 17425
+  },
+  {
+   "month": 2,
+   "before": {
+    "period": "1775-07",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.02,
+     "BRITISH": 40.98
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 35
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 4300
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 14,
+     "BRITISH": 4,
+     "UNCLAIMED": 158
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-07",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 59.02,
+     "BRITISH": 40.98
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 62,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 35
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 3000,
+     "BRITISH": 4300
+    },
+    "mobilizable": {
+     "PATRIOT": 24000,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 4,
+     "BRITISH": 0,
+     "NEUTRAL": 9
+    },
+    "star": {
+     "PATRIOT": 14,
+     "BRITISH": 4,
+     "UNCLAIMED": 158
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-08",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.9,
+     "BRITISH": 41.1
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 2830,
+     "BRITISH": 3600
+    },
+    "mobilizable": {
+     "PATRIOT": 23800,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 5,
+     "BRITISH": 1,
+     "NEUTRAL": 7
+    },
+    "star": {
+     "PATRIOT": 14,
+     "BRITISH": 4,
+     "UNCLAIMED": 158
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "GARRISON",
+       "funds_before": 3000,
+       "funds_after": 2980,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "CT_01",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 78,
+       "support_after": 78,
+       "cooperation_before": 76,
+       "cooperation_after": 76
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 2980,
+       "funds_after": 2830,
+       "reason": "EXPAND_NEUTRAL_PA",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "PA_03",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 62,
+       "support_after": 66,
+       "cooperation_before": 61,
+       "cooperation_after": 61
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 2830,
+       "funds_after": 2830,
+       "reason": "CURRENT_FRONT_CONCENTRATION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WASHINGTON",
+        "ARM_PAT_PUTNAM",
+        "ARM_PAT_GREENE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "CT_01",
+       "target": "CT_02",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 5270,
+     "guard": 4
+    },
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 4300,
+       "funds_after": 4300,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_CLINTON"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "CT_03",
+       "target": "VA_04",
+       "route": "SEA_MOVE",
+       "result": "SEA_MOVE",
+       "command_remaining": 2
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 4300,
+       "funds_after": 3600,
+       "reason": "EXPAND_NEUTRAL_GA",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "GA_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 1,
+       "support_before": 35,
+       "support_after": 25,
+       "cooperation_before": 44,
+       "cooperation_after": 44
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 3600,
+       "funds_after": 3600,
+       "reason": "CURRENT_FRONT_CONCENTRATION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_BURGOYNE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_03",
+       "target": "MA_04",
+       "route": "MOVE",
+       "result": "MOVE",
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 12703,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 35407
+  },
+  {
+   "month": 3,
+   "before": {
+    "period": "1775-08",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.9,
+     "BRITISH": 41.1
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 2830,
+     "BRITISH": 3600
+    },
+    "mobilizable": {
+     "PATRIOT": 23800,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 5,
+     "BRITISH": 1,
+     "NEUTRAL": 7
+    },
+    "star": {
+     "PATRIOT": 14,
+     "BRITISH": 4,
+     "UNCLAIMED": 158
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-08",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.9,
+     "BRITISH": 41.1
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 58,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 39,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 4,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 2830,
+     "BRITISH": 3600
+    },
+    "mobilizable": {
+     "PATRIOT": 23800,
+     "BRITISH": 26000
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 5,
+     "BRITISH": 1,
+     "NEUTRAL": 7
+    },
+    "star": {
+     "PATRIOT": 14,
+     "BRITISH": 4,
+     "UNCLAIMED": 158
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-09",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.94,
+     "BRITISH": 41.06
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 28,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 2110,
+     "BRITISH": 3230
+    },
+    "mobilizable": {
+     "PATRIOT": 23600,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 4,
+     "UNCLAIMED": 154
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "OPINION",
+       "funds_before": 2830,
+       "funds_after": 2130,
+       "reason": "EXPAND_NEUTRAL_MD",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "MD_01",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 58,
+       "support_after": 71,
+       "cooperation_before": 56,
+       "cooperation_after": 56
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 2130,
+       "funds_after": 2110,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "CT_02",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 73,
+       "support_after": 73,
+       "cooperation_before": 68,
+       "cooperation_after": 68
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 2110,
+       "funds_after": 2110,
+       "reason": "CURRENT_FRONT_EXPANSION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WARD"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "CT_02",
+       "target": "MA_02",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 2998,
+     "guard": 4
+    },
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "STOCKPILE_AID",
+       "funds_before": 3600,
+       "funds_after": 3600,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "DISTRIBUTE_SURPLUS_STOCKPILE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "VA_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 2,
+       "support_before": 39,
+       "support_after": 36,
+       "cooperation_before": 34,
+       "cooperation_after": 40
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 3600,
+       "funds_after": 3580,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "VA_04",
+       "route": null,
+       "result": "GARRISON",
+       "command_remaining": 1,
+       "support_before": 36,
+       "support_after": 36,
+       "cooperation_before": 40,
+       "cooperation_after": 40
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 3580,
+       "funds_after": 3230,
+       "reason": "EXPAND_NEUTRAL_VA",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "VA_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 0,
+       "support_before": 36,
+       "support_after": 28,
+       "cooperation_before": 40,
+       "cooperation_after": 40
+      }
+     ],
+     "duration_ms": 9523,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 47942
+  },
+  {
+   "month": 4,
+   "before": {
+    "period": "1775-09",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.94,
+     "BRITISH": 41.06
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 28,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 2110,
+     "BRITISH": 3230
+    },
+    "mobilizable": {
+     "PATRIOT": 23600,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 4,
+     "UNCLAIMED": 154
+    },
+    "national_budget": {
+     "PATRIOT": 92,
+     "BRITISH": 98
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 12
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 0
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-09",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.94,
+     "BRITISH": 41.06
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 38,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 28,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 2
+    },
+    "treasury": {
+     "PATRIOT": 2110,
+     "BRITISH": 3530
+    },
+    "mobilizable": {
+     "PATRIOT": 23600,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 4,
+     "UNCLAIMED": 154
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-10",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.68,
+     "BRITISH": 41.32
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 24,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 29,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2090,
+     "BRITISH": 2830
+    },
+    "mobilizable": {
+     "PATRIOT": 23400,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 9,
+     "UNCLAIMED": 149
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [
+    {
+     "opening": {
+      "PATRIOT": {
+       "stars_delta": 0,
+       "votes_delta": 2,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      },
+      "BRITISH": {
+       "stars_delta": 0,
+       "votes_delta": 1,
+       "trust_delta": 0,
+       "trust_battle": 0,
+       "war_will_delta": 0
+      }
+     }
+    },
+    {
+     "f": "PATRIOT",
+     "proposals": [
+      {
+       "id": "PAT_FRENCH_SUPPORT",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_SPANISH_AID",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "PAT_ADDITIONAL_MILITARY_SUPPORT_LARGE",
+       "approved": false,
+       "grant": 0,
+       "finance_events": []
+      }
+     ]
+    },
+    {
+     "f": "BRITISH",
+     "proposals": [
+      {
+       "id": "BRI_GERMAN_AUXILIARIES",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "BRI_ADDITIONAL_MILITARY_SUPPORT_SMALL",
+       "approved": true,
+       "grant": 0,
+       "finance_events": []
+      },
+      {
+       "id": "BRI_BUDGET_SMALL",
+       "approved": true,
+       "grant": 300,
+       "finance_events": []
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 2110,
+       "funds_after": 2110,
+       "reason": "CURRENT_FRONT_CONCENTRATION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WASHINGTON",
+        "ARM_PAT_PUTNAM",
+        "ARM_PAT_GREENE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "CT_02",
+       "target": "MA_02",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 2
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 2110,
+       "funds_after": 2090,
+       "reason": "HOLD_CITY",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "MA_02",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 82,
+       "support_after": 82,
+       "cooperation_before": 81,
+       "cooperation_after": 81
+      },
+      {
+       "type": "NAVAL",
+       "funds_before": 2090,
+       "funds_after": 2090,
+       "reason": "NAVAL_POLITICAL_PRESSURE",
+       "operational_reason": null,
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": null,
+       "route": null,
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 2649,
+     "guard": 4
+    },
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 3530,
+       "funds_after": 3530,
+       "reason": "CURRENT_FRONT_EXPANSION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_CLINTON",
+        "ARM_BRI_DUNMORE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "VA_04",
+       "target": "NY_04",
+       "route": "SEA_MOVE",
+       "result": "SEA_MOVE",
+       "command_remaining": 2
+      },
+      {
+       "type": "OPINION",
+       "funds_before": 3530,
+       "funds_after": 2830,
+       "reason": "SECOND_VOTE_PAID_MISSION",
+       "operational_reason": "COMBINED_CIVIC_PAID_CAMPAIGN",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 1,
+       "support_before": 38,
+       "support_after": 25,
+       "cooperation_before": 35,
+       "cooperation_after": 35
+      },
+      {
+       "type": "SECURITY",
+       "funds_before": 2830,
+       "funds_after": 2830,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 25,
+       "support_after": 24,
+       "cooperation_before": 35,
+       "cooperation_after": 38
+      }
+     ],
+     "duration_ms": 9838,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 60502
+  },
+  {
+   "month": 5,
+   "before": {
+    "period": "1775-10",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.68,
+     "BRITISH": 41.32
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 24,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 29,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2090,
+     "BRITISH": 2830
+    },
+    "mobilizable": {
+     "PATRIOT": 23400,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 9,
+     "UNCLAIMED": 149
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-10",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.68,
+     "BRITISH": 41.32
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 24,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 29,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13670
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 2090,
+     "BRITISH": 2830
+    },
+    "mobilizable": {
+     "PATRIOT": 23400,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 1,
+     "NEUTRAL": 6
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 9,
+     "UNCLAIMED": 149
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-11",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.48,
+     "BRITISH": 41.52
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 16,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 27,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13600
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 2010,
+     "BRITISH": 2130
+    },
+    "mobilizable": {
+     "PATRIOT": 22600,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 2,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 9,
+     "UNCLAIMED": 149
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 2090,
+       "funds_after": 2090,
+       "reason": "CURRENT_FRONT_EXPANSION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WARD"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_02",
+       "target": "MA_01",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 2
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 2090,
+       "funds_after": 2010,
+       "reason": "DEFENSIVE_ROUTE_NODE",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "CT_01",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 78,
+       "support_after": 78,
+       "cooperation_before": 76,
+       "cooperation_after": 76
+      },
+      {
+       "type": "NAVAL",
+       "funds_before": 2010,
+       "funds_after": 2010,
+       "reason": "NAVAL_POLITICAL_PRESSURE",
+       "operational_reason": null,
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": null,
+       "route": null,
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 4098,
+     "guard": 4
+    },
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "OPINION",
+       "funds_before": 2830,
+       "funds_after": 2130,
+       "reason": "EXPAND_NEUTRAL_NY",
+       "operational_reason": "NEARBY_NEUTRAL_STATE_EXPANSION",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NY_04",
+       "route": null,
+       "result": "OPINION",
+       "command_remaining": 2,
+       "support_before": 25,
+       "support_after": 16,
+       "cooperation_before": 37,
+       "cooperation_after": 37
+      },
+      {
+       "type": "ATTACK",
+       "funds_before": 2130,
+       "funds_after": 2130,
+       "reason": "CURRENT_FRONT_OPPORTUNITY",
+       "operational_reason": "EFFECTIVE_POWER_ATTACK",
+       "readiness": "PREPARING_ADVANCE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_CLINTON"
+       ],
+       "battle_id": null,
+       "blockers": [
+        "COUNTERATTACK_AFTER_MONTH_CLOSE"
+       ],
+       "origin": "NY_04",
+       "target": "CT_01",
+       "route": "ATTACK",
+       "result": "major_victory",
+       "command_remaining": 1
+      },
+      {
+       "type": "STOCKPILE_AID",
+       "funds_before": 2130,
+       "funds_after": 2130,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "DISTRIBUTE_SURPLUS_STOCKPILE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "VA_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 30,
+       "support_after": 27,
+       "cooperation_before": 38,
+       "cooperation_after": 44
+      }
+     ],
+     "duration_ms": 10658,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 75270
+  },
+  {
+   "month": 6,
+   "before": {
+    "period": "1775-11",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.48,
+     "BRITISH": 41.52
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 16,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 27,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13600
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 2010,
+     "BRITISH": 2130
+    },
+    "mobilizable": {
+     "PATRIOT": 22600,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 2,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 9,
+     "UNCLAIMED": 149
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "afterPolitics": {
+    "period": "1775-11",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.48,
+     "BRITISH": 41.52
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 16,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 68,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 27,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17905,
+     "BRITISH": 13600
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 5,
+     "BRITISH": 4
+    },
+    "treasury": {
+     "PATRIOT": 2010,
+     "BRITISH": 2130
+    },
+    "mobilizable": {
+     "PATRIOT": 22600,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 62
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 2,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 18,
+     "BRITISH": 9,
+     "UNCLAIMED": 149
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "after": {
+    "period": "1775-12",
+    "support_city_counts": {
+     "PATRIOT": 28,
+     "NEUTRAL": 16,
+     "BRITISH": 6
+    },
+    "support_mean": {
+     "PATRIOT": 58.4,
+     "BRITISH": 41.6
+    },
+    "support_by_city": {
+     "ME_01": 72,
+     "ME_02": 68,
+     "ME_03": 78,
+     "NH_01": 76,
+     "NH_02": 72,
+     "NH_03": 65,
+     "MA_01": 78,
+     "MA_02": 82,
+     "MA_03": 77,
+     "MA_04": 75,
+     "RI_01": 74,
+     "RI_02": 54,
+     "CT_01": 78,
+     "CT_02": 73,
+     "CT_03": 67,
+     "NY_01": 50,
+     "NY_02": 59,
+     "NY_03": 64,
+     "NY_04": 16,
+     "NY_05": 31,
+     "NJ_01": 57,
+     "NJ_02": 67,
+     "NJ_03": 46,
+     "PA_01": 52,
+     "PA_02": 59,
+     "PA_03": 66,
+     "PA_04": 60,
+     "PA_05": 58,
+     "DE_01": 56,
+     "DE_02": 53,
+     "MD_01": 71,
+     "MD_02": 55,
+     "MD_03": 57,
+     "VA_01": 62,
+     "VA_02": 61,
+     "VA_03": 67,
+     "VA_04": 24,
+     "VA_05": 59,
+     "NC_01": 46,
+     "NC_02": 65,
+     "NC_03": 60,
+     "NC_04": 52,
+     "SC_01": 40,
+     "SC_02": 43,
+     "SC_03": 50,
+     "SC_04": 57,
+     "GA_01": 47,
+     "GA_02": 41,
+     "GA_03": 55,
+     "GA_04": 25
+    },
+    "troops": {
+     "PATRIOT": 17645,
+     "BRITISH": 13000
+    },
+    "armies": {
+     "PATRIOT": 6,
+     "BRITISH": 5
+    },
+    "reserves": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    },
+    "occupied": {
+     "PATRIOT": 7,
+     "BRITISH": 3
+    },
+    "treasury": {
+     "PATRIOT": 1910,
+     "BRITISH": 2130
+    },
+    "mobilizable": {
+     "PATRIOT": 21600,
+     "BRITISH": 25800
+    },
+    "war_will": {
+     "PATRIOT": 78,
+     "BRITISH": 66
+    },
+    "trust": {
+     "PATRIOT": 55,
+     "BRITISH": 58
+    },
+    "battles_active": 0,
+    "votes": {
+     "PATRIOT": 6,
+     "BRITISH": 2,
+     "NEUTRAL": 5
+    },
+    "star": {
+     "PATRIOT": 25,
+     "BRITISH": 4,
+     "UNCLAIMED": 147
+    },
+    "national_budget": {
+     "PATRIOT": 96,
+     "BRITISH": 92
+    },
+    "diplomacy": {
+     "PATRIOT": {
+      "FRANCE": 15,
+      "NETHERLANDS": 0,
+      "SPAIN": 24
+     },
+     "BRITISH": {
+      "FRANCE": 0,
+      "NETHERLANDS": 0,
+      "SPAIN": 0
+     }
+    },
+    "german": {
+     "BRITISH": 12
+    },
+    "finance_grants": {
+     "PATRIOT": 0,
+     "BRITISH": 0
+    }
+   },
+   "politics": [],
+   "actions": [
+    {
+     "f": "PATRIOT",
+     "log": [
+      {
+       "type": "ATTACK",
+       "funds_before": 2010,
+       "funds_after": 2010,
+       "reason": "CURRENT_FRONT_OPPORTUNITY",
+       "operational_reason": "EFFECTIVE_POWER_ATTACK",
+       "readiness": "ADVANCE_READY",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_WASHINGTON",
+        "ARM_PAT_PUTNAM"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_02",
+       "target": "CT_01",
+       "route": "ATTACK",
+       "result": "major_victory",
+       "command_remaining": 2
+      },
+      {
+       "type": "GARRISON",
+       "funds_before": 2010,
+       "funds_after": 1910,
+       "reason": "DEFENSIVE_ROUTE_NODE",
+       "operational_reason": "ADAPTIVE_GARRISON",
+       "readiness": null,
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "CT_01",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 78,
+       "support_after": 78,
+       "cooperation_before": 76,
+       "cooperation_after": 76
+      },
+      {
+       "type": "MOVE",
+       "funds_before": 1910,
+       "funds_after": 1910,
+       "reason": "CURRENT_FRONT_EXPANSION",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_PAT_GREENE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "MA_02",
+       "target": "NH_01",
+       "route": "MOVE",
+       "result": null,
+       "command_remaining": 0
+      }
+     ],
+     "duration_ms": 3841,
+     "guard": 4
+    },
+    {
+     "f": "BRITISH",
+     "log": [
+      {
+       "type": "MOVE",
+       "funds_before": 2130,
+       "funds_after": 2130,
+       "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+       "operational_reason": "CURRENT_FRONT_MOVE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": -4,
+       "war_will_delta": 0,
+       "ids": [
+        "ARM_BRI_CLINTON",
+        "ARM_BRI_DUNMORE"
+       ],
+       "battle_id": null,
+       "blockers": [],
+       "origin": "NY_04",
+       "target": "NJ_02",
+       "route": "MOVE",
+       "result": "MOVE",
+       "command_remaining": 2
+      },
+      {
+       "type": "STOCKPILE_AID",
+       "funds_before": 2130,
+       "funds_after": 2130,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "DISTRIBUTE_SURPLUS_STOCKPILE",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "VA_04",
+       "route": null,
+       "result": null,
+       "command_remaining": 1,
+       "support_before": 27,
+       "support_after": 24,
+       "cooperation_before": 44,
+       "cooperation_after": 50
+      },
+      {
+       "type": "SECURITY",
+       "funds_before": 2130,
+       "funds_after": 2130,
+       "reason": "CIVIL_CONSOLIDATION",
+       "operational_reason": "SECURE_LOCAL_SUPPORT",
+       "readiness": "SUSTAINABLE",
+       "trust_delta": 0,
+       "war_will_delta": 0,
+       "ids": [],
+       "battle_id": null,
+       "blockers": [],
+       "origin": null,
+       "target": "NJ_02",
+       "route": null,
+       "result": null,
+       "command_remaining": 0,
+       "support_before": 68,
+       "support_after": 67,
+       "cooperation_before": 64,
+       "cooperation_after": 67
+      }
+     ],
+     "duration_ms": 15349,
+     "guard": 4
+    }
+   ],
+   "closed": {
+    "shortages": 0
+   },
+   "failures_so_far": 0,
+   "elapsed_ms": 94469
+  }
+ ],
+ "probe": "FORM 118.48045919469857 undefined undefined undefined\nRECRUIT 80.27491686585678 undefined undefined ARM_BRI_DUNMORE\nRECRUIT 77.02430493629845 undefined undefined ARM_BRI_DUNMORE\nbefore 1.6816550266327877\nMOVE 130.30348975454118 0.7140987708338021 16.096510245458823 undefined\nRECRUIT 123.4266504700245 undefined undefined ARM_BRI_DUNMORE\nFORM 118.48045919469857 undefined undefined undefined\nRECRUIT 75.17603854046615 undefined undefined ARM_BRI_DUNMORE\nbefore 1.3459778003473082\nafter 0.8447832741677851 0.8447832741677851\n",
+ "navtest": "BRITISH 0.35 3044 1.2698420976151055 1.2698420976151055\nBRITISH 0.55 4785 1.8400462030618479 1.8400462030618479\nBRITISH 0.75 6525 2.3510450972125723 2.3510450972125723\nBRITISH 0.9 7830 2.7032510160118886 2.7032510160118886\nBRITISH 1 8700 2.9321227047063805 2.9321227047063805\nPATRIOT 0.35 2520 1.2611757181707957 1.2611757181707957\nPATRIOT 0.55 3960 1.8269943721544 1.8269943721544\nPATRIOT 0.75 5400 2.3506241890074895 2.3506241890074895\nPATRIOT 0.9 6480 2.7210040215597124 2.7210040215597124\nPATRIOT 1 7200 2.961685546798107 2.961685546798107\n",
+ "results": "regional-a3 0\nshared-commander-survival-regression 0\nbeta8-portfolio-regression 0\npatriot-base-campaign-regression 0\nforced-coastal-battle-regression 0\npatriot_attack_availability_incident_regression 0\nbeta20-continuation-activation-regression 0\ntutorial-strategy-logic 0\ntutorial-battle-logic 0\ntutorial-r10-navigation 0\ntutorial-r11-window-competition 0\ntutorial-r12-extras 0\nsave-contract-regression 0\n",
+ "pressure.err": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(first.route==='LANDING_ATTACK'&&first.units.length===4&&out.mode!=='BREAKTHROUGH_CRISIS')\n\n    at Object.<anonymous> (/workspace/scratch/8af856a6e9d9/a4/verification/front-plan-a2.cjs:118:31)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n",
+ "comparison": [
+  "COMPARE 1775-06 [{\"ratio\":1.641163087416568,\"assaultRatio\":1.934844903059533,\"attackerPower\":787.7219554981137,\"defenderPower\":479.97786541622986,\"origin\":\"MA_04\",\"target\":\"VA_04\",\"route\":\"LANDING_ATTACK\",\"manpower\":3200},{\"ratio\":1.641163087416568,\"assaultRatio\":1.934844903059533,\"attackerPower\":787.7219554981137,\"defenderPower\":479.97786541622986,\"origin\":\"MA_04\",\"target\":\"VA_04\",\"route\":\"LANDING_ATTACK\",\"manpower\":3200}]",
+  "RANK [[\"FORM\",\"VA_04\",118.48045919469857],[\"MOVE\",\"MA_03\",103.84210434440251],[\"MOVE\",\"VA_03\",103.4],[\"OPINION\",\"GA_04\",100.58439870998774]]",
+  "COMPARE 1775-06 [{\"ratio\":1.3459778003473082,\"assaultRatio\":1.586836985672616,\"attackerPower\":646.0395515083334,\"defenderPower\":479.97786541622986,\"origin\":\"VA_05\",\"target\":\"VA_04\",\"route\":\"LAND_ATTACK\",\"manpower\":2200},{\"ratio\":1.3459778003473082,\"assaultRatio\":1.586836985672616,\"attackerPower\":646.0395515083334,\"defenderPower\":479.97786541622986,\"origin\":\"VA_05\",\"target\":\"VA_04\",\"route\":\"LAND_ATTACK\",\"manpower\":2200}]",
+  "RANK [[\"MOVE\",\"GA_03\",130.30348975454118],[\"MOVE\",\"GA_04\",130.30348975454118],[\"RECRUIT\",\"VA_04\",123.4266504700245],[\"FORM\",\"VA_04\",118.48045919469857]]",
+  "COMPARE 1775-09 [{\"ratio\":2.5946561116695177,\"assaultRatio\":3.058962994810379,\"attackerPower\":2012.797420457178,\"defenderPower\":775.7472797279692,\"origin\":\"NY_04\",\"target\":\"VA_04\",\"route\":\"LANDING_ATTACK\",\"manpower\":8700},{\"ratio\":3.1630120365103527,\"assaultRatio\":3.7290247167279955,\"attackerPower\":2453.69798306973,\"defenderPower\":775.7472797279692,\"origin\":\"NY_04\",\"target\":\"VA_04\",\"route\":\"LANDING_ATTACK\",\"manpower\":11300,\"virtualMoveFrom\":\"NY_03\",\"virtualMoveTo\":\"NY_04\"}]",
+  "RANK [[\"MOVE\",\"MA_03\",167.51251702910162],[\"MOVE\",\"MA_03\",167.50251702910163],[\"MOVE\",\"VA_03\",142],[\"MOVE\",\"MA_03\",140.6781380274125]]",
+  "COMPARE 1775-09 [{\"ratio\":1.1236931577600655,\"assaultRatio\":1.324775091253972,\"attackerPower\":871.7019103813026,\"defenderPower\":775.7472797279692,\"origin\":\"NY_04\",\"target\":\"VA_04\",\"route\":\"LANDING_ATTACK\",\"manpower\":3044},{\"ratio\":1.3619115350419684,\"assaultRatio\":1.605622020260005,\"attackerPower\":1056.4991685389498,\"defenderPower\":775.7472797279692,\"origin\":\"NY_04\",\"target\":\"VA_04\",\"route\":\"LANDING_ATTACK\",\"manpower\":3953,\"virtualMoveFrom\":\"NY_03\",\"virtualMoveTo\":\"NY_04\"}]",
+  "RANK [[\"RECRUIT\",\"VA_04\",103.35678628234244],[\"RECRUIT\",\"VA_04\",103.07154779687615],[\"MOVE\",\"NH_03\",82.2],[\"MOVE\",\"NH_03\",82.2]]"
+ ]
+}

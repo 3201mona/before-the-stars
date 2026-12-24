@@ -46,6 +46,9 @@ function opinionCandidates(m,c,f){
  if(!candidateEnabled||currentMonthOpinionCount(m,f)>=1)return[];
  const cash=Number(m.factions?.[f]?.treasury)||0;if(cash<150)return[];
  const focus=politicalFocus(m,c,f),near=focus.filter(x=>x.ownFootprint>0||x.adjacentOwn>0),pool=(near.length?near:focus).slice(0,5),rows=[];
+ const campaign=f==='BRITISH'&&m.ai_strategy_state?.BRITISH?.first_vote_campaign;
+ const goal=campaign?.active&&focus.find(x=>x.colony===campaign.target_colony);
+ if(goal&&!pool.includes(goal))pool.push(goal);
  for(const ctx of pool){
   const before=P.stateSummaries(c,political).find(x=>x.colony_id===ctx.colony);if(!before)continue;
   let best=null;
@@ -66,6 +69,12 @@ function opinionCandidates(m,c,f){
    // If the state is adjacent but has no footprint yet, military entry is usually more valuable than paying repeatedly from outside.
    if(ctx.ownFootprint===0&&ctx.adjacentOwn>0&&!finishes)score-=10;
    if(ctx.sink)score-=finishes?10:52;
+   if(ctx===goal&&!finishes&&!ctx.sink){
+    const plan=campaign.metrics, steps=plan?.estimatedCampaigns;
+    const untilCouncil=3-Number(m.calendar.month)%3;
+    if(steps===2&&delta+plan.bestCampaignDelta>=ctx.gap&&cash>=p.treasury_cost+plan.bestCampaignCost+reserve)
+     score+=untilCouncil>=steps?42:22;
+   }
    const row={operation:'NEUTRAL_STATE_POLITICAL_EXPANSION',score,action:{type:'OPINION',city:city.city_id,tier,strategic_reason:`EXPAND_NEUTRAL_${ctx.colony}`,operational_reason:'NEARBY_NEUTRAL_STATE_EXPANSION'},politicalFocus:ctx,finishesVote:finishes,futureCommands};
    if(!best||row.score>best.score)best=row;
   }catch{}}
@@ -659,7 +668,17 @@ function assessAttack(m,c,f,row){const a=row.action,blockers=[],unknowns=[],samp
 }
 function applyRows(m,c,f,rows){const out=[];
  for(const row of rows){if(row.operational_readiness){out.push(row);continue;}const a=row.action||{};
-  if(a.type==='ATTACK'){const assessment=assessAttack(m,c,f,row);row.score+=assessment.score_delta;row.operational_readiness=assessment;out.push(row);}
+  if(a.type==='ATTACK'){const assessment=assessAttack(m,c,f,row);const cv=row.combat_value,ex=cv?.departure?.exchange;
+   if(ex&&assessment.samples?.length){
+    const secured=assessment.samples.filter(s=>s.occupied&&s.post_month_enemy_ratio!=null&&s.post_month_enemy_ratio<1.30&&!s.shortages.length).length/assessment.samples.length;
+    const lost=assessment.samples.filter(s=>s.origin_control!==f).length/assessment.samples.length;
+    // Only a sustainable new front warrants a pre-emptive pivot premium.
+    const transfer=ex.pivot?secured*(1-ex.canHold)*14:0;
+    const adjustment=transfer-(1-secured)*cv.prize-(ex.vacant?0:lost*(1-ex.risk)*ex.cost);
+    assessment.front_review={secured,lost,transfer,adjustment};
+    assessment.score_delta+=adjustment;
+   }
+   row.score+=assessment.score_delta;row.operational_readiness=assessment;out.push(row);}
   else if(['MOVE','FORM','IMPROVE','RECRUIT','TRAINING','TRANSPORT','SECURITY','STOCKPILE_AID','DAMAGE_REPAIR','FORCED_REQUISITION_AI'].includes(a.type)){
    try{const value=forecastAfterAction(m,c,f,a),id=a.target||a.city,local=value.summary.current[id],before=status(m,c,id),shortage=value.summary.shortages.some(e=>e.city_id===id),improves=before&&local&&local.balance.months>before.balance.months+.1;
     let delta=shortage&&!a.strategic_reason?.includes('CRISIS')?-24:0;
@@ -1301,7 +1320,18 @@ function troopsAt(m,id,f){return armiesAt(m,id,f).reduce((n,a)=>n+(Number(a.manp
 function chiefArmy(m,f){return Object.values(m.field_armies||{}).find(a=>a.faction===f&&Number(a.manpower)>0&&m.commanders?.[a.commander_id]?.role==='総司令官')||null;}
 function periodSerial(m){return Number(m?.calendar?.year||1775)*12+Number(m?.calendar?.month||1);}
 function directRoute(c,origin,target,faction){if(landNeighbors(c,origin).includes(target))return'LAND_ATTACK';try{if(C.getCommandCandidates(c,{command_type:'LANDING_ATTACK',origin_city_id:origin,faction}).includes(target))return'LANDING_ATTACK';}catch{}return null;}
-function battleRatioForOrigin(m,c,attackerFaction,origin,target,route=null){const ids=armiesAt(m,origin,attackerFaction).map(a=>a.id);if(!ids.length)return null;route=route||directRoute(c,origin,target,attackerFaction);if(!route)return null;try{const state=CombatProjection.copy(m);for(const id of ids)if(state.field_armies?.[id])state.field_armies[id].acted_this_month=false;const leader=ids.find(id=>state.commanders?.[state.field_armies?.[id]?.commander_id]?.role==='総司令官')||ids[0];const pre=B.prepareBattle(state,{origin_city_id:origin,city_id:target,attacker_army_ids:ids,leader_army_id:leader,route_type:route},c,phase);const atk=B.basePower(pre.attacker,phase.battle_engine,false),def=B.basePower(pre.defender,phase.battle_engine,true);const baseRatio=def>0?atk/def:99,assaultPower=Number(phase.battle_engine.tactics?.all_out_attack?.power||1.12),holdingPower=Number(phase.battle_engine.tactics?.hold_line?.power||.95);return{ratio:baseRatio,assaultRatio:baseRatio*assaultPower/Math.max(.1,holdingPower),attackerPower:atk,defenderPower:def,origin,target,route,manpower:pre.attacker.manpower};}catch{return null;}}
+function battleRatioForOrigin(m,c,attackerFaction,origin,target,route=null){const ids=armiesAt(m,origin,attackerFaction).map(a=>a.id);if(!ids.length)return null;route=route||directRoute(c,origin,target,attackerFaction);if(!route)return null;try{const state=CombatProjection.copy(m);
+ // A4: prepareBattle takes landed troops; mirror attack-side per-army rounding on a projection only.
+ let arrival=1;
+ if(route==='LANDING_ATTACK'){
+  const key=m.calendar.year+'-'+String(m.calendar.month).padStart(2,'0');
+  arrival=N.seaRouteProfile(c,c.cities[origin].geography.sea_zone_id,c.cities[target].geography.sea_zone_id,attackerFaction,'LANDING',key).arrival_rate;
+ }
+ for(const id of ids){
+  const u=state.field_armies[id];u.acted_this_month=false;
+  if(arrival!==1)u.manpower=Math.floor(u.manpower*arrival);
+ }
+ const leader=ids.find(id=>state.commanders?.[state.field_armies?.[id]?.commander_id]?.role==='総司令官')||ids[0];const pre=B.prepareBattle(state,{origin_city_id:origin,city_id:target,attacker_army_ids:ids,leader_army_id:leader,route_type:route},c,phase);const atk=B.basePower(pre.attacker,phase.battle_engine,false),def=B.basePower(pre.defender,phase.battle_engine,true);const baseRatio=def>0?atk/def:99,assaultPower=Number(phase.battle_engine.tactics?.all_out_attack?.power||1.12),holdingPower=Number(phase.battle_engine.tactics?.hold_line?.power||.95);return{ratio:baseRatio,assaultRatio:baseRatio*assaultPower/Math.max(.1,holdingPower),attackerPower:atk,defenderPower:def,origin,target,route,manpower:pre.attacker.manpower};}catch{return null;}}
 function directThreat(m,c,f,target){const enemy=enemyOf(f),rows=[];for(const origin of Object.keys(c.cities||{})){if(troopsAt(m,origin,enemy)<=0)continue;const route=directRoute(c,origin,target,enemy);if(!route)continue;const row=battleRatioForOrigin(m,c,enemy,origin,target,route);if(row)rows.push(row);}rows.sort((a,b)=>b.ratio-a.ratio);return rows[0]||{ratio:0,manpower:0,origin:null,target,route:null};}
 function nextTurnThreat(m,c,f,target){const enemy=enemyOf(f);let best=directThreat(m,c,f,target);for(const origin of Object.keys(c.cities||{})){const moving=armiesAt(m,origin,enemy);if(!moving.length)continue;const moves=landNeighbors(c,origin);for(const staging of moves){if(staging===target||control(m,staging)===f)continue;if(!directRoute(c,staging,target,enemy))continue;try{const virtual=CombatProjection.copy(m);for(const a of moving)if(virtual.field_armies?.[a.id]){virtual.field_armies[a.id].location_city_id=staging;virtual.field_armies[a.id].acted_this_month=false;}const row=battleRatioForOrigin(virtual,c,enemy,staging,target);if(row&&row.ratio>best.ratio)best={...row,virtualMoveFrom:origin,virtualMoveTo:staging};}catch{}}
   }
@@ -1709,13 +1739,14 @@ function applyRows(m,c,f,rows){const plans=plan(m,c,f,rows);for(const row of row
    const count=(a.ids||[]).length,moved=(a.ids||[]).reduce((n,id)=>n+(Number(m.field_armies?.[id]?.manpower)||0),0);
    const partial=moved<mission.manpower*.85;
    if(months<1.5){const destination=Logistics.balanceFor(m,c,a.target,moved);if(destination?.months>=1.4)bonus+=Math.min(28,9+(1.5-months)*12);} // coherent redistribution to a sustainable base
-   if(mission.role==='HOLD_AND_SCREEN'&&partial&&!row.operational_command?.defense_lost)bonus+=Math.min(11,mission.frontier_links*3+4); // screen plus mobile reserve
-   if(mission.role==='HOLD_AND_SCREEN'&&!partial&&!row.mission?.defense_secured&&!a.strategic_reason?.includes('CRISIS'))bonus-=Math.min(20,8+mission.frontier_links*3); // do not abandon a deterrent blindly
+   if(mission.role==='HOLD_AND_SCREEN'&&partial&&!row.departure?.exchange?.pivot&&!row.operational_command?.defense_lost)bonus+=Math.min(11,mission.frontier_links*3+4); // screen plus mobile reserve
+   if(!row.departure?.exchange&&mission.role==='HOLD_AND_SCREEN'&&!partial&&!row.mission?.defense_secured&&!a.strategic_reason?.includes('CRISIS'))bonus-=Math.min(20,8+mission.frontier_links*3); // do not abandon a deterrent blindly
    if(mission.role==='PREPARE_ADVANCE'&&a.target===mission.objective)bonus+=9;
   }else if(a.type==='ATTACK'){
    const city=c.cities?.[a.target],stock=city?.stockpile||{};
    if(months<1.65&&Number(stock.FOOD||0)>=900)bonus+=Math.min(22,Math.floor(Number(stock.FOOD)/120));
-   if(mission.role==='HOLD_AND_SCREEN')bonus+=5; // local limited attack instead of endless immobility
+   const ex=row.combat_value?.departure?.exchange;
+   if(mission.role==='HOLD_AND_SCREEN'&&ex?.local&&!ex.pivot&&ex.risk<.5)bonus+=5;
   }else if(a.type==='TRANSPORT'&&a.target===origin){if(months<2)bonus+=Math.min(18,Math.round((2-months)*10));}
   else if(a.type==='FORCED_REQUISITION_AI'&&months>=.4){bonus-=Math.min(18,6+mission.frontier_links*3);}
   else if(a.type==='GARRISON'&&mission.ids.length>1&&mission.role==='PREPARE_ADVANCE'){bonus+=10;}
@@ -1772,7 +1803,7 @@ function assessMove(m,c,f,row,ctx){
  const raid=partial&&ids.size===1&&P.militaryControl(m,a.target,political)==='UNCONTROLLED'&&group.ids.length-ids.size>=2&&moving<=group.manpower*.25&&!loss.lost_attacks.length&&!loss.defense_lost;
  let penalty=partial&&!emergency&&!supply&&!raid?64:0;
  penalty+=loss.lost_attacks.length?42:0;
- if(loss.defense_lost)penalty+=48;
+ if(loss.defense_lost&&!row.departure?.exchange)penalty+=48;
  const stale=Object.entries(ctx.tasks).filter(([id,t])=>ids.has(id)&&t&&serial(m)-t.turn>=0&&serial(m)-t.turn<2&&m.field_armies[id]?.location_city_id===t.station&&c.cities[t.station]);
  const changesTask=stale.some(([,t])=>a.target!==t.objective);
  if(changesTask&&!emergency&&!supply)penalty+=42;
@@ -1800,7 +1831,9 @@ function applyRows(m,c,f,rows,front=null){
   }else if(a.type==='ATTACK'){
    const group=ctx.formation.find(g=>g.city===a.origin),ids=a.ids||[];
    const combined=ids.length>1&&group&&ids.length>=group.ids.filter(id=>m.commanders?.[m.field_armies[id]?.commander_id]?.role!=='総司令官').length;
-   const bonus=combined?18:0;row.score+=bonus;
+   const ex=row.combat_value?.departure?.exchange;
+   // More troops are not a strategic benefit in themselves.
+   const bonus=ex?(ids.length>1&&!ex.pivot?6:0):(combined?18:0);row.score+=bonus;
    row.operational_command={role:group?.role||'RAIDER',group_ids:group?.ids||ids,combined_attack:!!combined,bonus};a.operational_role=row.operational_command.role;
   }
  }
@@ -1860,6 +1893,91 @@ function context(m,c,f){
  const threats=new Map(),missions=new Map();
  return {army,mission(id){if(!missions.has(id))missions.set(id,Mission.snapshot(m,c,f,id));return missions.get(id);},at:id=>army.filter(a=>a.location_city_id===id),threat(id){if(!threats.has(id))threats.set(id,Crisis.directThreat(m,c,f,id));return threats.get(id);}};
 }
+// A1: price the change in control of the front, not the name of the order.
+// Exposure is a bounded planning weight, NOT a probability. Trust, battle
+// losses, supply cuts and commander survival have their own engine forecasts.
+const unitInterval=x=>Math.min(1,Math.max(0,x));
+function frontStake(m,c,f,id,ctx){
+ const memo=ctx.frontStakes||(ctx.frontStakes=new Map());
+ if(memo.has(id))return memo.get(id);
+ const city=c.cities[id],stars=Number(city.politics.political_importance)||0;
+ const owner=P.supportFaction(city.politics.independence_support,political);
+ const port=!!city.geography?.is_port&&N.isPortOperational(city);
+ const near=Crisis.landNeighbors(c,id);
+ const friends=near.filter(x=>control(m,x)===f);
+ const hostile=near.reduce((n,x)=>n+Crisis.troopsAt(m,x,enemyOf(f)),0);
+ const strength=ctx.at(id).reduce((n,a)=>n+a.manpower,0);
+ const screen=Math.min(15,Math.min(hostile,strength)/800);
+ const recovery=friends.length?3:port?9:6;
+ const reserves=Math.min(6,((city.stockpile?.FOOD||0)+(city.stockpile?.MATERIALS||0))/600);
+ const value={stars,owner,port,screen,recovery,reserves,hostile,
+  // Political centre, staging port, cost of replacing a base and its stores.
+  base:stars*4+(port?13:0)+recovery+reserves,
+  own:owner===f?stars*4:0,denial:owner===enemyOf(f)?stars*4:0};
+ memo.set(id,value);return value;
+}
+function frontExchange(m,c,f,a,ctx,origin,left,guard,after){
+ const stake=frontStake(m,c,f,origin,ctx),current=ctx.threat(origin);
+ const home=ctx.at(origin),vacant=!left.length&&guard<100;
+ const field=home.reduce((n,u)=>n+u.manpower,0),held=left.reduce((n,u)=>n+u.manpower,0);
+ const local=Crisis.landNeighbors(c,origin).includes(a.target);
+ // Credit pressure relieved by an assault on the actual threat, not an
+ // unrelated overseas attack. No relief is assumed for a mere relocation.
+ const relief=a.type==='ATTACK'&&current.origin===a.target&&local;
+ const before=Math.max(current.ratio,.90*ctx.mission(origin).threat);
+ const months=Logistics.balanceFor(m,c,origin)?.months??99;
+ const exposure=r=>unitInterval((r-.85)/.54);
+ // Do not treat a position weakened by our own earlier order this month
+ // as already doomed. Estimate its pre-split exposure from the recorded
+ // formation, only when another commitment actually worsens defence.
+ const prior=m.ai_runtime?.operations?.[f]?.group_missions?.[origin];
+ const sameTurn=prior?.last_action_turn===m.calendar.year*12+m.calendar.month;
+ const split=sameTurn&&['ATTACK','MOVE'].includes(prior.last_action)&&prior.manpower>field;
+ const deterioration=vacant||after.ratio>current.ratio;
+ const baseline=split&&deterioration&&!relief&&current.ratio<1.30
+  ?before*(field+guard)/(prior.manpower+guard):before;
+ const atRisk=Math.max(exposure(baseline),.85*unitInterval((1.65-months)/1.5));
+ const canHold=1-atRisk;
+ const forceShare=1-held/Math.max(1,field);
+ const risk=vacant?1:exposure(after.ratio)*(relief&&after.origin===a.target ? .40 : 1);
+ const increase=Math.max(0,risk-atRisk);
+ const access=current.origin||stake.hostile?1:before>0 ? .65 : .25;
+ // An uncontested rear area is easier to recover. Already-owned stars
+ // are lost even if there is nobody nearby to take the city immediately.
+ const exposedValue=stake.base*(.30+.70*access)+stake.own+stake.denial*access;
+ // A threatened city still earns stars until actually lost. Even on
+ // evacuation preserve part of this certain loss, not the entire holding cost.
+ const controlCost=vacant?stake.own*atRisk*.75:0;
+ const loss=exposedValue*increase+controlCost;
+ const screenLoss=stake.screen*forceShare*canHold*(relief ? .12 : local ? .58 : 1);
+ const pivot=vacant||risk>.70&&forceShare>.40;
+ // Risk to a stranded field detachment is separate from the city's loss.
+ const stranded=Math.min(24,held/260)*increase*unitInterval((risk-.40)/.50);
+ const cost=loss+screenLoss+stranded;
+ return {pivot,vacant,before,baseline,controlCost,canHold,months,forceShare,risk,increase,stake,access,
+  screenLoss,stranded,cost,local,relief,classification:pivot?'STRATEGIC_REDEPLOYMENT':'SCREEN_RETAINED'};
+}
+// Enumerate legal intermediate joint forces; limit work in crowded cities.
+// Existing singleton/full formations are retained, even if a split is illegal.
+function attackGroups(m,force){
+ const ids=force.map(a=>a.id),sub=force.filter(a=>!chief(m,a)).map(a=>a.id);
+ const sets=new Map();
+ function add(v){if(v.length&&B.canCoordinateJointAttack(m,v))sets.set(v.slice().sort().join('|'),v);}
+ for(const id of ids)add([id]);
+ if(sub.length>1)add(sub);
+ if(ids.length>1)add(ids);
+ if(ids.length>2){
+  const leaders=force.filter(a=>chief(m,a)||m.commanders?.[a.commander_id]?.role==='方面軍司令官');
+  for(const leader of leaders.slice(0,2)){
+   const rest=force.filter(a=>a!==leader).sort((a,b)=>b.manpower-a.manpower);
+   for(const u of rest.slice(0,4))add([leader.id,u.id]);
+   for(const n of new Set([2,Math.ceil(rest.length/2),rest.length-1])){
+    if(n>1&&n<rest.length)add([leader.id,...rest.slice(0,n).map(a=>a.id)]);
+   }
+  }
+ }
+ return [...sets.values()];
+}
 function departure(m,c,f,a,ctx=context(m,c,f)){
  const ids=new Set(a.ids||[]),origin=a.origin||m.field_armies?.[a.ids?.[0]]?.location_city_id;
  if(!origin)return {safe:false,penalty:0};
@@ -1873,10 +1991,11 @@ function departure(m,c,f,a,ctx=context(m,c,f)){
  const after=left.length||ownGuard>=100?Crisis.directThreat(virtual,board,f,origin):{ratio:0};
  // The chief's actual location, not a historical city, is the hard survival constraint.
  if(left.some(unit=>chief(m,unit))&&after.ratio>=Crisis.META.hqSevereEffectivePowerRatio)return{safe:false,penalty:0,origin_ratio:after.ratio};
- let penalty=Math.max(0,after.ratio-Math.max(1,ctx.threat(origin).ratio))*24;
+ const exchange=frontExchange(m,c,f,a,ctx,origin,left,ownGuard,after);
+ let penalty=exchange.cost;
  if(!left.length&&ownGuard<100){
   const supplying=Object.values(m.field_armies||{}).filter(unit=>unit.faction===f&&unit.supply_city_id===origin&&active(m.battles?.[unit.battle_id])&&!ids.has(unit.id)).reduce((n,unit)=>n+unit.manpower,0);
-  penalty+=cityValue(m,c,f,origin)*.3+(supplying?Math.min(70,20+supplying/150):0);
+  penalty+=(supplying?Math.min(70,20+supplying/150):0);
  }
  if([...ids].some(id=>chief(m,m.field_armies[id]))){
   // For an attack the hostile defenders have not disappeared. Attack evaluation handles that risk.
@@ -1889,7 +2008,7 @@ function departure(m,c,f,a,ctx=context(m,c,f)){
  penalty+=trust.policy.penalty;
  const targetRatio=a.type==='MOVE'?Crisis.directThreat(virtual,board,f,a.target).ratio:0;
  if(a.type==='MOVE'&&targetRatio>=1.30&&targetRatio>=ctx.threat(origin).ratio)return{safe:false,penalty:0,target_ratio:targetRatio};
- return {safe:true,penalty,origin_ratio:after.ratio,target_ratio:targetRatio,control_transition:transition,trust_policy:trust.policy};
+ return {safe:true,penalty,exchange,origin_ratio:after.ratio,target_ratio:targetRatio,control_transition:transition,trust_policy:trust.policy};
 }
 function fieldCandidates(m,c,f,ctx=context(m,c,f)){
  const rows=[],state={...m,current_faction:f};
@@ -1967,8 +2086,10 @@ function attackCandidate(m,c,f,ids,origin,target,route,ctx){
  if(expected<1.05||worst<.80)return null;
  const action={type:'ATTACK',ids,leader,origin,target,route:route==='LANDING_ATTACK'?route:'ATTACK',tactic,strategic_reason:'CURRENT_FRONT_OPPORTUNITY',operational_reason:'EFFECTIVE_POWER_ATTACK'};
  const leave=departure(m,c,f,action,ctx);if(!leave.safe)return null;
- const score=67+cityValue(m,c,f,target)*.35+Math.min(32,(expected-1)*20)+(worst>=cfg.result_thresholds.victory?14:0)-leave.penalty-(landing?.penalty||0);
- return {operation:'EFFECTIVE_POWER_ATTACK',score,combat_value:{expected,worst,arrival,departure:leave,landing_assessment:landing},action};
+ const targetStake=frontStake(m,c,f,target,ctx);
+ const prize=(targetStake.base-targetStake.reserves+targetStake.own+targetStake.denial)*.36;
+ const score=67+prize+Math.min(32,(expected-1)*20)+(worst>=cfg.result_thresholds.victory?14:0)-leave.penalty-(landing?.penalty||0);
+ return {operation:'EFFECTIVE_POWER_ATTACK',score,combat_value:{expected,worst,arrival,prize,departure:leave,landing_assessment:landing},action};
 }
 function movementCandidates(m,c,f,ctx){
  const rows=[],enemy=enemyOf(f),owned=id=>control(m,id)===f;
@@ -2026,10 +2147,20 @@ function operationalCandidates(m,c,f){
  const ctx=context(m,c,f),rows=[...movementCandidates(m,c,f,ctx),...fieldCandidates(m,c,f,ctx)];
  for(const origin of new Set(ctx.army.filter(a=>ready(m,a)).map(a=>a.location_city_id))){
   const force=ctx.at(origin).filter(a=>ready(m,a)),nonChief=force.filter(a=>!chief(m,a));
-  const groups=[...force.map(a=>[a.id]),...(nonChief.length>1?[nonChief.map(a=>a.id)]:[]),...(force.length>1?[force.map(a=>a.id)]:[])];
+  const groups=attackGroups(m,force);
   for(const route of ['ATTACK','LANDING_ATTACK']){
    let targets=[];try{targets=C.getCommandCandidates(c,{command_type:route,origin_city_id:origin,faction:f});}catch{}
-   for(const target of targets.filter(id=>control(m,id)===enemyOf(f)))for(const ids of groups){const row=attackCandidate(m,c,f,ids,origin,target,route,ctx);if(row)rows.push(row);}
+   for(const target of targets.filter(id=>control(m,id)===enemyOf(f))){
+    // Bound expensive tactical forecasts: compare one best intermediate
+    // formation per target/route, preserving all original legal formations.
+    let split=null;
+    for(const ids of groups){
+     const row=attackCandidate(m,c,f,ids,origin,target,route,ctx);if(!row)continue;
+     if(ids.length===1||ids.length===force.length||ids.length===nonChief.length&&ids.every(id=>nonChief.some(a=>a.id===id)))rows.push(row);
+     else if(!split||row.score>split.score)split=row;
+    }
+    if(split)rows.push(split);
+   }
   }
  }
  Operations.applyRows(m,c,f,rows,ctx);
@@ -2696,10 +2827,15 @@ function ensureFirstVoteCampaign(m,c){
  return holder.first_vote_campaign;
 }
 function actionCampaignColony(c,a){const id=a?.target||a?.city||a?.origin;return id&&c.cities?.[id]?.parent_colony_id||null;}
-function applyFirstVoteCampaignWeights(m,c,rows){
- const campaign=ensureFirstVoteCampaign(m,c);if(!campaign)return null;const target=campaign.target_colony,metrics=campaign.metrics||firstVoteCampaignMetrics(m,c,target);if(!metrics)return campaign;
+function applyFirstVoteCampaignWeights(m,c,rows,campaign=ensureFirstVoteCampaign(m,c)){
+ if(!campaign)return null;const target=campaign.target_colony,metrics=campaign.metrics||firstVoteCampaignMetrics(m,c,target);if(!metrics)return campaign;
  for(const row of rows){const a=row.action||{},colony=actionCampaignColony(c,a);if(colony!==target)continue;let bonus=0;
-  if(a.type==='OPINION')bonus=metrics.oneCommandFinish?64:0;
+  if(a.type==='OPINION'){
+    bonus=metrics.oneCommandFinish?64:0;
+    // Retain part of a funded two-step plan suppressed by the raw military cap.
+    if(!bonus&&metrics.estimatedCampaigns===2&&row.futureCommands===1&&row.strategic_balance_original_score>row.score)
+     bonus=Math.min(10,row.strategic_balance_original_score-row.score);
+  }
   else if(a.type==='SECURITY'||a.type==='STOCKPILE_AID')bonus=metrics.gap<=5?32:20;
   else if(a.type==='ATTACK')bonus=metrics.gap<=7?28:20;
   else if(a.type==='MOVE')bonus=metrics.ownFootprint===0?24:14;
@@ -2729,7 +2865,144 @@ function navalCandidates(m,c){
  }
  return result;
 }
+// A2: bounded one-month follow-up. Value mobile options, not another charge for lost stars.
+// A3: mutually exclusive catchments, recalculated on demand, not persistent commands.
+// A5: compare the leading ordinary retreat with legal, one-command relief.
+function reliefReview(m,c,f,rows,run){
+ const move=rows[0]?.action;
+ if(move?.type!=='MOVE'||move.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE')return;
+ const id=move.origin,city=c.cities[id];
+ if(!city||P.militaryControl(m,id,political)!==f)return;
+ const now=Crisis.directThreat(m,c,f,id).ratio;
+ if(now<1.30||!Number.isFinite(now))return;
+ const local=a=>a.type!=='MOVE'&&a.city===id;
+ const help=(a,r)=>a.type==='MOVE'&&a.target===id&&a.origin!==id&&
+  a.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE'&&r.departure?.safe&&!r.departure.exchange?.pivot&&
+  r.departure.origin_ratio<1&&!(a.ids||[]).includes(Crisis.chiefArmy(m,f)?.id);
+ const opts=['FORM','RECRUIT','GARRISON','MOVE'].flatMap(t=>rows.filter(r=>r.score>0&&r.operational_readiness?.admissible!==false&&r.action.type===t&&(local(r.action)||help(r.action,r))).slice(0,2));
+ const engine={army:E,naval:N,political:P,phaseConfig:phase,politicalConfig:political,cityConfig,battle:require('../runtime/battle_engine_v0_74_retreat.js')};
+ const stars=Number(city.politics.political_importance)||0;
+ const stake=stars*(P.supportFaction(city.politics.independence_support,political)===f?4:2)+(city.geography.is_port?6:0);
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ for(const r of opts){
+  let result;
+  try{result=run(clone(m),clone(c),clone(r.action),engine);}catch{continue;}
+  const v=result.military||result.state,b=result.cities||c;
+  if(!v||v.factions[f].commands_remaining!==m.factions[f].commands_remaining-1)continue;
+  const months=Logistics.balanceFor(v,b,id)?.months;
+  if(!(months>=2))continue;
+  const direct=Crisis.directThreat(v,b,f,id),future=Crisis.nextTurnThreat(v,b,f,id);
+  if(!direct.origin||direct.ratio>=1||future.ratio>=1.30)continue;
+  if(r.action.type==='MOVE'&&Crisis.nextTurnThreat(v,b,f,r.action.origin).ratio>=1.30)continue;
+  const margin=Math.min(1,(1-direct.ratio)/.20,(1.30-future.ratio)/.30);
+  const credit=stake*margin;
+  r.relief={now,after:direct.ratio,next:future.ratio,months,credit,original:r.score};
+  r.score+=credit;
+ }
+ rows.sort((a,b)=>b.score-a.score);
+}
+function regionalFronts(m,c){
+ const zone=id=>({ME:1,NH:1,MA:1,RI:1,CT:1,NY:2,NJ:2,PA:2,DE:2,MD:2,VA:3,NC:3,SC:3,GA:3})[c.cities[id]?.state_id];
+ const loc=new Map();
+ for(const u of Object.values(m.field_armies)){
+  if(u.faction!=='BRITISH'||!(u.manpower>0)||u.battle_id||!zone(u.location_city_id))continue;
+  const id=u.location_city_id;if(!loc.has(id))loc.set(id,[]);
+  loc.get(id).push(u);
+ }
+ const main=Crisis.chiefArmy(m,'BRITISH')?.location_city_id;
+ if(!zone(main))return [];
+ const used=new Set(),covered=new Set(),fronts=[];
+ function reserve(id){
+  const ring=[id,...Crisis.landNeighbors(c,id)].filter(x=>!covered.has(x));
+  const units=ring.flatMap(x=>loc.get(x)||[]);
+  if(id!==main&&(units.length<2||units.reduce((s,u)=>s+u.manpower,0)<2000))return;
+  fronts.push({id,zone:zone(id),ring,units:units.map(u=>u.id)});
+  used.add(zone(id));for(const x of ring)covered.add(x);
+ }
+ reserve(main);
+ const ranked=[];
+ for(const [id,group] of loc){
+  const city=c.cities[id],stars=+city.politics.political_importance;
+  if(used.has(zone(id))||covered.has(id)||stars<3||P.militaryControl(m,id,political)!=='BRITISH')continue;
+  const own=P.supportFaction(city.politics.independence_support,political)==='BRITISH';
+  if(!own&&!city.geography.is_port)continue;
+  ranked.push({id,value:stars*4+(own?10:0)+(city.geography.is_port?5:0)+Math.min(8,group.reduce((s,u)=>s+u.manpower,0)/500)});
+ }
+ ranked.sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id));
+ for(const x of ranked)if(!used.has(zone(x.id))&&!covered.has(x.id))reserve(x.id);
+ return fronts;
+}
+// A secondary plan may only refine a move already chosen by A2.
+// Do not create actions, compete with HQ, or promote an inadmissible row.
+function regionalReview(m,c,rows){
+ const top=rows[0],a=top?.action;
+ if(a?.type!=='MOVE'||!top.departure?.exchange||!a.ids?.length)return;
+ const fronts=regionalFronts(m,c),front=fronts.slice(1).find(x=>x.id===a.origin);
+ if(!front||fronts[0].ring.includes(a.target)&&a.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE')return;
+ const ex=top.departure.exchange, danger=Crisis.directThreat(m,c,'BRITISH',a.origin).ratio;
+ const local=rows.filter(r=>r.action.origin===a.origin&&r.action.type==='MOVE'&&r.departure?.exchange&&r.operational_readiness?.admissible!==false);
+ let pick,mode;
+ if(danger>=1.30&&ex.canHold<.2&&ex.forceShare<.99){
+  // One evacuation order instead of two: same or safer destination, sustainable logistics.
+  const safe=local.filter(r=>r.departure.exchange.forceShare>=.999&&a.ids.every(x=>r.action.ids.includes(x))&&
+    r.operational_readiness?.stage==='SUSTAINABLE'&&r.departure.target_ratio<=Math.min(1,top.departure.target_ratio+.02)&&
+    (r.action.target===a.target||front.ring.includes(r.action.target)&&r.action.route==='MOVE'));
+  const hqUrgent=fronts[0].ring.includes(a.target)&&Crisis.directThreat(m,c,'BRITISH',a.target).ratio>=1;
+  const grade=r=>r.score+(r.action.route==='MOVE'&&front.ring.includes(r.action.target)&&!hqUrgent?18:0);
+  pick=safe.filter(r=>!hqUrgent||r.action.target===a.target).sort((x,y)=>grade(y)-grade(x))[0];
+  if(!pick||grade(pick)+Math.min(36,20*danger)<top.score)return;
+  mode='EVACUATE_TOGETHER';
+ }else if(ex.canHold>.65&&ex.pivot&&ex.months>=2){
+  // With a defensible base, prefer a smaller move serving the same objective.
+  pick=local.find(r=>r.action.target===a.target&&r.score>=top.score-12&&!r.departure.exchange.pivot&&r.departure.origin_ratio<1&&r.departure.target_ratio<1&&r.operational_readiness?.stage==='SUSTAINABLE');
+  if(!pick)return;
+  mode='KEEP_SCREEN';
+ }else return;
+ pick.regional_review={mode,center:front.id,previous:pick.score};
+ pick.score=top.score+.01;
+ rows.splice(rows.indexOf(pick),1);rows.unshift(pick);
+}
+
+function compareFrontPlans(m,c,rows){
+ const snap=Crisis.buildSnapshot(m,c,'BRITISH'),id=snap.hqCityId;
+ if(!id||snap.crisisTriggered)return;
+ const group=Object.values(m.field_armies).filter(x=>x.faction==='BRITISH'&&x.location_city_id===id&&x.manpower>0&&!x.battle_id);
+ const senior=u=>['総司令官','方面軍司令官'].includes(m.commanders[u.commander_id]?.role);
+ if(group.length<2||!group.some(senior))return;
+ const mass=group.reduce((s,x)=>s+x.manpower,0), clamp=x=>Math.max(0,Math.min(1,x));
+ const next=snap.nextTurnEnemyToFriendlyPowerRatio, now=snap.enemyToFriendlyPowerRatio;
+ const supply=Logistics.balanceFor(m,c,id)?.months??0;
+ const history=m.ai_strategy_state.BRITISH, last=history.frontForecast;
+ const month=m.calendar.year*12+m.calendar.month;
+ // Compare observed pressure trend with feasible recruitment, not the number of legal attack targets.
+ const prior=last?.id===id&&last.month===month?last.prior:last?.id===id&&last.month===month-1?last.pressure:null;
+ const pressure=now*mass;
+ history.frontForecast={id,month,pressure,prior};
+ const growth=prior?Math.max(-.08,Math.min(.15,(pressure-prior)/mass)):0;
+ const gain=Math.max(0,...rows.filter(r=>r.action.city===id&&r.action.type==='RECRUIT').map(r=>Math.max(0,(r.field_value?.mission?.before_threat||0)-(r.field_value?.mission?.after_threat||0))));
+ const projection=Math.max(now,next+growth-gain);
+ const weight=clamp((1.10-projection)/.13)*clamp((supply-1)/1.5)*clamp((now-.34)/.30);
+ if(!weight)return;
+ for(const row of rows){
+  const a=row.action,ex=row.combat_value?.departure?.exchange||row.departure?.exchange;
+  let delta=0;
+  if(a.origin===id&&ex&&!ex.relief&&['ATTACK','MOVE'].includes(a.type)){
+   const left=group.filter(u=>!(a.ids||[]).includes(u.id));
+   const commandLoss=left.length<2||!left.some(senior);
+   const targetChief=Object.values(m.field_armies).some(u=>u.faction==='PATRIOT'&&u.location_city_id===a.target&&m.commanders[u.commander_id]?.role==='総司令官');
+   const option=commandLoss?Math.min(18,6*(group.length-1)):0;
+   const followup=ex.local?0:Math.min(12,4+8*ex.forceShare);
+   delta=-weight*(option+followup)*(targetChief?.12:ex.local?.45:1);
+  }else if(a.city===id&&row.field_value&&['TRAINING','RECRUIT'].includes(a.type)){
+   const mission=row.field_value.mission;
+   const improvement=Math.max(0,(mission?.before_threat||0)-(mission?.after_threat||0));
+   delta=weight*(Math.min(10,improvement*550)+(senior(m.field_armies[a.army_id])?4:0)+2);
+  }
+  if(delta){row.score+=delta;row.front_plan={projection,growth,gain,weight,delta};}
+ }
+}
 function valuePlan(m,c,normal,allowRepair=true){
+ const goalPlan=ensureFirstVoteCampaign(m,c);
  const votes=P.voteTally(c,political).BRITISH;
  let rows=(normal.candidates||[]).filter(row=>row.action?.type!=='OPINION').map(row=>({...row,action:{...row.action}}));
  rows.push(...reachableVoteCandidates(m,c),...Civil.opinionCandidates(m,c,'BRITISH'),...navalCandidates(m,c),...Civil.candidates(m,c,'BRITISH'),...(allowRepair?Civil.repairCandidates(m,c,'BRITISH'):[]),...Logistics.transportCandidates(m,c,'BRITISH'),...Logistics.disperseCandidates(m,c,'BRITISH'),...Logistics.requisitionCandidates(m,c,'BRITISH'),...[Logistics.chiefSupplyCandidate(m,c,'BRITISH')].filter(Boolean));
@@ -2739,7 +3012,8 @@ function valuePlan(m,c,normal,allowRepair=true){
  Civil.reweightPoliticalRows(m,c,'BRITISH',rows);
  Civil.applyStrategicBalance(m,c,'BRITISH',rows);
  rows=Garrison.applyPolicy(m,c,'BRITISH',rows);
- const firstVoteCampaign=applyFirstVoteCampaignWeights(m,c,rows);
+ const firstVoteCampaign=applyFirstVoteCampaignWeights(m,c,rows,goalPlan);
+ if(allowRepair)compareFrontPlans(m,c,rows);
  const votePortfolio=VotePortfolio.mixRows(m,c,rows);
  VotePortfolio.addCandidates(m,c,rows);
  const lateVote=LateVote.mixRows(m,c,rows);
@@ -2751,6 +3025,7 @@ function valuePlan(m,c,normal,allowRepair=true){
   if(!dedup.has(key)||dedup.get(key).score<row.score)dedup.set(key,row);
  }
  const evaluated=require('./operational_readiness_v1.js').applyRows(m,c,'BRITISH',[...dedup.values()]);ReserveFormation.preferEquivalentFlexibleFormation(m,c,'BRITISH',evaluated);const candidates=evaluated.filter(row=>row.score>0).sort((a,b)=>b.score-a.score);
+ if(allowRepair){reliefReview(m,c,'BRITISH',candidates,executeNonBattle);regionalReview(m,c,candidates);}
  return {...normal,readiness_rejections:evaluated.filter(r=>r.operational_readiness?.admissible===false),candidates,choice:candidates[0]||null,firstVoteCampaign,votePortfolio,lateVote};
 }
 function operationalCandidates(m,c){
@@ -2794,7 +3069,7 @@ function executeNonBattle(m,c,a,engines){
  if(['RECRUIT','TRAINING'].includes(a?.type)&&a.kind){const out=engines.army.improveFieldArmy(m,a.army_id,a.kind,engines.phaseConfig,c.cities[a.city]),cities=copy(c),city=cities.cities[a.city];city.stockpile.MATERIALS-=out.result.materials_cost;city.politics.independence_support=Math.max(0,Math.min(100,city.politics.independence_support+(out.result.support_change||0)));city.politics.public_cooperation=Math.max(0,Math.min(100,city.politics.public_cooperation+(out.result.cooperation_change||0)));return{military:out.state,cities,kind:a.type,city_id:a.city};}
  return base.executeNonBattle(m,c,a,engines);
 }
-module.exports={...base,chooseAction,operationalCandidates,strategicMode,defenseDecision,explainPlan,executeNonBattle,crossSwapPenalty,Crisis,TrustPolicy,navalCandidates,ensureFirstVoteCampaign,firstVoteCampaignMetrics,applyFirstVoteCampaignWeights,OFFICIAL_AI_REVISION:'2026-10-23-POST2-VOTE-LADDER',OFFICIAL_AI_BASELINE:'2026-09-30-V9-LOGISTICS-CIVIL-NAVAL-FIRST-VOTE-OFFICIAL'};
+module.exports={...base,regionalFronts,regionalReview,chooseAction,operationalCandidates,strategicMode,defenseDecision,explainPlan,executeNonBattle,crossSwapPenalty,Crisis,TrustPolicy,navalCandidates,ensureFirstVoteCampaign,firstVoteCampaignMetrics,applyFirstVoteCampaignWeights,OFFICIAL_AI_REVISION:'2026-10-23-POST2-VOTE-LADDER',OFFICIAL_AI_BASELINE:'2026-09-30-V9-LOGISTICS-CIVIL-NAVAL-FIRST-VOTE-OFFICIAL'};
 };
 modules['AI_OFFICIAL_CURRENT/political_strategy_official_v1.js']=function(require,module,exports){
 // Political strategy shared by the official AI development baseline.
@@ -2965,6 +3240,8 @@ function resolve(parent,req){if(!req.startsWith('.'))return req;const parts=(par
 function load(id,parent){id=parent?resolve(parent,id):id;if(aliases[id])return aliases[id]();if(cache[id])return cache[id].exports;if(!modules[id])throw new Error('AI bundle module missing: '+id+' from '+(parent||''));const module={exports:{}};cache[id]=module;modules[id]((req)=>load(req,id),module,module.exports);return module.exports;}
 
 const api=load("AI_OFFICIAL_CURRENT/royalist_strategy_ai_v9_official.js");const politics=load('AI_OFFICIAL_CURRENT/political_strategy_official_v1.js');
+// The staged assault planner must price both the attackers and their reserve.
+api.frontDeparture=load('AI_OFFICIAL_CURRENT/normal_operations_v1.js').departure;
 api.available=(state)=>state?.player_faction==='PATRIOT'&&state?.current_faction==='PATRIOT'&&Number(state?.factions?.BRITISH?.commands_remaining)>0;
 api.politicalDecisions=function(m,c){return politics.execute(m,c,'BRITISH');};
 window.RoyalistAiTurn=api;window.__RoyalistAiTurnRuntimeInfo={default_latest:true,baseline:api.OFFICIAL_AI_BASELINE||'2026-09-24'};

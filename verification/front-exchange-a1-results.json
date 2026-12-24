@@ -1,0 +1,5884 @@
+{
+  "baseline_first_order": {
+    "trade29": {
+      "seed": 29,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "trade521": {
+      "seed": 521,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "trade73": {
+      "seed": 73,
+      "supply": false,
+      "approved": [
+        true,
+        false,
+        false
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "trade765": {
+      "seed": 765,
+      "supply": false,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "trade104": {
+      "seed": 104,
+      "supply": false,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "trade11": {
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "supply521": {
+      "seed": 521,
+      "supply": true,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "supply73": {
+      "seed": 73,
+      "supply": true,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "supply104": {
+      "seed": 104,
+      "supply": true,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "supply29": {
+      "seed": 29,
+      "supply": true,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "supply11": {
+      "seed": 11,
+      "supply": true,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    },
+    "supply765": {
+      "seed": 765,
+      "supply": true,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "reserve": "ヘンリー・ノックス",
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 2
+    }
+  },
+  "A1_openings": {
+    "supply104": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 104,
+      "supply": true,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    },
+    "supply11": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": true,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5872506106268862,
+        "emergency": false
+      }
+    },
+    "supply29": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 29,
+      "supply": true,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    },
+    "supply521": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 521,
+      "supply": true,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    },
+    "supply73": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 73,
+      "supply": true,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5891491692670585,
+        "emergency": false
+      }
+    },
+    "supply765": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 765,
+      "supply": true,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    },
+    "trade104": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 104,
+      "supply": false,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    },
+    "trade11": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5872506106268862,
+        "emergency": false
+      }
+    },
+    "trade29": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 29,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    },
+    "trade521": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 521,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    },
+    "trade73": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 73,
+      "supply": false,
+      "approved": [
+        true,
+        false,
+        false
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5891491692670585,
+        "emergency": false
+      }
+    },
+    "trade765": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 765,
+      "supply": false,
+      "approved": [
+        true,
+        false,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5881981800521362,
+        "emergency": false
+      }
+    }
+  },
+  "A1_controlled_positions": {
+    "emergency": {
+      "arrival": 1,
+      "fixture": "crisis",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 1.2455549405459374,
+      "next": 1.3781743357076057,
+      "orders": [
+        {
+          "type": "MOVE",
+          "origin": "MA_03",
+          "target": "VA_04",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "BREAKTHROUGH_CRISIS",
+          "route": "SEA_MOVE",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        },
+        {
+          "type": "STOCKPILE_AID",
+          "target": "VA_04",
+          "reason": "CIVIL_CONSOLIDATION",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        },
+        {
+          "type": "TRAINING",
+          "target": "VA_04",
+          "reason": "STRENGTHEN_EXISTING_FRONT",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        }
+      ],
+      "mode": "BREAKTHROUGH_CRISIS",
+      "ranked": [
+        {
+          "score": 322.5,
+          "op": "BREAKTHROUGH_OPERATION_FRONT_RELOCATE",
+          "city": "VA_04",
+          "n": 4
+        },
+        {
+          "score": 289.5,
+          "op": "ADAPTIVE_GARRISON",
+          "city": "MA_03"
+        },
+        {
+          "score": 280.8,
+          "op": "BREAKTHROUGH_EMERGENCY_REINFORCE",
+          "city": "MA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 171.52,
+          "op": "BREAKTHROUGH_EMERGENCY_FORM",
+          "city": "MA_03"
+        },
+        {
+          "score": 171.45,
+          "op": "BREAKTHROUGH_EMERGENCY_FORM",
+          "city": "MA_03"
+        },
+        {
+          "score": 160.18,
+          "op": "BREAKTHROUGH_EMERGENCY_IMPROVE",
+          "city": "MA_03"
+        }
+      ],
+      "landing": [],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [],
+          "field": 0,
+          "guard": 0,
+          "control": "UNCONTROLLED"
+        },
+        "homeThreat": 0,
+        "hq": "VA_04",
+        "threat": 0.24957555127002662,
+        "emergency": false
+      }
+    },
+    "guard100": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 100,
+        "control": "BRITISH"
+      },
+      "threat": 0.7626645102007468,
+      "next": 0.9079724351214603,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 100,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 100,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 100,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 100,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 103.55,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "MA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 103.4,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "VA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 82.32,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 1,
+          "ratio": 1.0037548871942168,
+          "penalty": 24.525660961797552,
+          "cost": 24.525660961797552,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 80.27,
+          "op": "FIELD_FORCE_VALUE",
+          "city": "VA_04"
+        },
+        {
+          "score": 79.87,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 44.470141956613155,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "landing": [
+        {
+          "score": 79.87,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 44.470141956613155,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 100,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0039486053692521,
+        "hq": "VA_05",
+        "threat": 0.5872506106268862,
+        "emergency": false
+      }
+    },
+    "guard2500": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 2500,
+        "control": "BRITISH"
+      },
+      "threat": 0.6660560038910006,
+      "next": 0.7929574323853055,
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 6600,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 2500,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 2500,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "MOVE",
+          "origin": "VA_04",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_DUNMORE"
+          ],
+          "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+          "route": "MOVE",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 2500,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "STOCKPILE_AID",
+          "target": "VA_05",
+          "reason": "CIVIL_CONSOLIDATION",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 2500,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 129.59,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 2,
+          "ratio": 1.0132659161191098,
+          "penalty": 28.674165757804104,
+          "cost": 28.674165757804104,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 126.45,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "NY_02",
+          "n": 2,
+          "ratio": 1.0132659161191098,
+          "penalty": 28.674165757804104,
+          "cost": 28.674165757804104,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 104.54,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "MA_04",
+          "n": 2,
+          "ratio": 1.0132659161191098,
+          "penalty": 25.26596903649263,
+          "cost": 25.26596903649263,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 103.4,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "VA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 103.11,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "MA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "landing": [
+        {
+          "score": 72.47,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 3.1751021984470387,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON"
+          ],
+          "field": 5600,
+          "guard": 2500,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.013163158289466,
+        "hq": "VA_05",
+        "threat": 0.39944071081735116,
+        "emergency": false
+      }
+    },
+    "guard700": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 700,
+        "control": "BRITISH"
+      },
+      "threat": 0.7359710621808024,
+      "next": 0.8761931734981846,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 700,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 6600,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 700,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 700,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "STOCKPILE_AID",
+          "target": "VA_05",
+          "reason": "CIVIL_CONSOLIDATION",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 700,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 103.43,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "MA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 103.4,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "VA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 100.82,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 2,
+          "ratio": 1.2181086382222963,
+          "penalty": 62.74072793011003,
+          "cost": 62.74072793011003,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 97.68,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "NY_02",
+          "n": 2,
+          "ratio": 1.2181086382222963,
+          "penalty": 62.74072793011003,
+          "cost": 62.74072793011003,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 86.72,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 1,
+          "ratio": 0.9529681930679069,
+          "penalty": 18.130299479225197,
+          "cost": 18.130299479225197,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        }
+      ],
+      "landing": [
+        {
+          "score": 77.77,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 9.017540945718899,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON"
+          ],
+          "field": 5600,
+          "guard": 700,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.218233658069048,
+        "hq": "VA_05",
+        "threat": 0.4675684324798703,
+        "emergency": false
+      }
+    },
+    "lost": {
+      "arrival": 0.35,
+      "fixture": "pressure",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.9716286500007596,
+      "next": 1.1108964335590583,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "MA_04",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        },
+        {
+          "type": "STOCKPILE_AID",
+          "target": "VA_04",
+          "reason": "CIVIL_CONSOLIDATION",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 109.61,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "MA_04",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 55.421887391515185,
+          "cost": 55.421887391515185,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 103.4,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "VA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 94.68,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "MA_04",
+          "n": 3,
+          "ratio": 3.7344972099714306,
+          "penalty": 60.85517885706243,
+          "cost": 60.85517885706243,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 80.19,
+          "op": "FIELD_FORCE_VALUE",
+          "city": "VA_04"
+        },
+        {
+          "score": 77.71,
+          "op": "FIELD_FORCE_VALUE",
+          "city": "VA_04"
+        }
+      ],
+      "landing": [],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [],
+          "field": 0,
+          "guard": 0,
+          "control": "UNCONTROLLED"
+        },
+        "homeThreat": 0,
+        "hq": "MA_04",
+        "threat": 0.240561345295977,
+        "emergency": false
+      }
+    },
+    "safe": {
+      "arrival": 1,
+      "fixture": "weak",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.40905460417290435,
+      "next": 0.5749830287186823,
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 6600,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "MOVE",
+          "origin": "VA_04",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_DUNMORE"
+          ],
+          "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+          "route": "MOVE",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "STOCKPILE_AID",
+          "target": "VA_05",
+          "reason": "CIVIL_CONSOLIDATION",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 144.88,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 2,
+          "ratio": 0.7050975892473956,
+          "penalty": 5.2894672131147535,
+          "cost": 5.2894672131147535,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 144.55,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "NY_02",
+          "n": 2,
+          "ratio": 0.7500560937940502,
+          "penalty": 5.449754098360655,
+          "cost": 5.449754098360655,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 141.81,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "MA_04",
+          "n": 2,
+          "ratio": 0.8115099468580811,
+          "penalty": 3.3467901639344255,
+          "cost": 3.3467901639344255,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 113.23,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "MA_02",
+          "n": 2,
+          "ratio": 0.8115099468580811,
+          "penalty": 0.692439344262295,
+          "cost": 0.692439344262295,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 107.41,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 1,
+          "ratio": 0.5270694135312974,
+          "penalty": 2.4043032786885252,
+          "cost": 2.4043032786885252,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        }
+      ],
+      "landing": [
+        {
+          "score": 69.69,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 77.7775,
+          "cost": 77.7775,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON"
+          ],
+          "field": 5600,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 0.7052300961534289,
+        "hq": "VA_05",
+        "threat": 0.39944071081735116,
+        "emergency": false
+      }
+    },
+    "sea": {
+      "arrival": 1,
+      "fixture": "pressure",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.9716286500007596,
+      "next": 1.1108964335590583,
+      "orders": [
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 12200,
+          "during": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        },
+        {
+          "type": "MOVE",
+          "origin": "VA_04",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_DUNMORE"
+          ],
+          "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+          "route": "MOVE",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        },
+        {
+          "type": "STOCKPILE_AID",
+          "target": "VA_05",
+          "reason": "CIVIL_CONSOLIDATION",
+          "after": {
+            "armies": [],
+            "field": 0,
+            "guard": 0,
+            "control": "UNCONTROLLED"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 121.77,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 59.97414150581174,
+          "cost": 59.97414150581174,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 121.21,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "NY_02",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 59.97414150581174,
+          "cost": 59.97414150581174,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 116.54,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 3,
+          "ratio": 3.7344972099714306,
+          "penalty": 64.51190757182523,
+          "cost": 64.51190757182523,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 115.97,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "NY_02",
+          "n": 3,
+          "ratio": 3.7344972099714306,
+          "penalty": 64.51190757182523,
+          "cost": 64.51190757182523,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 109.61,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "MA_04",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 55.421887391515185,
+          "cost": 55.421887391515185,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "landing": [
+        {
+          "score": 121.77,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 59.97414150581174,
+          "cost": 59.97414150581174,
+          "canHold": 0.7225800181423101,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [],
+          "field": 0,
+          "guard": 0,
+          "control": "UNCONTROLLED"
+        },
+        "homeThreat": 0,
+        "hq": "VA_05",
+        "threat": 0.24560909250152818,
+        "emergency": false
+      }
+    },
+    "shortage": {
+      "arrival": 1,
+      "fixture": "shortage",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "TRANSPORT",
+          "origin": "VA_04",
+          "target": "MA_03",
+          "reason": "SUPPLY_COMMANDER_IN_CHIEF",
+          "route": "SEA_TRANSPORT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "SUSTAIN_FIELD_FORCE",
+      "ranked": [
+        {
+          "score": 299.26,
+          "op": "LOGISTICS_RESUPPLY",
+          "city": "MA_03"
+        },
+        {
+          "score": 195.62,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 20.387012304250565,
+          "cost": 20.387012304250565,
+          "canHold": 0.25515659955257275,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 194.65,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "NY_02",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 20.387012304250565,
+          "cost": 20.387012304250565,
+          "canHold": 0.25515659955257275,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 181.93,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "MA_04",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 18.779525727069355,
+          "cost": 18.779525727069355,
+          "canHold": 0.25515659955257275,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 150.59,
+          "op": "CURRENT_FRONT_MOVE",
+          "city": "VA_04",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 20.387012304250565,
+          "cost": 20.387012304250565,
+          "canHold": 0.25515659955257275,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 136.75,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 2,
+          "ratio": 1.322188361291637,
+          "penalty": 13.12841639760228,
+          "cost": 13.12841639760228,
+          "canHold": 0.25515659955257275,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "landing": [
+        {
+          "score": 195.62,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 20.387012304250565,
+          "cost": 20.387012304250565,
+          "canHold": 0.25515659955257275,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.6896420577049883,
+        "emergency": false
+      }
+    },
+    "stable": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 103.58,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "MA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 103.4,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "VA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 81.66,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 1,
+          "ratio": 1.012149501147392,
+          "penalty": 25.58276049664184,
+          "cost": 25.58276049664184,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 80.27,
+          "op": "FIELD_FORCE_VALUE",
+          "city": "VA_04"
+        },
+        {
+          "score": 80.17,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "landing": [
+        {
+          "score": 80.17,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5872506106268862,
+        "emergency": false
+      }
+    },
+    "thin": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.681688788760868,
+      "next": 0.8310156841946972,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 6600,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "STOCKPILE_AID",
+          "target": "VA_05",
+          "reason": "CIVIL_CONSOLIDATION",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON"
+            ],
+            "field": 5600,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 105.75,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 2,
+          "ratio": 1.175043910199077,
+          "penalty": 54.2145981695823,
+          "cost": 54.2145981695823,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 103.84,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "MA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 103.4,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "VA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 102.61,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "NY_02",
+          "n": 2,
+          "ratio": 1.175043910199077,
+          "penalty": 54.2145981695823,
+          "cost": 54.2145981695823,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 91.89,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 1,
+          "ratio": 0.8995088312322139,
+          "penalty": 11.355347053771204,
+          "cost": 11.355347053771204,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        }
+      ],
+      "landing": [
+        {
+          "score": 74.19,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 82.875,
+          "cost": 82.875,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON"
+          ],
+          "field": 5600,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.174782273249554,
+        "hq": "VA_05",
+        "threat": 0.4562934063029443,
+        "emergency": false
+      }
+    },
+    "withdraw": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "withdrawn",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "mode": "POLITICAL_POWER_CONVERSION",
+      "ranked": [
+        {
+          "score": 118.48,
+          "op": "PURPOSEFUL_RESERVE_FORMATION",
+          "city": "VA_04"
+        },
+        {
+          "score": 103.58,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "MA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 103.4,
+          "op": "CURRENT_FRONT_RETREAT",
+          "city": "VA_03",
+          "n": 1,
+          "ratio": 0,
+          "penalty": 27.6,
+          "cost": 12,
+          "canHold": 0,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        },
+        {
+          "score": 81.66,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 1,
+          "ratio": 1.012149501147392,
+          "penalty": 25.58276049664184,
+          "cost": 25.58276049664184,
+          "canHold": 1,
+          "classification": "SCREEN_RETAINED"
+        },
+        {
+          "score": 80.27,
+          "op": "FIELD_FORCE_VALUE",
+          "city": "VA_04"
+        },
+        {
+          "score": 80.17,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "landing": [
+        {
+          "score": 80.17,
+          "op": "EFFECTIVE_POWER_ATTACK",
+          "city": "VA_05",
+          "n": 4,
+          "ratio": 0,
+          "penalty": 83,
+          "cost": 83,
+          "canHold": 1,
+          "classification": "STRATEGIC_REDEPLOYMENT"
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5892505014077616,
+        "emergency": false
+      }
+    }
+  },
+  "A1_july": {
+    "hold": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "major_victory",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5872506106268862,
+        "emergency": false,
+        "lee": null,
+        "activePatriots": [
+          [
+            "CMD_PAT_WASHINGTON",
+            "MA_02",
+            6070
+          ],
+          [
+            "CMD_PAT_WARD",
+            "MA_04",
+            3200
+          ],
+          [
+            "CMD_PAT_SCHUYLER",
+            "NY_02",
+            2800
+          ],
+          [
+            "CMD_PAT_PUTNAM",
+            "CT_01",
+            2600
+          ],
+          [
+            "CMD_PAT_GREENE",
+            "MA_02",
+            3200
+          ],
+          [
+            "CMD_PAT_KNOX",
+            "MA_02",
+            1000
+          ]
+        ],
+        "response": [
+          {
+            "type": "STOCKPILE_AID",
+            "target": "VA_05",
+            "reason": "CIVIL_CONSOLIDATION",
+            "after": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            }
+          },
+          {
+            "type": "ATTACK",
+            "origin": "VA_05",
+            "target": "NY_02",
+            "units": [
+              "ARM_BRI_GAGE",
+              "ARM_RES_BRI_PERCY"
+            ],
+            "reason": "CURRENT_FRONT_OPPORTUNITY",
+            "route": "LANDING_ATTACK",
+            "men": 5060,
+            "during": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            },
+            "outcome": "major_victory",
+            "after": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            }
+          },
+          {
+            "type": "STOCKPILE_AID",
+            "target": "NY_02",
+            "reason": "CIVIL_CONSOLIDATION",
+            "after": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            }
+          }
+        ]
+      }
+    },
+    "withdraw": {
+      "arrival": 1,
+      "fixture": "standard",
+      "seed": 11,
+      "supply": false,
+      "approved": [
+        true,
+        true,
+        true
+      ],
+      "before": {
+        "armies": [
+          "ARM_BRI_GAGE",
+          "ARM_BRI_HOWE",
+          "ARM_BRI_CLINTON",
+          "ARM_BRI_BURGOYNE"
+        ],
+        "field": 12200,
+        "guard": 0,
+        "control": "BRITISH"
+      },
+      "threat": 0.767053022188686,
+      "next": 0.9131970756586215,
+      "orders": [
+        {
+          "type": "FORM",
+          "target": "VA_04",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_GAGE",
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 12200,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "ATTACK",
+          "origin": "MA_03",
+          "target": "VA_05",
+          "units": [
+            "ARM_BRI_GAGE"
+          ],
+          "reason": "CURRENT_FRONT_OPPORTUNITY",
+          "route": "LANDING_ATTACK",
+          "men": 4200,
+          "during": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          },
+          "outcome": "withdrawn",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        },
+        {
+          "type": "FORM",
+          "target": "VA_05",
+          "reason": "REINFORCE_ACTIVE_FRONT",
+          "after": {
+            "armies": [
+              "ARM_BRI_HOWE",
+              "ARM_BRI_CLINTON",
+              "ARM_BRI_BURGOYNE"
+            ],
+            "field": 8000,
+            "guard": 0,
+            "control": "BRITISH"
+          }
+        }
+      ],
+      "remaining": 0,
+      "july": {
+        "home": {
+          "armies": [
+            "ARM_BRI_HOWE",
+            "ARM_BRI_CLINTON",
+            "ARM_BRI_BURGOYNE"
+          ],
+          "field": 8000,
+          "guard": 0,
+          "control": "BRITISH"
+        },
+        "homeThreat": 1.0123552541140697,
+        "hq": "VA_05",
+        "threat": 0.5892505014077616,
+        "emergency": false,
+        "lee": "MD_03",
+        "activePatriots": [
+          [
+            "CMD_PAT_WASHINGTON",
+            "MA_02",
+            6070
+          ],
+          [
+            "CMD_PAT_WARD",
+            "MA_04",
+            3200
+          ],
+          [
+            "CMD_PAT_SCHUYLER",
+            "NY_02",
+            2800
+          ],
+          [
+            "CMD_PAT_LEE",
+            "MD_03",
+            1980
+          ],
+          [
+            "CMD_PAT_PUTNAM",
+            "CT_01",
+            2600
+          ],
+          [
+            "CMD_PAT_GREENE",
+            "MA_02",
+            3200
+          ],
+          [
+            "CMD_PAT_KNOX",
+            "MA_02",
+            1000
+          ]
+        ],
+        "guard": 700,
+        "response": [
+          {
+            "type": "STOCKPILE_AID",
+            "target": "VA_05",
+            "reason": "CIVIL_CONSOLIDATION",
+            "after": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            }
+          },
+          {
+            "type": "ATTACK",
+            "origin": "VA_05",
+            "target": "MD_03",
+            "units": [
+              "ARM_BRI_GAGE",
+              "ARM_RES_BRI_PERCY"
+            ],
+            "reason": "CURRENT_FRONT_OPPORTUNITY",
+            "route": "ATTACK",
+            "men": 5200,
+            "during": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            },
+            "outcome": "withdrawn",
+            "after": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            }
+          },
+          {
+            "type": "RECRUIT",
+            "target": "VA_04",
+            "reason": "STRENGTHEN_EXISTING_FRONT",
+            "after": {
+              "armies": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "field": 8000,
+              "guard": 0,
+              "control": "BRITISH"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "six_month_replays": {
+    "r14_british_seed73": [
+      {
+        "month": 1,
+        "period_after": "1775-07",
+        "star": {
+          "PATRIOT": 14,
+          "BRITISH": 0,
+          "UNCLAIMED": 162
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 0,
+          "NEUTRAL": 8
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "ATTACK",
+              "target": "VA_05",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "major_victory"
+            },
+            {
+              "type": "MOVE",
+              "target": "VA_05",
+              "origin": "VA_04",
+              "ids": [
+                "ARM_BRI_DUNMORE"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": "MOVE"
+            },
+            {
+              "type": "STOCKPILE_AID",
+              "target": "VA_05",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "PA_03",
+              "origin": "NY_02",
+              "ids": [
+                "ARM_PAT_SCHUYLER"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "PA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_PA",
+              "result": null
+            },
+            {
+              "type": "IMPROVE",
+              "target": "MA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "STRENGTHEN_EXISTING_FRONT",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 2,
+        "period_after": "1775-08",
+        "star": {
+          "PATRIOT": 11,
+          "BRITISH": 0,
+          "UNCLAIMED": 165
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 0,
+          "NEUTRAL": 8
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "ATTACK",
+              "target": "MA_04",
+              "origin": "VA_05",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE",
+                "ARM_BRI_DUNMORE"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "major_victory"
+            },
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            },
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "DENY_ENEMY_SEA_ROUTE",
+              "result": "NAVAL"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "MA_02",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            },
+            {
+              "type": "IMPROVE",
+              "target": "MA_02",
+              "origin": null,
+              "ids": [],
+              "reason": "STRENGTHEN_EXISTING_FRONT",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_02",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 3,
+        "period_after": "1775-09",
+        "star": {
+          "PATRIOT": 14,
+          "BRITISH": 5,
+          "UNCLAIMED": 157
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 0,
+          "NEUTRAL": 8
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "OPINION",
+              "target": "GA_02",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": "GARRISON"
+            },
+            {
+              "type": "MOVE",
+              "target": "GA_04",
+              "origin": "MA_04",
+              "ids": [
+                "ARM_BRI_DUNMORE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "SEA_MOVE"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "GARRISON",
+              "target": "CT_01",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NY_03",
+              "origin": "CT_01",
+              "ids": [
+                "ARM_PAT_PUTNAM"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 4,
+        "period_after": "1775-10",
+        "star": {
+          "PATRIOT": 18,
+          "BRITISH": 5,
+          "UNCLAIMED": 153
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 1,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            },
+            {
+              "type": "FORM",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "SECOND_VOTE_DETACHMENT",
+              "result": "FORM"
+            },
+            {
+              "type": "MOVE",
+              "target": "RI_01",
+              "origin": "MA_04",
+              "ids": [
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "MOVE"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "MA_01",
+              "origin": "MA_02",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_01",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 5,
+        "period_after": "1775-11",
+        "star": {
+          "PATRIOT": 18,
+          "BRITISH": 8,
+          "UNCLAIMED": 150
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 1,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "SC_02",
+              "origin": "GA_04",
+              "ids": [
+                "ARM_RES_BRI_PERCY"
+              ],
+              "reason": "SECOND_VOTE_DETACHMENT",
+              "result": "MOVE"
+            },
+            {
+              "type": "SECURITY",
+              "target": "SC_02",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_SC",
+              "result": "OPINION"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NY_01",
+              "origin": "NY_03",
+              "ids": [
+                "ARM_PAT_PUTNAM"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 6,
+        "period_after": "1775-12",
+        "star": {
+          "PATRIOT": 21,
+          "BRITISH": 8,
+          "UNCLAIMED": 147
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 1,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "SECURITY",
+              "target": "SC_02",
+              "origin": null,
+              "ids": [],
+              "reason": "SECOND_VOTE_CIVIC_MISSION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "SC_02",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_SC",
+              "result": "OPINION"
+            },
+            {
+              "type": "MOVE",
+              "target": "RI_02",
+              "origin": "RI_01",
+              "ids": [
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "MOVE"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "SECURITY",
+              "target": "NY_01",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NH_01",
+              "origin": "MA_01",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ]
+        }
+      }
+    ],
+    "r14_patriot_seed11": [
+      {
+        "month": 1,
+        "period_after": "1775-07",
+        "star": {
+          "PATRIOT": 13,
+          "BRITISH": 4,
+          "UNCLAIMED": 159
+        },
+        "votes": {
+          "PATRIOT": 4,
+          "BRITISH": 0,
+          "NEUTRAL": 9
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "CT_01",
+              "origin": "MA_02",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "BREAKTHROUGH_CRISIS",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "MD_01",
+              "origin": "VA_05",
+              "ids": [
+                "ARM_PAT_LEE"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "PA_03",
+              "origin": "NY_02",
+              "ids": [
+                "ARM_PAT_SCHUYLER"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "ATTACK",
+              "target": "MA_04",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "major_victory"
+            },
+            {
+              "type": "RECRUIT",
+              "target": "VA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "STRENGTHEN_EXISTING_FRONT",
+              "result": "RECRUIT"
+            },
+            {
+              "type": "STOCKPILE_AID",
+              "target": "VA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 2,
+        "period_after": "1775-08",
+        "star": {
+          "PATRIOT": 17,
+          "BRITISH": 4,
+          "UNCLAIMED": 155
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 0,
+          "NEUTRAL": 8
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "MA_02",
+              "origin": "CT_03",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NY_03",
+              "origin": "CT_01",
+              "ids": [
+                "ARM_PAT_PUTNAM"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "PA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_PA",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "STOCKPILE_AID",
+              "target": "VA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "VA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": "GARRISON"
+            },
+            {
+              "type": "MOVE",
+              "target": "GA_04",
+              "origin": "MA_04",
+              "ids": [
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "SEA_MOVE"
+            }
+          ]
+        }
+      },
+      {
+        "month": 3,
+        "period_after": "1775-09",
+        "star": {
+          "PATRIOT": 17,
+          "BRITISH": 9,
+          "UNCLAIMED": 150
+        },
+        "votes": {
+          "PATRIOT": 6,
+          "BRITISH": 0,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "OPINION",
+              "target": "MD_01",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_MD",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_02",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "STOCKPILE_AID",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            },
+            {
+              "type": "GARRISON",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": "GARRISON"
+            }
+          ]
+        }
+      },
+      {
+        "month": 4,
+        "period_after": "1775-10",
+        "star": {
+          "PATRIOT": 21,
+          "BRITISH": 9,
+          "UNCLAIMED": 146
+        },
+        "votes": {
+          "PATRIOT": 6,
+          "BRITISH": 1,
+          "NEUTRAL": 6
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "MA_01",
+              "origin": "MA_02",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_01",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            },
+            {
+              "type": "MOVE",
+              "target": "SC_04",
+              "origin": "GA_04",
+              "ids": [
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "SEA_MOVE"
+            },
+            {
+              "type": "SECURITY",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 5,
+        "period_after": "1775-11",
+        "star": {
+          "PATRIOT": 21,
+          "BRITISH": 9,
+          "UNCLAIMED": 146
+        },
+        "votes": {
+          "PATRIOT": 6,
+          "BRITISH": 1,
+          "NEUTRAL": 6
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "GARRISON",
+              "target": "CT_01",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NY_04",
+              "origin": "CT_01",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "SC_04",
+              "origin": "MA_04",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON"
+              ],
+              "reason": "CURRENT_FRONT_CONCENTRATION",
+              "result": "SEA_MOVE"
+            },
+            {
+              "type": "SECURITY",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "SECOND_VOTE_CIVIC_MISSION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_SC",
+              "result": "OPINION"
+            }
+          ]
+        }
+      },
+      {
+        "month": 6,
+        "period_after": "1775-12",
+        "star": {
+          "PATRIOT": 24,
+          "BRITISH": 14,
+          "UNCLAIMED": 138
+        },
+        "votes": {
+          "PATRIOT": 6,
+          "BRITISH": 2,
+          "NEUTRAL": 5
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "CT_01",
+              "origin": "NY_04",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "BREAKTHROUGH_CRISIS",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NH_01",
+              "origin": "MA_01",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "SECURITY",
+              "target": "NY_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "SC_03",
+              "origin": "SC_04",
+              "ids": [
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "MOVE"
+            },
+            {
+              "type": "OPINION",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_SC",
+              "result": "OPINION"
+            },
+            {
+              "type": "SECURITY",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "SECOND_VOTE_CIVIC_MISSION",
+              "result": null
+            }
+          ]
+        }
+      }
+    ],
+    "build_british_seed73": [
+      {
+        "month": 1,
+        "period_after": "1775-07",
+        "star": {
+          "PATRIOT": 14,
+          "BRITISH": 4,
+          "UNCLAIMED": 158
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 0,
+          "NEUTRAL": 8
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "FORM",
+              "target": "VA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "REINFORCE_ACTIVE_FRONT",
+              "result": "FORM"
+            },
+            {
+              "type": "ATTACK",
+              "target": "VA_05",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "major_victory"
+            },
+            {
+              "type": "STOCKPILE_AID",
+              "target": "VA_05",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "PA_03",
+              "origin": "NY_02",
+              "ids": [
+                "ARM_PAT_SCHUYLER"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "PA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_PA",
+              "result": null
+            },
+            {
+              "type": "IMPROVE",
+              "target": "MA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "STRENGTHEN_EXISTING_FRONT",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 2,
+        "period_after": "1775-08",
+        "star": {
+          "PATRIOT": 19,
+          "BRITISH": 9,
+          "UNCLAIMED": 148
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 0,
+          "NEUTRAL": 8
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "GA_04",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_BRI_HOWE",
+                "ARM_BRI_CLINTON"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "SEA_MOVE"
+            },
+            {
+              "type": "STOCKPILE_AID",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "VOTE_FOR_FUTURE_REINFORCEMENT",
+              "result": "OPINION"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "GARRISON",
+              "target": "MA_02",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "MA_03",
+              "origin": "MA_02",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "NAVAL_ACCESS_AND_FOREIGN_SUPPORT",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 3,
+        "period_after": "1775-09",
+        "star": {
+          "PATRIOT": 19,
+          "BRITISH": 9,
+          "UNCLAIMED": 148
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 1,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "VA_03",
+              "origin": "VA_05",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "BREAKTHROUGH_CRISIS",
+              "result": "MOVE"
+            },
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            },
+            {
+              "type": "MOVE",
+              "target": "GA_04",
+              "origin": "VA_04",
+              "ids": [
+                "ARM_BRI_DUNMORE"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": "SEA_MOVE"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "GARRISON",
+              "target": "MA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "NAVAL_POLITICAL_PRESSURE",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "CT_03",
+              "origin": "MA_04",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 4,
+        "period_after": "1775-10",
+        "star": {
+          "PATRIOT": 23,
+          "BRITISH": 5,
+          "UNCLAIMED": 148
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 1,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "VA_03",
+              "origin": "VA_04",
+              "ids": [
+                "ARM_RES_BRI_CORNWALLIS"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": "MOVE"
+            },
+            {
+              "type": "FORM",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "SECOND_VOTE_DETACHMENT",
+              "result": "FORM"
+            },
+            {
+              "type": "MOVE",
+              "target": "SC_02",
+              "origin": "GA_04",
+              "ids": [
+                "ARM_RES_BRI_PERCY"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "MOVE"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "NAVAL_ACCESS_AND_FOREIGN_SUPPORT",
+              "result": null
+            },
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "NAVAL_ACCESS_AND_FOREIGN_SUPPORT",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NH_03",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 5,
+        "period_after": "1775-11",
+        "star": {
+          "PATRIOT": 24,
+          "BRITISH": 8,
+          "UNCLAIMED": 144
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 1,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "SECURITY",
+              "target": "SC_02",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_SC",
+              "result": "OPINION"
+            },
+            {
+              "type": "SECURITY",
+              "target": "VA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "NAVAL_ACCESS_AND_FOREIGN_SUPPORT",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "NH_03",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "NY_02",
+              "origin": "PA_03",
+              "ids": [
+                "ARM_PAT_SCHUYLER"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            }
+          ]
+        }
+      },
+      {
+        "month": 6,
+        "period_after": "1775-12",
+        "star": {
+          "PATRIOT": 27,
+          "BRITISH": 8,
+          "UNCLAIMED": 141
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 1,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "NC_02",
+              "origin": "VA_03",
+              "ids": [
+                "ARM_RES_BRI_CORNWALLIS"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "MOVE"
+            },
+            {
+              "type": "SECURITY",
+              "target": "SC_02",
+              "origin": null,
+              "ids": [],
+              "reason": "SECOND_VOTE_CIVIC_MISSION",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "SC_02",
+              "origin": null,
+              "ids": [],
+              "reason": "VOTE_FOR_FUTURE_REINFORCEMENT",
+              "result": "OPINION"
+            }
+          ],
+          "PATRIOT": [
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "NAVAL_ACCESS_AND_FOREIGN_SUPPORT",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "ME_02",
+              "origin": "NH_03",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "STOCKPILE_AID",
+              "target": "NY_02",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ]
+        }
+      }
+    ],
+    "build_patriot_seed11": [
+      {
+        "month": 1,
+        "period_after": "1775-07",
+        "star": {
+          "PATRIOT": 14,
+          "BRITISH": 4,
+          "UNCLAIMED": 158
+        },
+        "votes": {
+          "PATRIOT": 4,
+          "BRITISH": 0,
+          "NEUTRAL": 9
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "CT_01",
+              "origin": "MA_02",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "BREAKTHROUGH_CRISIS",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "MD_01",
+              "origin": "VA_05",
+              "ids": [
+                "ARM_PAT_LEE"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "PA_03",
+              "origin": "NY_02",
+              "ids": [
+                "ARM_PAT_SCHUYLER"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "ATTACK",
+              "target": "MA_04",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_HOWE"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "major_victory"
+            },
+            {
+              "type": "ATTACK",
+              "target": "CT_03",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_BRI_CLINTON"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "victory"
+            },
+            {
+              "type": "RECRUIT",
+              "target": "VA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "STRENGTHEN_EXISTING_FRONT",
+              "result": "RECRUIT"
+            }
+          ]
+        }
+      },
+      {
+        "month": 2,
+        "period_after": "1775-08",
+        "star": {
+          "PATRIOT": 14,
+          "BRITISH": 4,
+          "UNCLAIMED": 158
+        },
+        "votes": {
+          "PATRIOT": 5,
+          "BRITISH": 0,
+          "NEUTRAL": 8
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "GARRISON",
+              "target": "CT_01",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "PA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_PA",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "CT_02",
+              "origin": "CT_01",
+              "ids": [
+                "ARM_PAT_WASHINGTON",
+                "ARM_PAT_PUTNAM",
+                "ARM_PAT_GREENE"
+              ],
+              "reason": "CURRENT_FRONT_CONCENTRATION",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "GA_03",
+              "origin": "CT_03",
+              "ids": [
+                "ARM_BRI_CLINTON"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": "SEA_MOVE"
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": "GARRISON"
+            },
+            {
+              "type": "MOVE",
+              "target": "MA_04",
+              "origin": "MA_03",
+              "ids": [
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_CONCENTRATION",
+              "result": "MOVE"
+            }
+          ]
+        }
+      },
+      {
+        "month": 3,
+        "period_after": "1775-09",
+        "star": {
+          "PATRIOT": 18,
+          "BRITISH": 4,
+          "UNCLAIMED": 154
+        },
+        "votes": {
+          "PATRIOT": 6,
+          "BRITISH": 0,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "OPINION",
+              "target": "MD_01",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_MD",
+              "result": null
+            },
+            {
+              "type": "MOVE",
+              "target": "MA_02",
+              "origin": "CT_02",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_02",
+              "origin": null,
+              "ids": [],
+              "reason": "DEFENSIVE_ROUTE_NODE",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "SECURITY",
+              "target": "GA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "GA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": "GARRISON"
+            },
+            {
+              "type": "OPINION",
+              "target": "GA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            }
+          ]
+        }
+      },
+      {
+        "month": 4,
+        "period_after": "1775-10",
+        "star": {
+          "PATRIOT": 18,
+          "BRITISH": 6,
+          "UNCLAIMED": 152
+        },
+        "votes": {
+          "PATRIOT": 6,
+          "BRITISH": 0,
+          "NEUTRAL": 7
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "ATTACK",
+              "target": "MA_03",
+              "origin": "MA_02",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "major_victory"
+            },
+            {
+              "type": "NAVAL",
+              "target": null,
+              "origin": null,
+              "ids": [],
+              "reason": "NAVAL_ACCESS_AND_FOREIGN_SUPPORT",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "VA_01",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_VA",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "STOCKPILE_AID",
+              "target": "GA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            },
+            {
+              "type": "ATTACK",
+              "target": "MA_03",
+              "origin": "MA_04",
+              "ids": [
+                "ARM_BRI_GAGE",
+                "ARM_BRI_BURGOYNE"
+              ],
+              "reason": "CURRENT_FRONT_OPPORTUNITY",
+              "result": "major_victory"
+            },
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            }
+          ]
+        }
+      },
+      {
+        "month": 5,
+        "period_after": "1775-11",
+        "star": {
+          "PATRIOT": 22,
+          "BRITISH": 6,
+          "UNCLAIMED": 148
+        },
+        "votes": {
+          "PATRIOT": 7,
+          "BRITISH": 1,
+          "NEUTRAL": 5
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "MOVE",
+              "target": "MA_01",
+              "origin": "MA_02",
+              "ids": [
+                "ARM_PAT_WARD"
+              ],
+              "reason": "PRESERVE_THREATENED_FIELD_FORCE",
+              "result": null
+            },
+            {
+              "type": "OPINION",
+              "target": "VA_02",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_VA",
+              "result": null
+            },
+            {
+              "type": "GARRISON",
+              "target": "CT_02",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "OPINION",
+              "target": "GA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "EXPAND_NEUTRAL_GA",
+              "result": "OPINION"
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_04",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": "GARRISON"
+            },
+            {
+              "type": "MOVE",
+              "target": "MA_03",
+              "origin": "MA_04",
+              "ids": [
+                "ARM_BRI_HOWE"
+              ],
+              "reason": "CURRENT_FRONT_CONCENTRATION",
+              "result": "MOVE"
+            }
+          ]
+        }
+      },
+      {
+        "month": 6,
+        "period_after": "1775-12",
+        "star": {
+          "PATRIOT": 22,
+          "BRITISH": 6,
+          "UNCLAIMED": 148
+        },
+        "votes": {
+          "PATRIOT": 7,
+          "BRITISH": 1,
+          "NEUTRAL": 5
+        },
+        "actions": {
+          "PATRIOT": [
+            {
+              "type": "TRANSPORT",
+              "target": "CT_02",
+              "origin": "CT_01",
+              "ids": [],
+              "reason": "SUSTAIN_COMMANDER_FRONT",
+              "result": "TRANSPORT"
+            },
+            {
+              "type": "GARRISON",
+              "target": "MA_01",
+              "origin": null,
+              "ids": [],
+              "reason": "HOLD_CITY",
+              "result": null
+            },
+            {
+              "type": "IMPROVE",
+              "target": "CT_02",
+              "origin": null,
+              "ids": [],
+              "reason": "STRENGTHEN_EXISTING_FRONT",
+              "result": null
+            }
+          ],
+          "BRITISH": [
+            {
+              "type": "MOVE",
+              "target": "SC_04",
+              "origin": "GA_03",
+              "ids": [
+                "ARM_BRI_CLINTON"
+              ],
+              "reason": "CURRENT_FRONT_EXPANSION",
+              "result": "SEA_MOVE"
+            },
+            {
+              "type": "FORM",
+              "target": "GA_03",
+              "origin": null,
+              "ids": [],
+              "reason": "UNCOVERED_FRONT",
+              "result": "FORM"
+            },
+            {
+              "type": "SECURITY",
+              "target": "SC_04",
+              "origin": null,
+              "ids": [],
+              "reason": "CIVIL_CONSOLIDATION",
+              "result": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "suites_exit_code": [
+    "shared-commander-survival-regression 0",
+    "beta8-portfolio-regression 0",
+    "patriot-base-campaign-regression 0",
+    "forced-coastal-battle-regression 0",
+    "patriot_attack_availability_incident_regression 0",
+    "beta20-continuation-activation-regression 0",
+    "tutorial-strategy-logic 0",
+    "tutorial-battle-logic 0",
+    "tutorial-r10-navigation 0",
+    "tutorial-r11-window-competition 0",
+    "tutorial-r12-extras 0",
+    "save-contract-regression 0"
+  ]
+}

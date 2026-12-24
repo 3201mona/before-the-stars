@@ -103,8 +103,21 @@ function planCandidate(m,c,f,origin,target,ids,alternativeRows,audit=null){
   const gain=25+value(c,target)*1.15+(Math.min(1.95,projected)-1.3)*34;
   const risk=(1.08-ratio)*35+(enemyReinf>0?9:0);
   const opportunity=(Number(reinforcement.manpower)||0)/500;
-  const time=13, score=69+gain-risk-opportunity-time;
-  const item={operation:'DELIBERATE_ENGAGEMENT',score,forecast:{horizon_months:3,first_ratio:ratio,decisive_ratio:projected,enemy_reinforcement_power:enemyReinf,own_reinforcement_id:reinforcement.id,alternative_best:alternativeRows[0]?.operation||null,alternative_score:Math.max(0,...alternativeRows.map(r=>horizonValue(r,c)))},action:{type:'ATTACK',ids,leader:B.selectBattlefieldLeader(m,ids),origin,target,route:'ATTACK',tactic:'normal_attack',strategic_reason:'THREE_MONTH_OPERATION_COMPARISON',operational_reason:'DELIBERATE_ENGAGEMENT',planned_reinforcement_id:reinforcement.id}};
+  // A1: price the projected two-order commitment, including the reserve's
+  // own source. Do not count the same source twice. This is a probe only.
+  const ai=f==='BRITISH'?window.RoyalistAiTurn:window.PatriotAiTurn;
+  const commits=new Map([[origin,ids.slice()]]);
+  if(!commits.has(reinforcement.location_city_id))commits.set(reinforcement.location_city_id,[]);
+  commits.get(reinforcement.location_city_id).push(reinforcement.id);
+  let sourceCost=0,unsafe=false;
+  if(ai?.frontDeparture)for(const [city,units] of commits){
+   const d=ai.frontDeparture(m,c,f,{type:'ATTACK',origin:city,target,ids:units,route:'ATTACK'});
+   if(!d.safe){unsafe=true;break;}
+   sourceCost+=d.penalty;
+  }
+  if(unsafe){audit?.bump('STAGED_FRONT_UNSAFE');continue;}
+  const time=13, score=69+gain-risk-opportunity-time-sourceCost;
+  const item={operation:'DELIBERATE_ENGAGEMENT',score,forecast:{horizon_months:3,source_cost:sourceCost,first_ratio:ratio,decisive_ratio:projected,enemy_reinforcement_power:enemyReinf,own_reinforcement_id:reinforcement.id,alternative_best:alternativeRows[0]?.operation||null,alternative_score:Math.max(0,...alternativeRows.map(r=>horizonValue(r,c)))},action:{type:'ATTACK',ids,leader:B.selectBattlefieldLeader(m,ids),origin,target,route:'ATTACK',tactic:'normal_attack',strategic_reason:'THREE_MONTH_OPERATION_COMPARISON',operational_reason:'DELIBERATE_ENGAGEMENT',planned_reinforcement_id:reinforcement.id}};
   if(!best||score>best.score)best=item;
  }
  if(best)audit?.bump('VALID_PLANNED_ATTACK');else audit?.bump('NO_VIABLE_RESERVE');

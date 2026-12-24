@@ -1,0 +1,904 @@
+{
+ "repository": "https://github.com/3201mona/before-the-stars.git",
+ "ref": "refs/heads/main",
+ "commit": "c51d2b8b69e56f77b3358ad198f6294f64e885be",
+ "files": {
+  ".gitignore": {
+   "sha256": "01e5e4729ed1ec1a66eb85f167756c08bf02a6600d2d76c150380aa2093e5ded",
+   "bytes": 159
+  },
+  ".nojekyll": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "BETA10_FORCED_COASTAL_LANDING_REPORT.md": {
+   "sha256": "825b967859ce356b5f4b8c8c6d108c0d4e63da440d31274ee3f19f69a7587ae9",
+   "bytes": 7527
+  },
+  "BETA10_WITHDRAWAL_MAP_FIX_REPORT.md": {
+   "sha256": "09e1fc4bb6dddf284a1841c52ebe5741da0713a5d4718c0babf28db2b799ccec",
+   "bytes": 2996
+  },
+  "BETA11_AI_TEMPO_DEVELOPMENT_REPORT.md": {
+   "sha256": "b2817620a9c9fcc33c1071a9d4af0647c54f8617db8ca7c2489712416f49f90e",
+   "bytes": 3424
+  },
+  "BETA12_PATRIOT_CONTROL_INCIDENT_REPORT.md": {
+   "sha256": "b12cad910a3135aba98b34199ecb7c575e5c98caa6f182ebbf6fe9ba93f87594",
+   "bytes": 3691
+  },
+  "BETA13_CITY_ACCESS_REPORT.md": {
+   "sha256": "8b63d395cb5c5373322bd2ae8d390c99d25e0d8a7e069b6d652ce3ee5e655e43",
+   "bytes": 3251
+  },
+  "BETA14_FLAG_LAYOUT_REPORT.md": {
+   "sha256": "cd5c812b8e7bd650c4bfe1844c7779ed614530d944b2fa190eda03fc7b692518",
+   "bytes": 4086
+  },
+  "BETA15_POLITICAL_REFERENCE_REPORT.md": {
+   "sha256": "d12dc06ce554504ef80ba9ffa5f4fc6286d72837140a9f7495151475b0b26f9a",
+   "bytes": 2056
+  },
+  "BETA16_INITIAL_BGM_CHIEF_SAFETY_REPORT.md": {
+   "sha256": "88d396ee98df603f1ea447a77b51894eec56a186037bb28277538b22132f2d04",
+   "bytes": 7364
+  },
+  "BETA16_MOBILIZATION_VICTORY_REPORT.md": {
+   "sha256": "2329d0e44d36d1a4fd58d19ecc2fd35a71a7dd7babd1eabbd9c3999c9bdb35e5",
+   "bytes": 1946
+  },
+  "BETA16_SHARED_COMMANDER_SURVIVAL_REPORT.md": {
+   "sha256": "51481e846d9a034ef52477e412e2b0910e6207e904e25dc6e61bbc64f50bce4f",
+   "bytes": 6702
+  },
+  "BETA17_RELEASE_REPORT.md": {
+   "sha256": "ccf4228292d03e874cb6e27ab84976e00900e418658306055a3c7150310eef6c",
+   "bytes": 3555
+  },
+  "BETA18_RELEASE_REPORT.md": {
+   "sha256": "6eb8d137a5cdfa270e461649d7c670820b0db9f70f4e0b793536638bdaca16cb",
+   "bytes": 3409
+  },
+  "BETA19_RELEASE_REPORT.md": {
+   "sha256": "5a0159f4e95846f9cc6e17e57f62a0f61aef23f5554a3ce9c009aed06bcdf01a",
+   "bytes": 3117
+  },
+  "BETA8_PLAYTEST_REPORT.md": {
+   "sha256": "4836e88706b51f2cfcbf127c3e2ebbf00d1bb01293cae03fc41ec055b5bb0104",
+   "bytes": 11319
+  },
+  "BETA9_BLOCKADE_AND_REINFORCEMENT_REPORT.md": {
+   "sha256": "c282f909478e00b7b7cdc039f32e84a45d5c3c85d7d56991e5be122f2b17ee7a",
+   "bytes": 6332
+  },
+  "BETA9_PATRIOT_BASE_CAMPAIGN_AUDIT.md": {
+   "sha256": "6d2e62d09abde7fbe439aa8c32d9c9e14dd257cc45da7f369d83a88181d3358e",
+   "bytes": 9331
+  },
+  "BETA9_STRATEGY_AUDIT.md": {
+   "sha256": "ee9dac73c732b16d679140028357e67d816da35f94d58db5a53ebb32c09432c3",
+   "bytes": 17249
+  },
+  "BTS_DEVELOPMENT_WORKFLOW_POLICY.md": {
+   "sha256": "99aee587b3342fce6257830b85a894186b73c5922c6a8d33f82893fc5c017bfc",
+   "bytes": 11195
+  },
+  "BTS_HANDOFF.md": {
+   "sha256": "834a25f3539f6433a5e12aab5cb3fb5c79c1cbfae0e5fe531fe1ff731d7ab545",
+   "bytes": 27343
+  },
+  "CHANGELOG.md": {
+   "sha256": "a92785bae088ce9b55afe06d2c7b5a300b4c26d27004673dd3a9f76a4694ec13",
+   "bytes": 41078
+  },
+  "LICENSE.txt": {
+   "sha256": "6ca140109bf2a419a9804b505808ffb037a4b0e9f9eb51a2bc960cc88adf8728",
+   "bytes": 812
+  },
+  "README.md": {
+   "sha256": "261a305be0cebe01a8d0338aefa878236a2f7827d025fe4a1f7bae3dce00ac08",
+   "bytes": 15126
+  },
+  "about.html": {
+   "sha256": "ced8c5a15c651e45216400625a6db4a83bfba97e833395273c68a27eab448743",
+   "bytes": 4733
+  },
+  "blockade-ui-resume-regression.cjs": {
+   "sha256": "d0b505a3c3686ed9c56adc56d65482d49a99e6108f1698c7589fcf34b20f602e",
+   "bytes": 3250
+  },
+  "index.html": {
+   "sha256": "80b40fda4a34bc2969a2ea764141d90ed69f165eb5fc06df9ea3e457ea35545b",
+   "bytes": 2412
+  },
+  "licenses/GeneralUser_GS.txt": {
+   "sha256": "88726e4b018fb66050054b6633a2996335b0f8fd4186251c20d0546fa0ab44fc",
+   "bytes": 2270
+  },
+  "licenses/VCSL_CC0.txt": {
+   "sha256": "7e4dec3df4120dc752ec994227cadf143ea425e30969e9bbb25332aedce8899e",
+   "bytes": 688
+  },
+  "release.json": {
+   "sha256": "5f3e258d95f4b7009816051e967458ba17e95be8f2a2d08656e9db8d3ea5e818",
+   "bytes": 229
+  },
+  "runtime/almanac.html": {
+   "sha256": "e5d3c59e5e9c86e800b1e347c4d45873a8f9f4c3a48301df93964ff3f5c8158b",
+   "bytes": 8732
+  },
+  "runtime/army_marker_offsets_v1.js": {
+   "sha256": "48c3640612a798a2b330c228d6b3edea963d840637db5461cfd0883e74dc2756",
+   "bytes": 7631
+  },
+  "runtime/army_phase2_engine_v0_74_retreat.js": {
+   "sha256": "88661c437322e17cc744d06dcaaaf1bfd9f1b5cb2fc361bd133221ae4337ab3a",
+   "bytes": 56802
+  },
+  "runtime/army_phase2_ui_v0_77_portraits.js": {
+   "sha256": "abc66f6713e6c9cd183042534909e933c4baa5d088e39e3843d2b37860d81c16",
+   "bytes": 88902
+  },
+  "runtime/assets/adjutants/british_adjutant.webp": {
+   "sha256": "fb7725e080c9ac74afad49485542d03818bdb2ad98cb11103a6ad7050afdab46",
+   "bytes": 13708
+  },
+  "runtime/assets/adjutants/patriot_adjutant.webp": {
+   "sha256": "278863d596178f4baec7c5f9f38c8ca151d9f8699f7fa30483d39d393f66098e",
+   "bytes": 18056
+  },
+  "runtime/assets/audio/command_phase/liberty_across_the_atlantic_loop.ogg": {
+   "sha256": "a92ebbdf8377d43f1a82af46c2c90b4e702a5535f8f71e7dbf03c5e874cd5476",
+   "bytes": 2213820
+  },
+  "runtime/assets/audio/defeat/defeat_bgm_lacrimosa_v1.mp3": {
+   "sha256": "a52b395e2fa499cfc3af2d5e065ec8335987f6ebcd0f13b61db403ec5905738f",
+   "bytes": 721649
+  },
+  "runtime/assets/audio/defeat/defeat_bgm_lacrimosa_v1.wav": {
+   "sha256": "5d5628f9135d9200222471b2fa33fcf0e8a88ce44979571819f85297430ed81c",
+   "bytes": 5292044
+  },
+  "runtime/assets/audio/major_event/BTS_MAJOR_EVENT_BGM_OFFICIAL.mp3": {
+   "sha256": "942cd0a8632745a75f87c606678051c15cd4ebad1acf762b961e079c96201fb3",
+   "bytes": 768043
+  },
+  "runtime/assets/audio/opening/before_the_stars_opening_bgm_official_v2.ogg": {
+   "sha256": "1e3b62912bf3de81094f27abd18743ba0118bbf5ab6a2ad58d3b39bdc83d5b85",
+   "bytes": 2207153
+  },
+  "runtime/assets/audio/opening/before_the_stars_opening_bgm_official_v2.wav": {
+   "sha256": "efa3feb30953b93835f39bd8a058c69808ba1471c7e8db6a65846b5ae5380a47",
+   "bytes": 9506902
+  },
+  "runtime/assets/audio/political_phase/before_the_stars_political_phase_bgm_official_v1_loop.wav": {
+   "sha256": "c862d6e4d762c02a9016630d52fc3cd5db4c06f8327f6c237882dd33b2594d93",
+   "bytes": 10080044
+  },
+  "runtime/assets/audio/sfx/battle_alert_buin_v2.ogg": {
+   "sha256": "f0660b36fe57f840715d9dbb78fb892c6f4a81a4ddb169123606babd7ad094b2",
+   "bytes": 6965
+  },
+  "runtime/assets/audio/sfx/month_start_chime.wav": {
+   "sha256": "e505b4b4b7e4158841abf6d97f8e456183f7aa1b42b158a5977f8607e6428f79",
+   "bytes": 132344
+  },
+  "runtime/assets/audio/sfx/status_down_bururiran_v1.ogg": {
+   "sha256": "6ac934efebad130d5bad663045ef5eff1d041abcec59a77beed392bc8abb33ef",
+   "bytes": 8451
+  },
+  "runtime/assets/audio/sfx/status_up_shakiin_v2.ogg": {
+   "sha256": "74b8143cdd852f5b650a089e278b7153776b31dabc22b0ad6a6394e3feda645f",
+   "bytes": 19796
+  },
+  "runtime/assets/audio/sfx/success_kiran_v1.ogg": {
+   "sha256": "cdb9c851cfc36ff92dd730c962a0375ca8edd39fced250cc342e8ef0d8e15772",
+   "bytes": 11074
+  },
+  "runtime/assets/audio/victory/victory_clear.mp3": {
+   "sha256": "b8c272b692a144bc5aa90d4745106607b0a561119ca890c7f5413a1f000c992e",
+   "bytes": 2258695
+  },
+  "runtime/assets/audio/victory/victory_clear.ogg": {
+   "sha256": "6e08378fbeba18fc4457bc98b8df9ae103cd3880a932d7dd7a4a1f142c51bcea",
+   "bytes": 1215640
+  },
+  "runtime/assets/audio/victory/victory_clear_manifest.json": {
+   "sha256": "905c45960d80c4127a08a11413c3ed725074750da79aa284c85197e33ee92e14",
+   "bytes": 683
+  },
+  "runtime/assets/city_views/farmland.png": {
+   "sha256": "87336bfb46618e5b1c2b3cd01a3af20a7482c0be29f2bf86287b92c6b437563b",
+   "bytes": 470069
+  },
+  "runtime/assets/city_views/forest.png": {
+   "sha256": "f77374b4b4df8e361ff577de8bb4781c4d5156ce87979518afba7a8d3a06bcc0",
+   "bytes": 486261
+  },
+  "runtime/assets/city_views/frontier.png": {
+   "sha256": "6640b4ec5c83a05b875f49869c57897ee660e46a1f7fadb42a65adf6a89d5ccd",
+   "bytes": 462545
+  },
+  "runtime/assets/city_views/metropolis.png": {
+   "sha256": "e46f47d75e1c2935425cc92560e02e7d29849c217d9bf1a7c879dcc5462cf239",
+   "bytes": 509677
+  },
+  "runtime/assets/city_views/plantation.png": {
+   "sha256": "1edc7f9ab9864b41426fe68b645259241c0b3737a333c063a3581069d658c7ff",
+   "bytes": 496859
+  },
+  "runtime/assets/city_views/political.png": {
+   "sha256": "94e51161192a33d2d76fd9a1220928ee14853d561a04032fc718785a9fcf8c50",
+   "bytes": 450335
+  },
+  "runtime/assets/city_views/port.png": {
+   "sha256": "af382e16ac3ea51c748fcbd188ba216721523d60b0a5c151a70b1918259718d4",
+   "bytes": 518808
+  },
+  "runtime/assets/city_views/river.png": {
+   "sha256": "511deb8fed767d0b0990334c8f1f7279bbc77c75d19a600c890629300544225c",
+   "bytes": 479368
+  },
+  "runtime/assets/commander_portraits/agnew.png": {
+   "sha256": "8b790413fed3979fb32b0f06f969f8afee78dcedc53940c9659818aee554f349",
+   "bytes": 39043
+  },
+  "runtime/assets/commander_portraits/allen.png": {
+   "sha256": "6c3aa9d31f27fe092cd22f5acdce120230d601ce42b2478983502eede2f0cad2",
+   "bytes": 39476
+  },
+  "runtime/assets/commander_portraits/arnold.png": {
+   "sha256": "58684d7e934ff32db99ff506c6dc858e5ae4370ce9b9f18bf4b3783bcd663085",
+   "bytes": 38906
+  },
+  "runtime/assets/commander_portraits/arnold_british.png": {
+   "sha256": "c74bd43574947a94488eb23c236bdf411fda8f67f6267483abb77743381f0e17",
+   "bytes": 34861
+  },
+  "runtime/assets/commander_portraits/brant.png": {
+   "sha256": "9bb2c90d8fa440e37b629503f0dfdcb64b83b830ad17cc6621d8cb383234ff56",
+   "bytes": 40400
+  },
+  "runtime/assets/commander_portraits/burgoyne.png": {
+   "sha256": "b60e1f1c0c88834a8b5cd492be8dc43f834557713980a06577fab26e1246afce",
+   "bytes": 40365
+  },
+  "runtime/assets/commander_portraits/carleton.png": {
+   "sha256": "b5bb30bfd1ed11c56a8e9e58f8cabda4a0bc43b8533bcf9aa41d9c06e370c78a",
+   "bytes": 37053
+  },
+  "runtime/assets/commander_portraits/clark.png": {
+   "sha256": "76df6ea73126d8cae6e2cd050b99aa77d8d947cfa7cc5100229196b252bb6123",
+   "bytes": 35620
+  },
+  "runtime/assets/commander_portraits/clinton.png": {
+   "sha256": "71f501a0f0e08de59221a968564ab614ee11e3264913ee08ab96899bddc89ba1",
+   "bytes": 37799
+  },
+  "runtime/assets/commander_portraits/cornwallis.png": {
+   "sha256": "87c2af67e6d791345bddc5a9de52613a5d0b2992bbbed8527c026cec13399590",
+   "bytes": 39156
+  },
+  "runtime/assets/commander_portraits/dekalb.png": {
+   "sha256": "01569b3497b746c8c791203fce06687c7d3e569533673c06041b89c92ec6bcdb",
+   "bytes": 41267
+  },
+  "runtime/assets/commander_portraits/delancey.png": {
+   "sha256": "4426aaa376bc08dcf302a41071dbef610c7e9fa08ae5095843ebc6d045e376d0",
+   "bytes": 38551
+  },
+  "runtime/assets/commander_portraits/donop.png": {
+   "sha256": "5fc1df95723fe9f7277defa995868f8860a65849b49d340426b1a506dfd5846c",
+   "bytes": 38431
+  },
+  "runtime/assets/commander_portraits/dunmore.png": {
+   "sha256": "7941bdc83437e2a22a83609bee9865f1ed051666dedc36e5d64c5943b0dd7e21",
+   "bytes": 38200
+  },
+  "runtime/assets/commander_portraits/erskine.png": {
+   "sha256": "49580f5cec6dd950e4a09bfe893487449aa00cf0141f18c54c6586e2af52fcf1",
+   "bytes": 38190
+  },
+  "runtime/assets/commander_portraits/ferguson.png": {
+   "sha256": "5fa4a219131ad92effbc746e5e46cb0c9c09832fcf611b741ac9878ba2efab7e",
+   "bytes": 40530
+  },
+  "runtime/assets/commander_portraits/fraser.png": {
+   "sha256": "1d70ffd0e50235f4fc1fb5720fb7e73cfff8c2cdd72e763f890298ce98bf2fed",
+   "bytes": 38646
+  },
+  "runtime/assets/commander_portraits/gage.png": {
+   "sha256": "9c7d964641ab28f5786eef11bd5ce77a3d04a19ee2931f8f0380479016f17eda",
+   "bytes": 38808
+  },
+  "runtime/assets/commander_portraits/gates.png": {
+   "sha256": "6020b6b1c48cc1a0ac411d93dd858e82ae7a768d96f0c1614dc2846f55dde990",
+   "bytes": 40022
+  },
+  "runtime/assets/commander_portraits/glover.png": {
+   "sha256": "84a24414eb2d26c1bea5e88364eb4ce2fbbc6b74d613e9ac08226d849ddd7cfb",
+   "bytes": 37127
+  },
+  "runtime/assets/commander_portraits/grant.png": {
+   "sha256": "c2270ab720377c719cfcac49eceb83add793a31395222f584c575d0747b39b97",
+   "bytes": 39752
+  },
+  "runtime/assets/commander_portraits/greene.png": {
+   "sha256": "7bb45a05e6e97db405b7d399630af8482da6895a389729843096c965e052e1e2",
+   "bytes": 38977
+  },
+  "runtime/assets/commander_portraits/grey.png": {
+   "sha256": "19219980fc0d894239fb9228821edfe1313122e9c58759247ee3e15e0f102dfb",
+   "bytes": 36700
+  },
+  "runtime/assets/commander_portraits/heath.png": {
+   "sha256": "38d90fb09bde8e2d58f561d92e5534a50799ec5345e76cd728cc551beb6c44db",
+   "bytes": 38430
+  },
+  "runtime/assets/commander_portraits/heister.png": {
+   "sha256": "aed34f55ddf6a3da2380d388d5a9525e65de3bb34507fb1e1e39540b5e2dd3a8",
+   "bytes": 40248
+  },
+  "runtime/assets/commander_portraits/howe.png": {
+   "sha256": "0141d59625a4fa9f21e98fea6968586acb455ca63c3784bb5da441cafb3233a0",
+   "bytes": 38978
+  },
+  "runtime/assets/commander_portraits/johnson.png": {
+   "sha256": "6308ea63d0dc6dad3c56a8ecffcc1f4575736afd929e088fe0841f879722345e",
+   "bytes": 36567
+  },
+  "runtime/assets/commander_portraits/knox.png": {
+   "sha256": "ec84fd9ab5d2b8f6c14813f67b6ccbe23b1bcbd3ef360ae957795b1acf53cd1b",
+   "bytes": 40505
+  },
+  "runtime/assets/commander_portraits/knyphausen.png": {
+   "sha256": "883fa4766b11d6b19e21ce33aa9161f25d4272d2349e75cf3a07f98b5d1dc9c7",
+   "bytes": 38341
+  },
+  "runtime/assets/commander_portraits/kosciuszko.png": {
+   "sha256": "8ca5d61ad9bad875ba48397cebe092864867073d49ead3b04617dd59e7eb2816",
+   "bytes": 37177
+  },
+  "runtime/assets/commander_portraits/lafayette.png": {
+   "sha256": "190527a705f6580f1e8d69eef50a5039c31a6bc651953d5c6bb1314ce47dbe79",
+   "bytes": 37901
+  },
+  "runtime/assets/commander_portraits/lee.png": {
+   "sha256": "004de54cb8d8ccbe515ba5a43f53a5b13d4e3d17489a2907e78466502aac27cc",
+   "bytes": 38642
+  },
+  "runtime/assets/commander_portraits/leslie.png": {
+   "sha256": "3d80084e482cd8249c045e25be57475e948b6283de821c47d4d9c5622e377caf",
+   "bytes": 37285
+  },
+  "runtime/assets/commander_portraits/lincoln.png": {
+   "sha256": "c05f7f27af44065f350e6ce2bad56fece5e51965d74810f717b76dc99f3c59aa",
+   "bytes": 39908
+  },
+  "runtime/assets/commander_portraits/marion.png": {
+   "sha256": "cb1842932a88044d6682560c98a152e923c14810dede1ecc97262cf6e810f7d6",
+   "bytes": 36956
+  },
+  "runtime/assets/commander_portraits/mcdougall.png": {
+   "sha256": "86cc25de7b40095026606cb306a66229cb2f50f6ce5c4eb731fd92d1d04b71e5",
+   "bytes": 39030
+  },
+  "runtime/assets/commander_portraits/montgomery.png": {
+   "sha256": "6d5141995cebf9d76387bbf9821cdd4715b4257b685671511e4fef5c97b32dc0",
+   "bytes": 37018
+  },
+  "runtime/assets/commander_portraits/morgan.png": {
+   "sha256": "8ed1f65d5033d66315b393d886f352967198527ed5a3270ccbeb3098039fba89",
+   "bytes": 45548
+  },
+  "runtime/assets/commander_portraits/ohara.png": {
+   "sha256": "e86f717222d4675638d1e27e1edd646b3f8e9b504c7f4f77da91c34648e585bf",
+   "bytes": 38628
+  },
+  "runtime/assets/commander_portraits/percy.png": {
+   "sha256": "bb82e19da79cd2df684ed12292696fec1eb34deda2a3dd49e62df12a27c8f2ad",
+   "bytes": 37954
+  },
+  "runtime/assets/commander_portraits/pickens.png": {
+   "sha256": "b520a0232a664a397d30581be27ac65bd706250d58611be53669c8cb34f94c7d",
+   "bytes": 39457
+  },
+  "runtime/assets/commander_portraits/pulaski.png": {
+   "sha256": "a74154fb4592e73fea7596326150009966b3d03a7b3d507e10a397a17a84691b",
+   "bytes": 39272
+  },
+  "runtime/assets/commander_portraits/putnam.png": {
+   "sha256": "54c2031aea54a9b042490144f594075238a2a3a84ac74308808f1f847fad0dca",
+   "bytes": 41802
+  },
+  "runtime/assets/commander_portraits/rall.png": {
+   "sha256": "956267edc879865a481f10725cc483348d02d0aad4c0d0bf9e32c7d1435c269a",
+   "bytes": 41798
+  },
+  "runtime/assets/commander_portraits/rawdon.png": {
+   "sha256": "d58b8421bd36d6c1e592c03473e1bde3ba1c8a7b6268c7752022d471b2d7850f",
+   "bytes": 37042
+  },
+  "runtime/assets/commander_portraits/riedesel.png": {
+   "sha256": "443acba9cc139ebcda056d6ab7ccb29c01ea02a1172cd95a0372044896b0d05e",
+   "bytes": 37412
+  },
+  "runtime/assets/commander_portraits/rochambeau.png": {
+   "sha256": "17ebcd57eedaf060320d8025f7b790c528f2c3c05631aab6d0a17f25c3bbb3d9",
+   "bytes": 43643
+  },
+  "runtime/assets/commander_portraits/rogers.png": {
+   "sha256": "1140c0e87af67075c3b4c715be1f2510a6113cb2796c8e64339df1ce6bd137d3",
+   "bytes": 93882
+  },
+  "runtime/assets/commander_portraits/schuyler.png": {
+   "sha256": "781d21edbfa08f637c229f536d06bb4f7cdec2cfa013cd4717fb0a6a0f8bdf65",
+   "bytes": 39921
+  },
+  "runtime/assets/commander_portraits/simcoe.png": {
+   "sha256": "073e39040fc88ca4cfb66454b1d5cb1ec57a600894800353b9db04c378973174",
+   "bytes": 38339
+  },
+  "runtime/assets/commander_portraits/skinner.png": {
+   "sha256": "9471b0e50b3384ac4a451c5eb21f238e4721c28ae81034ed5cb9d606acc74541",
+   "bytes": 37647
+  },
+  "runtime/assets/commander_portraits/stark.png": {
+   "sha256": "26497c13a2880547a96b5e91771bc150f9499db28feb530353b8cdc265b53fb7",
+   "bytes": 40620
+  },
+  "runtime/assets/commander_portraits/steuben.png": {
+   "sha256": "23a165a83570fc953c5256a108b1a9aa30b48360e49750323ae25bf2a5bddf98",
+   "bytes": 40240
+  },
+  "runtime/assets/commander_portraits/stirling.png": {
+   "sha256": "ff1f1f865ff5a3d3f3636679ae35d15181e6542330319ab7128ca31a17aeded1",
+   "bytes": 40896
+  },
+  "runtime/assets/commander_portraits/stleger.png": {
+   "sha256": "ff4765ca532aad17ff68b13f6bcf73bb333d7821793e23efc4688a1734a2288a",
+   "bytes": 36507
+  },
+  "runtime/assets/commander_portraits/sullivan.png": {
+   "sha256": "6c6c18ba937e259670b652a8823805214cf4f6c4a486af8bc3fc9abc9466761d",
+   "bytes": 39383
+  },
+  "runtime/assets/commander_portraits/sumter.png": {
+   "sha256": "d5618228f09cf5a4938c66deb2251100534b28dfe50ef4eabb83f4ab22a41879",
+   "bytes": 39669
+  },
+  "runtime/assets/commander_portraits/tarleton.png": {
+   "sha256": "58631686e9b060fc64ac0746c1cbc6ae47ec8ee2440d1d6378aa4b5a745f53ee",
+   "bytes": 34268
+  },
+  "runtime/assets/commander_portraits/ward.png": {
+   "sha256": "18813f909e08845a07778e9ef8b29e24ee7ed0a450b6f4900822f53a939ebabc",
+   "bytes": 39262
+  },
+  "runtime/assets/commander_portraits/washington.png": {
+   "sha256": "c48137740541ae4a00029a288d265c9e119bda4025bb625cdafeb0c8ae58b170",
+   "bytes": 39322
+  },
+  "runtime/assets/commander_portraits/wayne.png": {
+   "sha256": "f0efee7dd6479ab2d6bc48605a523cc291bbc735f7af7574355db933e9c6c11b",
+   "bytes": 37248
+  },
+  "runtime/assets/endings/defeat_battlefield.png": {
+   "sha256": "8630f347983081b66e276d5a319f187802c5bceeab72429f0ddb603e642f76ad",
+   "bytes": 2598491
+  },
+  "runtime/assets/endings/victory_british_parade.png": {
+   "sha256": "5234d86450b4430a1ff86a2dfd46a8bb88956a24f7875ce3507c83c8d2fbdc09",
+   "bytes": 2870038
+  },
+  "runtime/assets/endings/victory_countryside.png": {
+   "sha256": "d220d335f8bb449ecdbe2c2f1ea080cc62ba016d3c107535586efd45adebeaf1",
+   "bytes": 2966564
+  },
+  "runtime/assets/endings/victory_harbor.png": {
+   "sha256": "5644b87fee76f947f135b8f1d020fc39fbec41e62ddb6774b7e79880dd7509d3",
+   "bytes": 2999748
+  },
+  "runtime/assets/endings/victory_parade.png": {
+   "sha256": "5130fa0ab40240fa5db5aa7d38cfe9194770e70a4fa3e1c4148658568bbf3311",
+   "bytes": 3248967
+  },
+  "runtime/assets/event_scenes/arnold.png": {
+   "sha256": "5a0e8041e88fc7ec37cdfe27a8661ef36f00c35c4817e232dff4040ea207f972",
+   "bytes": 395617
+  },
+  "runtime/assets/event_scenes/ferguson.png": {
+   "sha256": "54ec7ac340b1cbe0e0fd50b5247914221e08e6f199d783a9436d309e54e0701e",
+   "bytes": 509197
+  },
+  "runtime/assets/event_scenes/france.png": {
+   "sha256": "81a8440bd48961f1297649c205650d31889c2489827bab8ef2d2aa08ae81a74b",
+   "bytes": 522049
+  },
+  "runtime/assets/event_scenes/german.png": {
+   "sha256": "f400f540542498cd2d969395b1f89cfec6e6f63d30549c0cb413df4efb00ebfb",
+   "bytes": 529835
+  },
+  "runtime/assets/event_scenes/spain.png": {
+   "sha256": "33d2cf9fdd5ea8ed522b1551c9e6b2422a60c15bb47b83e2baefa69a9de43de3",
+   "bytes": 536715
+  },
+  "runtime/assets/event_scenes/sumter.png": {
+   "sha256": "e3d25a08ab147608b702b1f4d444ae541195504a7e7271d1d9cdf43e2eacb097",
+   "bytes": 1563207
+  },
+  "runtime/assets/map/legacy_legend_cover_v1.png": {
+   "sha256": "370719d24440cc6d742d987f49749c13fcd26d18d28b37cd0fc541eb26984479",
+   "bytes": 259453
+  },
+  "runtime/assets/opening/01_pilgrim_arrival.png": {
+   "sha256": "e56e34be3c8f2466bd30b69f83afa4827b242b0023295b7d12e3268e727c7dbe",
+   "bytes": 2612459
+  },
+  "runtime/assets/opening/02_imperial_taxation.png": {
+   "sha256": "e35f2afddbd262b45ac739f6effed03c36e7e2b30705ed7b69ae34b8b737bf77",
+   "bytes": 2620774
+  },
+  "runtime/assets/opening/03_boston_massacre.png": {
+   "sha256": "9cf9d8029ed5755e40647987404e0c1debb31701b2841788596c2a84401fb8f6",
+   "bytes": 2379355
+  },
+  "runtime/assets/opening/04_boston_tea_party.png": {
+   "sha256": "743ce87fe20c2d6a7b9221998e588a328b176a58fbac5275757210c6e3ac4882",
+   "bytes": 2447270
+  },
+  "runtime/assets/opening/05_boston_port_closed.png": {
+   "sha256": "75e5aa44fd21eb1ee535cb8a06b27f6a25525e09c39b1932e77848cfd5c3522e",
+   "bytes": 2494982
+  },
+  "runtime/assets/opening/06_june_1775_standoff.png": {
+   "sha256": "5a0a613502a408c9b0cd23367064b4487bb3a87ba1e00a0670d8b945a384ec62",
+   "bytes": 2535696
+  },
+  "runtime/assets/political/continental_congress.png": {
+   "sha256": "b1d4da3bacdcf0b3b8ba79a93505ca423cd934fbc27534d052ed94b300955146",
+   "bytes": 2496779
+  },
+  "runtime/battle_army_marker_model_v1.js": {
+   "sha256": "979f1c45588006f7550e69926111234035a921efea4a52eb2e72b2775f8996ec",
+   "bytes": 1340
+  },
+  "runtime/battle_config_v0_1.js": {
+   "sha256": "4cfd952d2c09a6c50b9802b3ac25d2d703d9fb478bcf34e81541cd5a7865400f",
+   "bytes": 588
+  },
+  "runtime/battle_continuity_audit_v1.js": {
+   "sha256": "059b6d75b7110989d73fc63e575770a948dcb946eb7fa6af1e0ebe4fa753eb26",
+   "bytes": 5948
+  },
+  "runtime/battle_engine_v0_74_retreat.js": {
+   "sha256": "75e2e69a39f901c3c5414a42bc74c41fdae5797dc5e489380915eee4aa51157f",
+   "bytes": 64507
+  },
+  "runtime/battle_ui_v0_1.js": {
+   "sha256": "ee46f8b58ca8ba4769292ea92dd7e22cc85df492feb062f8358b39002bf14ca3",
+   "bytes": 49647
+  },
+  "runtime/blockade_maintenance_controller_v1.js": {
+   "sha256": "8293d8ca51a5d2bbf328953c8899ac687969864acc01b4d7215a87cd73360c42",
+   "bytes": 3192
+  },
+  "runtime/canonical_city_runtime_v0_74_retreat.js": {
+   "sha256": "55b2fcba7e717a3c74a0da815f965f9aa8654b218871f16d3664b7608a683e7b",
+   "bytes": 248065
+  },
+  "runtime/canonical_map_runtime_v0_66.js": {
+   "sha256": "1f0222ff189f758e6c36bfd9ac0bbbc8ba4351d4086bf19cc2c064eccbae317c",
+   "bytes": 49653
+  },
+  "runtime/canonical_naval_runtime_v0_67.js": {
+   "sha256": "e8ce4c960bd2f2622d1e825b2d7a7e5bed1d49d71f415b4d7884ef82cc181895",
+   "bytes": 22486
+  },
+  "runtime/city_command_engine_v0_18.js": {
+   "sha256": "bd5350b4ec8c70f68cec27badb877ad538b090d3810b2d9ac261baed345fca96",
+   "bytes": 24104
+  },
+  "runtime/city_control_policy_v1.js": {
+   "sha256": "19b6cd8308ce8bfc41b8fb5dd12009d76cd502b441aa53f1fcaf4d615cdbaf64",
+   "bytes": 3109
+  },
+  "runtime/command_phase_bgm_v3.js": {
+   "sha256": "951a4383d8c77f5e16a05874772a97f4f1bfb6b613a9c480a26a1489a77b845f",
+   "bytes": 5141
+  },
+  "runtime/commander_encyclopedia_data_v0_82.js": {
+   "sha256": "b4d374355d4305b104e437f90053bdf4b95eb27af47834888732a1419469f7be",
+   "bytes": 45646
+  },
+  "runtime/commander_event_engine_v0_77_portraits.js": {
+   "sha256": "45c8dfd608cd6a1b37659bf076107483810b6df3f0dbc97867bbd7339438a296",
+   "bytes": 15557
+  },
+  "runtime/commander_roster_runtime_v0_77_portraits.js": {
+   "sha256": "549e8563ceabaad4f5345710ee22a60d958251c550039cf2d99b915ba99cc0d8",
+   "bytes": 30744
+  },
+  "runtime/commander_survival_policy_v1.js": {
+   "sha256": "aa9300276265600bd76db493f5dbeaf1ec5e3a99651f1aed817d4fcbc83e5644",
+   "bytes": 9007
+  },
+  "runtime/continuation_battle_ai_v1.js": {
+   "sha256": "89dbf2158d21e5c352c414c5a29fe2ca44e152514dc416d1bd69017bf91109ab",
+   "bytes": 13469
+  },
+  "runtime/enemy_attack_intro_model_v1.js": {
+   "sha256": "c931c1dd8c2509e34e504ca85251d011cd4e280960d8ad40403a297fd492d01a",
+   "bytes": 4455
+  },
+  "runtime/enemy_attack_intro_v1.js": {
+   "sha256": "3de771d1d6f5144c26bfc2357ebcf15891aca16f7d17f2db20d4f10a98a32d3d",
+   "bytes": 12924
+  },
+  "runtime/event_notification_ui_v0_1.js": {
+   "sha256": "336520c30f9b5f732c70253236baab714e0a45a74a718eee2de8b2d4dcfc7bbd",
+   "bytes": 14143
+  },
+  "runtime/flag-layout-lab.html": {
+   "sha256": "198663f4371ef1a8ff248f6deeb6ad47bb36a525a7bf1e2005a0b618ba59f0b7",
+   "bytes": 6703719
+  },
+  "runtime/flag_layout_lab.js": {
+   "sha256": "8aea509ed592b4f37e4dec9e2b11299b84aee0b5cc6ee986253ea030a12b546c",
+   "bytes": 16006
+  },
+  "runtime/game.html": {
+   "sha256": "e86d846e5813d33b61ad7c2809423dc3a1afa1d2b4d207d4bb15304cb9206148",
+   "bytes": 6210708
+  },
+  "runtime/game_sfx_v1.js": {
+   "sha256": "1656398893afc00d45b68331f5dd043d8b02a3dea39716b7bba905cfef4006e9",
+   "bytes": 3042
+  },
+  "runtime/game_start_ui_v0_83_title_bgm.js": {
+   "sha256": "0c65cc6c2280f3c858baf29609f0896c61416d443d85bbe95c8c8f7f92e28049",
+   "bytes": 12564
+  },
+  "runtime/major_event_bgm_v1.js": {
+   "sha256": "566d55eeb04b1ce7c11d9b9bc701c77b17b942a8e5ef2a03e05d5742c5bdb8ba",
+   "bytes": 2895
+  },
+  "runtime/major_event_ui_v1.js": {
+   "sha256": "c6dd29adee1e97f3bf7637c8da67823c1eb5f281ef9fd7b371ffd6951bb932fd",
+   "bytes": 13901
+  },
+  "runtime/official_completion_v0_88_hq_collapse.js": {
+   "sha256": "e21f59db46d4ef73fe5a9fce11beadc65128b19a2fae8af20e9aebdc21dc9cb3",
+   "bytes": 37251
+  },
+  "runtime/opening_bgm_v2_title.js": {
+   "sha256": "fed0c81425457c6ccd5eb7570b44288222b67f1f6e1c9a5acad4b4bff1dce7a9",
+   "bytes": 2426
+  },
+  "runtime/opening_sequence_v0_89_title_bgm.js": {
+   "sha256": "73fb1dfb6adde54274bafe874a91e84781ea9e036f74fe2f8e7bbedbf345f5ee",
+   "bytes": 14708
+  },
+  "runtime/operation_campaign_ai_v1.js": {
+   "sha256": "0cba67b4ea8a7571ba54fefcc6e69ab440ed62515d7addafa9428625022ae744",
+   "bytes": 20434
+  },
+  "runtime/opponent_ai_router_v1.js": {
+   "sha256": "d8692baabb32372bce0a3f3f1d49f3e4a7bd31051abc97f1cf3e7c8122e79803",
+   "bytes": 489
+  },
+  "runtime/patriot_ai_official_browser_v2.js": {
+   "sha256": "ddd6c218f315235f4de216b82cbcec27616e42fc98538a686dad133372ad95b7",
+   "bytes": 231520
+  },
+  "runtime/patriot_ai_turn_ui_v1.js": {
+   "sha256": "7ff51cabdd867e0b690f17247905613810374b536dbc898ddc9e5a4f7e79f02b",
+   "bytes": 6427
+  },
+  "runtime/patriot_sparring_ai_v1_15.js": {
+   "sha256": "7380e0a68ab4f745306bb1d9e4f68758dcdca3eab50017714ab200b3246ab5d3",
+   "bytes": 2590
+  },
+  "runtime/phase2_data_v0_9_funds.js": {
+   "sha256": "4e008238ef49991b542a0594291f467e0b190f53f47fa6d65586351d097a5925",
+   "bytes": 36004
+  },
+  "runtime/political_phase_bgm_v1.js": {
+   "sha256": "5168d0c481850479dea115975c270027f2d708bcb31c7066336c8a164b31dbfb",
+   "bytes": 2257
+  },
+  "runtime/political_phase_data_v0_1.js": {
+   "sha256": "15cd64d27be8f194ec6429505de33c9109dcfa74208f1037104556df5921aefa",
+   "bytes": 14612
+  },
+  "runtime/political_phase_engine_v0_77_portraits.js": {
+   "sha256": "36de74272dfb4b8cc911e4c802e99eddd1ea23bcccffef788981ad27a069c837",
+   "bytes": 53510
+  },
+  "runtime/political_phase_runtime_patch_v0_72_commanders.js": {
+   "sha256": "780657617743eedc9e4b4ef1b87532db9d07e44f78cb773f50e16c5849fe1668",
+   "bytes": 11636
+  },
+  "runtime/political_phase_ui_v0_73_event_scope.js": {
+   "sha256": "cd65f519e5c44953bc165b1d65c8e3135407a1c3012b63fbe3d879c8a43348a2",
+   "bytes": 61229
+  },
+  "runtime/political_reference_model_v1.js": {
+   "sha256": "74f59f0f9ea1957625ac57ab524a4d750880387f66221f3d0fee4f5789b7b856",
+   "bytes": 3740
+  },
+  "runtime/political_tabs_ui_v0_72_commanders.js": {
+   "sha256": "26037607de1ff66bd89e057f5b2962f3b0824143a0d8773caca8cb63d201360b",
+   "bytes": 26838
+  },
+  "runtime/retreat_recovery_ai_guard_v1.js": {
+   "sha256": "e1d41d96ceafa12ae0c1605306b20e5534eeff38f856bd3265cdbd9bb36d7d10",
+   "bytes": 2137
+  },
+  "runtime/retreat_recovery_rule_v1.js": {
+   "sha256": "7fe3feafdf59b84957c6b2fb8214f640462e254bbeebdcd3b34e1f88a51b2b8c",
+   "bytes": 3932
+  },
+  "runtime/route_connection_lens_v1.css": {
+   "sha256": "c13b7634644d2f15962bf4ffe67fbbc26e2a01aa70e16a2b84dcb28083851b7f",
+   "bytes": 9038
+  },
+  "runtime/route_connection_lens_v1.js": {
+   "sha256": "0431936cfc3de0e009977afde172c02ced4519d89d267ecb13aefb8b97f7aa68",
+   "bytes": 17366
+  },
+  "runtime/royalist_ai_official_browser_v3.js": {
+   "sha256": "5d3b405abd964289a49731b58d9d66b3391fd658f79dd5791ed259f605e018cb",
+   "bytes": 249716
+  },
+  "runtime/royalist_ai_turn_ui_v1_15.js": {
+   "sha256": "5c06d7b12f287ed15a72cb6819c47c83cfe885ecd53f53c2a7cd75e31d61914f",
+   "bytes": 9505
+  },
+  "runtime/royalist_ai_turn_v1_15.js": {
+   "sha256": "27d1e8495ffab9f6992405a49b7c8bc11d25e57e70ef1d04cd3164bb72cd1f21",
+   "bytes": 5737
+  },
+  "runtime/strategy_battle_map_model_v1.js": {
+   "sha256": "791cf65da78655c9cc21cdd2be9f02cbba3ac4fad4894c9f4761a597b4f9ea4f",
+   "bytes": 8702
+  },
+  "runtime/strategy_battle_map_ui_v1.js": {
+   "sha256": "2f74d187ddcef8519b0edc77a011b89bb2da9c6120d871ef8587f21a441cbf74",
+   "bytes": 19374
+  },
+  "runtime/strategy_battle_map_v1.css": {
+   "sha256": "8b08d424312b81791c32380de963aafb035d0d8d709749a122fff6d661b18be4",
+   "bytes": 4799
+  },
+  "runtime/strategy_map_zoom_v1.js": {
+   "sha256": "070fec81add51b9c26e62094fc1762ac2cab6b320269b82be893689230a77b9e",
+   "bytes": 4858
+  },
+  "verification/approved_flag_interaction_regression.cjs": {
+   "sha256": "c4fb5f8659c354170cf0c7f8a3ef3e97fd363753b9cf76947979ea444b452f89",
+   "bytes": 2768
+  },
+  "verification/approved_flag_layout_regression.cjs": {
+   "sha256": "a3d410cc18a09955ca0ed65b0cf4f2acaf5a03797df3ecdaa237b70c8043cba5",
+   "bytes": 2546
+  },
+  "verification/beta10_bounded_ai_campaign.cjs": {
+   "sha256": "5c9e8bd903d824e2da1265af3f15ad14670cd6468c556d17a0c1f0b007725764",
+   "bytes": 11622
+  },
+  "verification/beta11-ai-tempo-regression.cjs": {
+   "sha256": "b630af153c9039d96a54e2b3aedbc8d5c3b6af7b5b88329d823e5c90b642a1bf",
+   "bytes": 6279
+  },
+  "verification/beta13-city-access-regression.cjs": {
+   "sha256": "2b931c344132a422f1b4ff3f8239f1e5e7ca37bdfcd998fbd2bd173b589fa817",
+   "bytes": 9163
+  },
+  "verification/beta14-mobilization-masking-regression.cjs": {
+   "sha256": "2158b56db4c6153c36c9ea585df51eaf034a7226457e5539d3296102c2abe698",
+   "bytes": 8317
+  },
+  "verification/beta14-political-reference-regression.cjs": {
+   "sha256": "df801990bae98c6350d83c9158291c57c70954ed16e57b0f86fac6fef7414328",
+   "bytes": 6650
+  },
+  "verification/beta16-victory-audio-regression.cjs": {
+   "sha256": "5efe6ef5e50c801ba28f2da68b91d41dd380811d84783a787e5c3a98bd594b14",
+   "bytes": 3756
+  },
+  "verification/beta17-release-results.json": {
+   "sha256": "72f0360dc5852684ccd8fbb64fd18f2ceb3ae6f7b118fbe9cd7ed781fe7652ea",
+   "bytes": 18240
+  },
+  "verification/beta18-release-results.json": {
+   "sha256": "4e70aae51eb4622b15655eda8f5fdef217f4812167648c4248448a832d27489e",
+   "bytes": 18198
+  },
+  "verification/beta19-connection-shapes-hud-regression.cjs": {
+   "sha256": "ba5be4ea94b75c92b71f1ea2a95f6125b97d425c0fdadde385ef8a162175c9ec",
+   "bytes": 4685
+  },
+  "verification/beta19-release-results.json": {
+   "sha256": "99b093973c7a24025dd6a16829d522e78aa89fd81a6df5a8421861515391ba7f",
+   "bytes": 18853
+  },
+  "verification/beta20-continuation-activation-regression.cjs": {
+   "sha256": "f7c6314d8f7d1f2f78d3962961a8d8622cdd0a0a7e17d2a028ae99c9b338f03e",
+   "bytes": 2745
+  },
+  "verification/beta8-portfolio-regression.cjs": {
+   "sha256": "ed6deeeccd2a735b2cf217a087860021d6001b12da54277ff2501069ef1d1a3a",
+   "bytes": 11013
+  },
+  "verification/beta9-combined-battle-state-audit.cjs": {
+   "sha256": "878c53c8c5964f98c9afd5d775d3694f2892b32f4c5ae0fec621f91eb342b5b1",
+   "bytes": 20755
+  },
+  "verification/beta9-withdrawal-map-ui-regression.cjs": {
+   "sha256": "bdab42ec93e2650dac8d0dd9ba6009bf412274a997c1af77797edb96d58243bb",
+   "bytes": 4165
+  },
+  "verification/blockade-combat-regression.cjs": {
+   "sha256": "50bf760fc2fe7e48ea2d3da8d12c71aa541d11a4d027f220431ecbd47b4fce80",
+   "bytes": 5636
+  },
+  "verification/blockade-monthly-and-reinforcement-regression.cjs": {
+   "sha256": "2783ed58ed62c3a44b3412f1fc1c5f2eed83cfea30a90245b5aa877523439a50",
+   "bytes": 7176
+  },
+  "verification/ferguson-location-regression.cjs": {
+   "sha256": "e1179cf542d2fc424f32319caf28e3c944d47cee995c062387192f55dfa28ea4",
+   "bytes": 4053
+  },
+  "verification/fixtures/STATE_beta7_1776_04_seed101.json": {
+   "sha256": "68c974a57c3e05aca5649a7ff4cd8db165c28bd5a46e4dedc10abd5acc645b3b",
+   "bytes": 391737
+  },
+  "verification/forced-coastal-battle-regression.cjs": {
+   "sha256": "427016b96fd64160af5cea0b61b7d6be4fa8c8eb01f65b64313002d4b78552f5",
+   "bytes": 10763
+  },
+  "verification/initial-bgm-and-chief-isolation-regression.cjs": {
+   "sha256": "a5916ae5aefb1813e58cba703774f4ded7e7fb0fd131b680fd0bf1acfe2bb849",
+   "bytes": 4262
+  },
+  "verification/initial-bgm-browser-probe.cjs": {
+   "sha256": "353f5324f1e16a9b9172ed0bdb87d4a02cd8e3cfe85a58885771e1eb21dd77f6",
+   "bytes": 3658
+  },
+  "verification/joint-attack-rank-diagnostic.cjs": {
+   "sha256": "769a783d983710784b7ff39c8bf9178bb96b33d8ca4793ee7fb167b438b97130",
+   "bytes": 14817
+  },
+  "verification/memory-mask-audit.json": {
+   "sha256": "162884d0421e8da6e6e006ae6f17ea6b3e576460943f181befdb47ca59d60178",
+   "bytes": 5888
+  },
+  "verification/patriot-base-campaign-regression.cjs": {
+   "sha256": "eb7c17f0b423c16abc84974e244b642ab3ccd43334c6b8a368696a49713d7465",
+   "bytes": 13661
+  },
+  "verification/patriot_attack_availability_incident_regression.cjs": {
+   "sha256": "12f13f12c83fadbccdbbc3d24e7e0970e8fa61daae7e16323e10be9896e2e8b0",
+   "bytes": 3663
+  },
+  "verification/route-lens-color-regression.cjs": {
+   "sha256": "b00af87ed1d83bbf27f2eddbed71bc01a23c3788bb33dff691895b365a651ebc",
+   "bytes": 2327
+  },
+  "verification/route-lens-integration-regression.cjs": {
+   "sha256": "b088b4c6f6bbb7ea7479bf4c0ed1fe888304cd0c0237019310e4a575777b64e1",
+   "bytes": 5765
+  },
+  "verification/shared-commander-survival-regression.cjs": {
+   "sha256": "81ef70d16b7c0959f03b3d2a9c9ee798d5e58eca23f3d2bd71bc3f1b0c4c47ae",
+   "bytes": 6108
+  },
+  "verification/stage3-battle-scenario.cjs": {
+   "sha256": "9bbb3545d9a4e1cc87b573bf1e7a8ce546d2cf1c102f690b4ff9a883b0e272ad",
+   "bytes": 8816
+  }
+ },
+ "release": "1.0.0-beta.22"
+}
