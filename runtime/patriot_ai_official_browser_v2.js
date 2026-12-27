@@ -2334,7 +2334,9 @@ function candidates(m,c,faction,existing=[]){
   });
   const independent=local.length===0&&near.length===0&&objective;
   const replacing=local.some(a=>m.commanders?.[a.commander_id]?.role==='総司令官')&&local.length===1||Boolean(objective)&&local.length===1&&Crisis.directThreat(m,c,faction,id).ratio>=.9;
-  if(!independent&&!replacing)continue;
+  // Beta 2: let a single army hold its base while a second covers the front.
+  const expansion=local.length===1&&!local[0].battle_id&&!replacing;
+  if(!independent&&!replacing&&!expansion)continue;
   let best=null;
   for(const commander of reserves){try{
    const preview=E.previewFieldArmyFormation(state,id,commander.id,phase);
@@ -2366,7 +2368,7 @@ function candidates(m,c,faction,existing=[]){
    if(!replacing)score+=Math.max(-12,Math.min(12,(advantage-1)*12));
   }
   if(existing.some(row=>row.action?.type==='FORM'&&row.action.city===id&&row.action.commander_id===p.commander_id))continue;
-  rows.push({operation:'PURPOSEFUL_RESERVE_FORMATION',score,formation_value:{mission,purpose:replacing?'REINFORCE_ACTIVE_FRONT':'UNCOVERED_FRONT',objective:objective||null,power:best.value,treasury_cost:p.treasury_cost,command_cost:p.command_cost,supply_months:balance.months,recruit_comparison:recruit,efficiency},action:{type:'FORM',city:id,commander_id:p.commander_id,strategic_reason:replacing?'REINFORCE_ACTIVE_FRONT':'UNCOVERED_FRONT',operational_reason:'PURPOSEFUL_RESERVE_FORMATION'}});
+  rows.push({operation:'PURPOSEFUL_RESERVE_FORMATION',score,formation_value:{mission,purpose:expansion?'FIELD_DEPTH':replacing?'REINFORCE_ACTIVE_FRONT':'UNCOVERED_FRONT',objective:objective||null,power:best.value,treasury_cost:p.treasury_cost,command_cost:p.command_cost,supply_months:balance.months,recruit_comparison:recruit,efficiency},action:{type:'FORM',city:id,commander_id:p.commander_id,strategic_reason:expansion?'FIELD_DEPTH':replacing?'REINFORCE_ACTIVE_FRONT':'UNCOVERED_FRONT',operational_reason:'PURPOSEFUL_RESERVE_FORMATION'}});
  }
  return rows.sort((a,b)=>b.score-a.score);
 }
@@ -2391,7 +2393,23 @@ function optionalReserveFlexibility(m,c,faction,cityId){
  }
  return null;
 }
-function preferEquivalentFlexibleFormation(m,c,faction,rows){
+function preferEquivalentFlexibleFormation(m,c,faction,rows,plan){
+ // Bonus only for the first formation this month. Keep emergency and supply checks.
+ const formed=(m.action_log||[]).some(e=>e.type==='FIELD_ARMY_FORMED'&&e.faction===faction&&e.year===m.calendar.year&&e.month===m.calendar.month);
+ // When ordinary retreat leads, A5 must compare relief before any expansion bonus.
+ const leader=rows.filter(r=>r.score>0&&r.action?.strategic_reason!=='FIELD_DEPTH').sort((a,b)=>b.score-a.score)[0]?.action;
+ const committed=leader?.strategic_reason==='PRESERVE_THREATENED_FIELD_FORCE'||plan?.patriot_base_campaign?.phase==='NAVAL_ACCESS_PREPARATION'||rows.some(r=>r.late_vote_policy?.safe_foothold_advance&&r.score>0&&r.operational_readiness?.admissible!==false);
+ if(formed||committed||plan?.lifecycle?.breakthrough_crisis?.active){
+  for(let i=rows.length-1;i>=0;i--)if(rows[i].action?.strategic_reason==='FIELD_DEPTH')rows.splice(i,1);
+  return rows;
+ }
+ for(const r of rows){
+  if(r.action?.type!=='FORM'||!(r.score>0)||r.operational_readiness?.admissible===false)continue;
+  const cash=m.factions[faction].treasury, local=Object.values(m.field_armies).filter(u=>u.faction===faction&&u.manpower>0&&u.location_city_id===r.action.city);
+  const bonus=(local.length<=1?38:18)*(cash<500?0.4:1);
+  r.score+=bonus;
+  r.formation_priority=bonus;
+ }
  const forms=rows.filter(r=>r.operation==='PURPOSEFUL_RESERVE_FORMATION'&&r.action?.type==='FORM'&&
    r.action?.city&&r.score>0&&Number.isFinite(r.score)&&r.operational_readiness?.admissible!==false);
  if(forms.length<2)return rows;
@@ -2663,7 +2681,7 @@ function reliefReview(m,c,f,rows,run){
  }
  rows.sort((a,b)=>b.score-a.score);
 }
-function availablePlan(m,plan,c){Operations.applyRows(m,c,'PATRIOT',plan.candidates||[]);const evaluated=require('./operational_readiness_v1.js').applyRows(m,c,'PATRIOT',TrustPolicy.applyRows(m,c,'PATRIOT',plan.candidates||[]).filter(row=>row.score>0&&available(m,row)));ReserveFormation.preferEquivalentFlexibleFormation(m,c,'PATRIOT',evaluated);const candidates=evaluated.filter(row=>row.score>0).sort((a,b)=>b.score-a.score);if(plan.patriot_base_campaign&&!plan.lifecycle?.breakthrough_crisis?.active)reliefReview(m,c,'PATRIOT',candidates,execute);return{...plan,readiness_rejections:evaluated.filter(r=>r.operational_readiness?.admissible===false),candidates,choice:candidates[0]||null,trust:TrustPolicy.forecast(m,c,'PATRIOT')};}
+function availablePlan(m,plan,c){Operations.applyRows(m,c,'PATRIOT',plan.candidates||[]);const evaluated=require('./operational_readiness_v1.js').applyRows(m,c,'PATRIOT',TrustPolicy.applyRows(m,c,'PATRIOT',plan.candidates||[]).filter(row=>row.score>0&&available(m,row)));ReserveFormation.preferEquivalentFlexibleFormation(m,c,'PATRIOT',evaluated,plan);const candidates=evaluated.filter(row=>row.score>0).sort((a,b)=>b.score-a.score);if(plan.patriot_base_campaign&&!plan.lifecycle?.breakthrough_crisis?.active)reliefReview(m,c,'PATRIOT',candidates,execute);return{...plan,readiness_rejections:evaluated.filter(r=>r.operational_readiness?.admissible===false),candidates,choice:candidates[0]||null,trust:TrustPolicy.forecast(m,c,'PATRIOT')};}
 function operationalCandidates(m,c,variant='ADAPTIVE_PRESSURE'){
   const crisis=Crisis.crisisCandidates(m,c,'PATRIOT');
   const supply=chiefSupplyCandidate(m,c);
@@ -2806,7 +2824,7 @@ function supplyProposal(m,c,f,votes,target){
 function patriotPlan(m,c){
  const votes=P.voteTally(c,config).PATRIOT,reserves=m.political_phase?.commander_reserves?.PATRIOT?.length||0,candidates=m.political_phase?.dispatch_candidates?.PATRIOT?.length||0,rows=[];
  const budget=budgetProposal(m,PATRIOT,votes);if(budget)add(rows,budget,budgetPriority(m,PATRIOT));
- if(votes>=2&&candidates&&reserves<=1)add(rows,'PAT_GENERAL_DISPATCH',reserves===0?96:82);
+ if(votes>=2&&candidates&&reserves<=1)add(rows,'PAT_GENERAL_DISPATCH',reserves===0?115:100);
  const supportTarget=domesticSupportTarget(m,c,PATRIOT);
  {const support=supplyProposal(m,c,PATRIOT,votes,supportTarget);if(support&&supportTarget)add(rows,support,56,supportTarget);}
  if(votes>=3&&manpowerUrgency(m,PATRIOT)>0)add(rows,'PAT_MOBILIZATION',mobilisationPriority(m,PATRIOT));
@@ -2820,11 +2838,11 @@ function patriotPlan(m,c){
 function britishPlan(m,c){
  const votes=P.voteTally(c,config).BRITISH,reserves=m.political_phase?.commander_reserves?.BRITISH?.length||0,candidates=m.political_phase?.dispatch_candidates?.BRITISH?.length||0,rows=[];
  const budget=budgetProposal(m,BRITISH,votes);if(budget)add(rows,budget,budgetPriority(m,BRITISH));
- if(votes>=2&&candidates&&reserves<=1)add(rows,'BRI_GENERAL_DISPATCH',reserves===0?96:82);
+ if(votes>=2&&candidates&&reserves<=1)add(rows,'BRI_GENERAL_DISPATCH',reserves===0?115:100);
  {const support=supplyProposal(m,c,BRITISH,votes,null);if(support)add(rows,support,55);}
  if(votes>=3&&manpowerUrgency(m,BRITISH)>0)add(rows,'BRI_MOBILIZATION',mobilisationPriority(m,BRITISH));
  if(votes>=3)add(rows,'BRI_DUTCH_TRADE',48);
- const theater=theaterAppointmentCandidate(m,c,BRITISH);if(votes>=4&&theater)add(rows,'BRI_THEATER_APPOINTMENT',Math.min(104,theater.score),theater.commander_id);
+ const theater=theaterAppointmentCandidate(m,c,BRITISH);if(votes>=2&&theater)add(rows,'BRI_THEATER_APPOINTMENT',Math.min(104,theater.score),theater.commander_id);
  const german=Number(m.political_phase?.german_auxiliaries?.BRITISH)||0;if(votes>=1&&german<75)add(rows,'BRI_GERMAN_AUXILIARIES',68);
  if(votes>=4)add(rows,'BRI_SPANISH_AID',57);
  if(votes>=5)add(rows,'BRI_FRENCH_SUPPORT',70);

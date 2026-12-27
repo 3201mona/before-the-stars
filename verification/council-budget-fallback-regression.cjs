@@ -10,6 +10,8 @@ function test(seed,cash,aux,expected,treasury){
  const m=P.openPoliticalPhase(copy(ctx.PHASE2_STATE_SEED),c,C).state;
  m.factions.BRITISH.treasury=cash;m.political_phase.trust_value.BRITISH=30;
  m.political_phase.german_auxiliaries.BRITISH=aux;m.political_phase.dispatch_candidates.BRITISH=[];
+ // Keep the original budget-only fixture: no vacancies at the new two-vote threshold.
+ for(const v of Object.values(m.commanders).filter(v=>v.faction==='BRITISH'&&v.role==='通常指揮官').slice(0,3))v.role='方面軍司令官';
  m.random={algorithm:'mulberry32',initial_seed:seed,state:seed,calls:0};
  const r=ctx.RoyalistAiTurn.politicalDecisions(m,c);
  assert.deepEqual(copy(r.results.map(x=>[x.proposal_id,x.approved])),expected);

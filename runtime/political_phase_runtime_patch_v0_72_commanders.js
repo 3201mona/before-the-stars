@@ -30,7 +30,7 @@
       {"id":"BRI_ADDITIONAL_MILITARY_SUPPORT_STANDARD","category":"SUPPLY","name":"軍需物資支援（中）","required_votes":2,"base_approval":80,"effect_type":"OVERSEAS_SUPPLY_BOOST","food_amount":1200,"materials_amount":450,"effect_note":"食糧1,200・物資450を次回本国補給に加算します。実際の到着量は制海権で変動します。"},
       {"id":"BRI_ADDITIONAL_MILITARY_SUPPORT_LARGE","category":"SUPPLY","name":"軍需物資支援（大）","required_votes":4,"base_approval":60,"effect_type":"OVERSEAS_SUPPLY_BOOST","food_amount":2800,"materials_amount":1800,"effect_note":"食糧2,800・物資1,800を次回本国補給に加算します。実際の到着量は制海権で変動します。"},
       {id:'BRI_GENERAL_DISPATCH',category:'PERSONNEL',name:'将軍派遣',required_votes:2,base_approval:80,effect_type:'GENERAL_DISPATCH',effect_note:'派遣可能な人物から1名を無作為に選び、指揮官予備役へ追加します。外国出身・外国軍歴の人物では外交関係が進展する場合があります。'},
-      {id:'BRI_THEATER_APPOINTMENT',category:'PERSONNEL',name:'方面軍司令官任命',required_votes:4,base_approval:60,effect_type:'THEATER_APPOINTMENT',effect_note:'通常指揮官を中将・方面軍司令官へ任命します。'},
+      {id:'BRI_THEATER_APPOINTMENT',category:'PERSONNEL',name:'方面軍司令官任命',required_votes:2,base_approval:60,effect_type:'THEATER_APPOINTMENT',effect_note:'通常指揮官を中将・方面軍司令官へ任命します。'},
       {id:'BRI_MOBILIZATION',category:'PERSONNEL',name:'正規軍増派',required_votes:3,base_approval:70,effect_type:'OVERSEAS_MOBILIZATION',amount:3000,effect_note:'本国から3,000名を増派します。到着人数は制海権の影響を受け、動員可能数へ加算されます。'},
       {id:'BRI_DUTCH_TRADE',category:'FOREIGN',name:'対蘭通商統制',required_votes:3,base_approval:70,effect_type:'DIPLOMACY',country:'NETHERLANDS',amount:10,effect_note:'オランダへの外交工作を行い、独立派への支援拡大を牽制します。'},
       {id:'BRI_SPANISH_AID',category:'FOREIGN',name:'対西外交牽制',required_votes:4,base_approval:60,effect_type:'DIPLOMACY',country:'SPAIN',amount:12,effect_note:'スペインへの外交工作を行い、独立派への支援拡大を牽制します。'},
