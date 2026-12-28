@@ -6,10 +6,10 @@ const path=require('node:path');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..','runtime');
-const bgm=fs.readFileSync(path.join(root,'command_phase_bgm_v3.js'),'utf8');
-const political=fs.readFileSync(path.join(root,'political_phase_bgm_v1.js'),'utf8');
-const royalist=fs.readFileSync(path.join(root,'royalist_ai_official_browser_v3.js'),'utf8');
-const completion=fs.readFileSync(path.join(root,'official_completion_v0_88_hq_collapse.js'),'utf8');
+const bgm=require('./read-ai-source.cjs')(path.join(root,'command_phase_bgm_v3.js'),'utf8');
+const political=require('./read-ai-source.cjs')(path.join(root,'political_phase_bgm_v1.js'),'utf8');
+const royalist=require('./read-ai-source.cjs')(path.join(root,'royalist_ai_official_browser_v3.js'),'utf8');
+const completion=require('./read-ai-source.cjs')(path.join(root,'official_completion_v0_88_hq_collapse.js'),'utf8');
 let count=0;
 function check(actual,expected,label){assert.deepEqual(actual,expected,label);count++;}
 function extract(source,name,next,environment){
@@ -71,8 +71,8 @@ check(soundElements.map(a=>a.id),['political-phase-bgm'],'political player is co
 check(played,1,'political media play is requested');
 
 // Commander survival is now evaluated by a shared comparative-risk policy.
-const patriot=fs.readFileSync(path.join(root,'patriot_ai_official_browser_v2.js'),'utf8');
-const survival=fs.readFileSync(path.join(root,'commander_survival_policy_v1.js'),'utf8');
+const patriot=require('./read-ai-source.cjs')(path.join(root,'patriot_ai_official_browser_v2.js'),'utf8');
+const survival=require('./read-ai-source.cjs')(path.join(root,'commander_survival_policy_v1.js'),'utf8');
 assert.match(royalist,/window\.CommanderSurvivalPolicy/);count++;
 assert.match(patriot,/window\.CommanderSurvivalPolicy/);count++;
 assert.match(survival,/COMPARATIVE_HQ_SURVIVAL/);count++;

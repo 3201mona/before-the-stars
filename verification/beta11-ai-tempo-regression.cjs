@@ -11,7 +11,7 @@ function extract(src,name,next,context){
  return vm.runInNewContext(src.slice(start,end)+`;${name}`,context);
 }
 for(const [f,file] of [['BRITISH','royalist_ai_official_browser_v3.js'],['PATRIOT','patriot_ai_official_browser_v2.js']]){
- const src=fs.readFileSync(path.join(__dirname,'../runtime',file),'utf8');
+ const src=require('./read-ai-source.cjs')(path.join(__dirname,'../runtime',file),'utf8');
  let input;
  const snapshot=extract(src,'buildSnapshot','lifecycle',{
   chiefArmy:()=>input.chief,

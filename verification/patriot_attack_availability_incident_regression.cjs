@@ -13,7 +13,7 @@ const file=path.resolve(__dirname,'../runtime/patriot_ai_official_browser_v2.js'
 const published=process.argv.includes('--published-beta10');
 const source=published
  ?execFileSync('git',['show','HEAD:runtime/patriot_ai_official_browser_v2.js'],{cwd:path.resolve(__dirname,'..'),encoding:'utf8'})
- :fs.readFileSync(file,'utf8');
+ :require('./read-ai-source.cjs')(file,'utf8');
 const moduleStart=source.indexOf("modules['AI_OFFICIAL_CURRENT/patriot_strategic_ai_v10_official.js']");
 assert.ok(moduleStart>=0,'missing actual Patriot V10 module');
 const start=source.indexOf('function available(m,row){',moduleStart);
@@ -60,7 +60,7 @@ check('Normal non-attack orders do not need a control lookup',()=>{
 });
 check('No bundled AI module invokes a control helper missing from its own module',()=>{
  for(const fileName of ['patriot_ai_official_browser_v2.js','royalist_ai_official_browser_v3.js']){
-  const bundled=fs.readFileSync(path.resolve(__dirname,'../runtime',fileName),'utf8');
+  const bundled=require('./read-ai-source.cjs')(path.resolve(__dirname,'../runtime',fileName),'utf8');
   const blocks=bundled.split(/(?=\nmodules\[)/);
   for(const block of blocks){
    const moduleName=block.match(/modules\['([^']+)'\]/)?.[1];

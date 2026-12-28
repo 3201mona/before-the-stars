@@ -3,9 +3,9 @@
 // never edited. Longer opponent-AI trials use beta8-comparison.cjs instead.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../runtime'),ctx={console};ctx.window=ctx;vm.createContext(ctx);
-function run(file){let source=fs.readFileSync(path.join(root,file),'utf8');if(file==='royalist_ai_official_browser_v3.js')source=source.replace('const api=load("AI_OFFICIAL_CURRENT/royalist_strategy_ai_v9_official.js");','window.__VotePortfolioTest=load("AI_OFFICIAL_CURRENT/royalist_vote_portfolio_v1.js");window.__LateVoteTest=load("AI_OFFICIAL_CURRENT/royalist_late_vote_strategy_v1.js");const api=load("AI_OFFICIAL_CURRENT/royalist_strategy_ai_v9_official.js");');vm.runInContext(source,ctx,{filename:file});}
+function run(file){let source=require('./read-ai-source.cjs')(path.join(root,file),'utf8');if(file==='royalist_ai_official_browser_v3.js')source=source.replace('const api=load("AI_OFFICIAL_CURRENT/royalist_strategy_ai_v9_official.js");','window.__VotePortfolioTest=load("AI_OFFICIAL_CURRENT/royalist_vote_portfolio_v1.js");window.__LateVoteTest=load("AI_OFFICIAL_CURRENT/royalist_late_vote_strategy_v1.js");const api=load("AI_OFFICIAL_CURRENT/royalist_strategy_ai_v9_official.js");');vm.runInContext(source,ctx,{filename:file});}
 for(const name of ['phase2_data_v0_9_funds.js','political_phase_data_v0_1.js'])run(name);
-vm.runInContext(fs.readFileSync(path.join(root,'canonical_city_runtime_v0_74_retreat.js'),'utf8').split('\n')[0],ctx);
+vm.runInContext(require('./read-ai-source.cjs')(path.join(root,'canonical_city_runtime_v0_74_retreat.js'),'utf8').split('\n')[0],ctx);
 run('commander_roster_runtime_v0_77_portraits.js');
 const modules={ArmyPhase2Engine:'army_phase2_engine_v0_74_retreat.js',BattleEngine:'battle_engine_v0_74_retreat.js',PoliticalPhaseEngine:'political_phase_engine_v0_77_portraits.js',CityCommandEngine:'city_command_engine_v0_18.js',NavalControlEngine:'canonical_naval_runtime_v0_67.js'};
 for(const [key,file] of Object.entries(modules))ctx[key]=require(path.join(root,file));
@@ -14,7 +14,7 @@ ctx.BTS_OPERATIONAL_AI_FLAGS={PATRIOT:true,BRITISH:true};
 const E=ctx.ArmyPhase2Engine,P=ctx.PoliticalPhaseEngine,PC=ctx.POLITICAL_PHASE_CONFIG;
 const clone=x=>JSON.parse(JSON.stringify(x));
 function sync(m,c){const occupied=E.logisticsTroopsByCity(m),usage=E.logisticsConsumptionTroopsByCity(m,ctx.PHASE2_CONFIG).totals||{};for(const [id,city] of Object.entries(c.cities)){city.politics.military_control=P.militaryControl(m,id,PC);city.garrison={...city.garrison,troops:Number(m.garrisons?.[id]?.manpower)||0};city.stationed_field_army_troops=occupied[id]||0;city.stationed_field_army_consumption_troops=usage[id]||0;}}
-function get(source){const x=source==='opening'?{military:P.ensureState(E.hydrateCanonicalExtensions(ctx.PHASE2_STATE_SEED,ctx.CITY_COMMAND_DATA,ctx.PHASE2_CONFIG),PC),cities:ctx.CITY_COMMAND_DATA}:JSON.parse(fs.readFileSync(source,'utf8'));
+function get(source){const x=source==='opening'?{military:P.ensureState(E.hydrateCanonicalExtensions(ctx.PHASE2_STATE_SEED,ctx.CITY_COMMAND_DATA,ctx.PHASE2_CONFIG),PC),cities:ctx.CITY_COMMAND_DATA}:JSON.parse(require('./read-ai-source.cjs')(source,'utf8'));
  const m=clone(x.military),c=clone(x.cities);m.current_faction='BRITISH';m.player_faction='PATRIOT';m.factions.BRITISH.commands_remaining=3;for(const a of Object.values(m.field_armies))a.acted_this_month=false;sync(m,c);return{m,c};}
 function result(label,condition,detail){assert.ok(condition,label);console.log('PASS',label,JSON.stringify(detail||{}));}
 const opening=get('opening');

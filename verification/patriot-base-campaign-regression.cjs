@@ -2,20 +2,20 @@
 // Fast, bounded strategy-to-operations regression; no UI, no game-state writes.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const runtime=path.resolve(__dirname,'../runtime'),ctx={console};ctx.window=ctx;vm.createContext(ctx);
-function load(file){let js=fs.readFileSync(path.join(runtime,file),'utf8');
+function load(file){let js=require('./read-ai-source.cjs')(path.join(runtime,file),'utf8');
  if(file==='patriot_ai_official_browser_v2.js'){
   const marker='const api=load("AI_OFFICIAL_CURRENT/patriot_strategic_ai_v10_official.js");';
   assert.equal(js.split(marker).length,2);
   js=js.replace(marker,'window.__PatriotCampaignTest=load("AI_OFFICIAL_CURRENT/patriot_base_campaign_v1.js");window.__PatriotNormalTest=load("AI_OFFICIAL_CURRENT/normal_operations_v1.js");'+marker);
  }vm.runInContext(js,ctx,{filename:file});}
 for(const file of ['phase2_data_v0_9_funds.js','political_phase_data_v0_1.js'])load(file);
-vm.runInContext(fs.readFileSync(path.join(runtime,'canonical_city_runtime_v0_74_retreat.js'),'utf8').split('\n')[0],ctx);
+vm.runInContext(require('./read-ai-source.cjs')(path.join(runtime,'canonical_city_runtime_v0_74_retreat.js'),'utf8').split('\n')[0],ctx);
 load('commander_roster_runtime_v0_77_portraits.js');
 for(const [name,file] of Object.entries({ArmyPhase2Engine:'army_phase2_engine_v0_74_retreat.js',BattleEngine:'battle_engine_v0_74_retreat.js',PoliticalPhaseEngine:'political_phase_engine_v0_77_portraits.js',CityCommandEngine:'city_command_engine_v0_18.js',NavalControlEngine:'canonical_naval_runtime_v0_67.js'}))ctx[name]=require(path.join(runtime,file));
 for(const file of ['royalist_ai_turn_v1_15.js','patriot_sparring_ai_v1_15.js','royalist_ai_official_browser_v3.js','patriot_ai_official_browser_v2.js','continuation_battle_ai_v1.js','operation_campaign_ai_v1.js'])load(file);
 const clone=x=>JSON.parse(JSON.stringify(x)),T=ctx.__PatriotCampaignTest,Normal=ctx.__PatriotNormalTest;
 const E=ctx.ArmyPhase2Engine,P=ctx.PoliticalPhaseEngine,PC=ctx.POLITICAL_PHASE_CONFIG;
-const snap=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/STATE_beta7_1776_04_seed101.json'),'utf8'));
+const snap=JSON.parse(require('./read-ai-source.cjs')(path.join(__dirname,'fixtures/STATE_beta7_1776_04_seed101.json'),'utf8'));
 function get(){const m=clone(snap.military),c=clone(snap.cities);m.current_faction='PATRIOT';m.player_faction='BRITISH';m.factions.PATRIOT.commands_remaining=3;
  const totals=E.logisticsTroopsByCity(m),cons=E.logisticsConsumptionTroopsByCity(m,ctx.PHASE2_CONFIG).totals||{};
  for(const [id,city] of Object.entries(c.cities)){city.politics.military_control=P.militaryControl(m,id,PC);city.garrison={...city.garrison,troops:Number(m.garrisons?.[id]?.manpower)||0};city.stationed_field_army_troops=totals[id]||0;city.stationed_field_army_consumption_troops=cons[id]||0;}
@@ -107,7 +107,7 @@ ok('Recovered naval control shifts the campaign from patrol to bridgehead prepar
 T.apply(remote.m,viableSea,[seaMove],viableGoal);
 ok('Only a safe high-arrival amphibious bridgehead receives strategy support',seaMove.score>60);
 console.log('PASS patriot base campaign: 25 focused tests');
-if(process.env.BTS_PROBE_GAME_SNAPSHOT){const d=JSON.parse(fs.readFileSync(process.env.BTS_PROBE_GAME_SNAPSHOT,'utf8'));
+if(process.env.BTS_PROBE_GAME_SNAPSHOT){const d=JSON.parse(require('./read-ai-source.cjs')(process.env.BTS_PROBE_GAME_SNAPSHOT,'utf8'));
  const p=d.military,c=d.cities,pair=Object.values(p.field_armies||{}).filter(a=>a.faction==='PATRIOT'&&a.location_city_id==='NC_03').map(a=>a.id),move={type:'MOVE',ids:pair,origin:'NC_03',target:'NC_02',route:'MOVE'};
  const normal=Normal.operationalCandidates(p,c,'PATRIOT'),patriot=ctx.PatriotAiTurn.operationalCandidates(p,c);
  console.log('SNAPSHOT PROBE',JSON.stringify({date:p.calendar,control:P.militaryControl(p,'NC_02',PC),prior:p.ai_strategy_state?.PATRIOT?.base_campaign,assessed:T.evaluate(p,c),origin_armies:pair,departure:Normal.departure(p,c,'PATRIOT',move),normal_target:normal.candidates.filter(x=>x.action?.origin==='NC_03'&&x.action?.target==='NC_02').map(x=>({score:x.score,action:x.action,departure:x.departure})).slice(0,6),garrison_rows:patriot.candidates.filter(x=>x.action?.type==='GARRISON'&&x.action?.city==='NC_03').map(x=>({score:x.score,action:x.action})).slice(0,6)}));}

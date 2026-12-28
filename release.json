@@ -1,9 +1,9 @@
 {
-  "public_version": "1.1.0-beta.2",
-  "label": "Ver.1.1 β2",
+  "public_version": "1.1.0-beta.3",
+  "label": "Ver.1.1 β3",
   "release_status": "published",
-  "release_date": "2026-12-27",
+  "release_date": "2026-12-28",
   "entry": "index.html",
   "game": "runtime/game.html",
-  "patch_id": "20261227-field-depth-b2"
+  "patch_id": "20261228-opt1-b3"
 }
