@@ -29,20 +29,18 @@ async function run(browser,side,mode) {
     await p.locator('a[href="runtime/game.html"]').click();
     await start();
     const option = p.locator('#tutorial-opt-in');
-    assert.equal(await option.isChecked(), false);
-    await option.check();
+    await option.waitFor({state:'visible'});
+    assert.match(await option.innerText(),/チュートリアルから始める/);
     await click('opening-confirm-cancel');
     await start();
-    assert.equal(await option.isChecked(),false);
-    if (mode!=='normal') await option.check();
     if (mode==='full') await take(p,side+'-start');
-    await click('opening-confirm-execute');
+    await click(mode==='normal'?'opening-confirm-execute':'tutorial-opt-in');
     if (mode==='exit') {
       await click('opening-return-title');
       await start();
-      assert.equal(await option.isChecked(),false);
-      await option.check(); await click('opening-confirm-execute');
+      await click('tutorial-opt-in');
     }
+
     for(let i=0;i<6;i++) await click('opening-next');
     await report.waitFor({state:'visible'});
     assert.equal(await p.locator('#bts-guide').count(),0);

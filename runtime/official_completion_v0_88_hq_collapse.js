@@ -3,6 +3,7 @@
   const $=id=>document.getElementById(id),clone=value=>JSON.parse(JSON.stringify(value));
   const VERSION='1.28';
   const SAVE_SCHEMA='before-the-stars-save/1.0.0';
+  const PREVIOUS_KEY='before-the-stars/save/v1/previous-campaign';
   const AUTO_KEY='before-the-stars/save/v1/auto';
   const MANUAL_KEY='before-the-stars/save/v1/manual-slot-1';
   const RESCUE_KEY='before-the-stars/save/v1/pre-load-rescue';
@@ -17,7 +18,7 @@
 
   let applying=false,autoTimer=null,conclusionVisible=false,slideTimer=null;
   const rawMilitarySetState=ui.setState.bind(ui),rawCitySetState=cityUI.setState.bind(cityUI);
-  const developmentTitle=document.querySelector('aside.panel h1');if(developmentTitle)developmentTitle.textContent='BEFORE THE STARS Ver.1.1 β3（試験版）';
+  const developmentTitle=document.querySelector('aside.panel h1');if(developmentTitle)developmentTitle.textContent='BEFORE THE STARS Ver.1.1 β4（試験版）';
 
   function hashText(text){let hash=2166136261;for(let i=0;i<text.length;i++){hash^=text.charCodeAt(i);hash=Math.imul(hash,16777619);}return(hash>>>0).toString(16).padStart(8,'0');}
   function payloadForHash(save){return JSON.stringify({schema:save.schema,game_version:save.game_version,metadata:save.metadata,military:save.military,city:save.city});}
@@ -40,10 +41,74 @@
   function applySave(save,restoreFlowUi=false){cityUI.cancelMonthlyBlockadeMaintenance?.();window.__enemyAttackIntro?.cancel?.();window.__eventNotificationUI?.cancel?.();window.__battleUI?.abortFailedAttack?.();stopSlideshow();conclusionVisible=false;$('game-conclusion-screen').hidden=true;$('game-conclusion-intro').hidden=true;document.documentElement.classList.remove('game-ended-lock');applying=true;try{const military=clone(save.military);military.player_faction=save.metadata.faction;military.current_faction=save.metadata.faction;if(!['POLITICAL','COMMAND'].includes(military.runtime_flow_phase)){const key=`${military.calendar?.year}-${military.calendar?.month}`,opened=military.political_phase?.last_opened,openedKey=opened?`${opened.year}-${opened.month}`:'';military.runtime_flow_phase=(window.POLITICAL_PHASE_CONFIG?.political_months?.includes(military.calendar?.month)&&openedKey!==key)?'POLITICAL':'COMMAND';}rawCitySetState(clone(save.city));rawMilitarySetState(military);cityUI.setFaction(military.current_faction);cityUI.syncCalendar(military.calendar);cityUI.refreshMilitaryStatus?.();ui.render?.();document.querySelectorAll('#political-phase-modal,#political-notice-modal,#political-close-confirm').forEach(el=>{if(el)el.hidden=true;});}finally{applying=false;}refreshContinueButton();const restored=ui.getState(),conclusion=restored.game_conclusion;const resume=()=>{if(window.__eventNotificationUI?.resumeCommandFlow)window.__eventNotificationUI.resumeCommandFlow();else window.__battleUI?.resumePendingBattle?.();};window.__bgmControl?.syncAll?.();if(conclusion)setTimeout(()=>presentConclusion(conclusion),0);else if(restoreFlowUi&&restored.pending_battle_result)setTimeout(resume,0);else if(restoreFlowUi&&restored.runtime_flow_phase==='POLITICAL')setTimeout(()=>window.__politicalPhaseUI?.open?.(resume),0);else if(restoreFlowUi)setTimeout(resume,0);}
   async function manualSave(){try{const previous=saveMetadata(MANUAL_KEY);if(previous){const label=`${previous.year}年${previous.month}月・${FACTION_LABEL[previous.faction]||previous.faction}`;if(!await ask('セーブ確認',`保存スロット1（${label}）へ上書きします。よろしいですか？`,'セーブ'))return;}const save=storeSave(MANUAL_KEY,'MANUAL');localStorage.setItem(STARTED_KEY,'1');refreshSaveButtons();refreshContinueButton(save.metadata);toast(`セーブしました　${save.metadata.year}年${save.metadata.month}月`);}catch(error){toast(`セーブできませんでした：${error.message}`,true);}}
   async function manualLoad(){try{const save=readSave(MANUAL_KEY);if(!save){toast('ロードできる手動セーブがありません',true);return;}const label=`${save.metadata.year}年${save.metadata.month}月・${FACTION_LABEL[save.metadata.faction]||save.metadata.faction}`;if(!await ask('ロード確認',`${label}の状態をロードします。現在の未保存の進行は失われます。`,'ロード'))return;try{localStorage.setItem(RESCUE_KEY,JSON.stringify(buildSave('PRE_LOAD_RESCUE')));}catch(_error){}applySave(save,true);storeSave(AUTO_KEY,'AUTO');toast(`ロードしました　${save.metadata.year}年${save.metadata.month}月`);}catch(error){toast(`ロードできませんでした：${error.message}`,true);}}
-  function autoSave(){if(applying||window.__btsSaveRecoveryRequired||localStorage.getItem(STARTED_KEY)!=='1'||localStorage.getItem(PENDING_FACTION_KEY))return;try{storeSave(AUTO_KEY,'AUTO');refreshContinueButton();}catch(_error){}}
+  function autoSave(){if(window.__gameStartUI?.isActive()||applying||window.__btsSaveRecoveryRequired||localStorage.getItem(STARTED_KEY)!=='1'||localStorage.getItem(PENDING_FACTION_KEY))return;try{storeSave(AUTO_KEY,'AUTO');}catch(_error){if(!window.__btsStorageWarned){window.__btsStorageWarned=true;toast('自動セーブできませんでした。保存容量をご確認ください。',true);}}}
   function queueAutoSave(){if(applying||window.__btsSaveRecoveryRequired)return;clearTimeout(autoTimer);autoTimer=setTimeout(autoSave,120);}
   function refreshSaveButtons(){const load=$('manual-load-button');if(load){const available=Boolean(saveMetadata(MANUAL_KEY));load.disabled=!available;load.title=available?'保存スロット1をロードします':'手動セーブはまだありません';}}
-  function refreshContinueButton(metadata=null){const button=$('game-continue-button');if(!button)return;const data=metadata||saveMetadata(AUTO_KEY)||saveMetadata(MANUAL_KEY);if(!data){button.hidden=true;return;}button.hidden=false;button.textContent=data.game_concluded?'結末を見る':`続きから（${data.year}年${data.month}月）`;button.title=`${FACTION_LABEL[data.faction]||data.faction}・${data.year}年${data.month}月`;}
+  // Keep the current campaign until the next bootstrap has a complete new save.
+  // Only one previous campaign is retained. Never reuse the manual or rescue slot.
+  const labelOf=m=>(m.faction==='PATRIOT'?'独立派':'王党派')+'　'+m.year+'年'+m.month+'月';
+  function protectCampaign(){
+    const current=localStorage.getItem(AUTO_KEY);
+    if(current===null)return;
+    parseSave(current);
+    localStorage.setItem(PREVIOUS_KEY,current);
+    if(localStorage.getItem(PREVIOUS_KEY)!==current)throw new Error('前の戦局を退避できません');
+  }
+  function newGameNote(){
+    const previous=saveMetadata(PREVIOUS_KEY);
+    if(!localStorage.getItem(AUTO_KEY))return '';
+    return previous?'今の戦局で、前の戦局（'+labelOf(previous)+'）を上書きします。':'今の戦局は「他の記録」に残ります。';
+  }
+  function otherRecords(){
+    const list=[];
+    for(const [kind,key,name] of [['previous',PREVIOUS_KEY,'前の戦局'],['manual',MANUAL_KEY,'手動セーブ']]){
+      const m=saveMetadata(key);
+      if(m&&(kind!=='manual'||saveMetadata(AUTO_KEY)))list.push({kind,label:name+'　'+labelOf(m),id:readSave(key).checksum});
+    }
+    return list;
+  }
+  async function restoreRecord(record){
+    const key=record.kind==='previous'?PREVIOUS_KEY:MANUAL_KEY;
+    try{
+      const current=localStorage.getItem(AUTO_KEY);
+      const target=localStorage.getItem(key);
+      if(parseSave(target).checksum!==record.id)throw Error('記録が更新されました');
+      if(current)parseSave(current);
+      const previous=localStorage.getItem(PREVIOUS_KEY);
+      const message=record.kind==='manual'&&previous&&current?'今の戦局で「前の戦局」を置き換えます。':'今の戦局は「前の戦局」に残ります。';
+      if(!await ask('記録の再開',record.label+'を再開します。'+(current?message:''),'再開'))return;
+      if(localStorage.getItem(AUTO_KEY)!==current||localStorage.getItem(PREVIOUS_KEY)!==previous||localStorage.getItem(key)!==target)throw Error('記録が更新されました');
+      // The previous slot may also be the source. Roll it back if the active write fails.
+      const flag='american-revolution-slg/v0.29/auto-start-once';
+      localStorage.setItem(flag,'resume');
+      try{
+        if(current)localStorage.setItem(PREVIOUS_KEY,current);
+        localStorage.setItem(AUTO_KEY,target);
+      }catch(error){
+        localStorage.removeItem(flag);
+        if(previous===null)localStorage.removeItem(PREVIOUS_KEY);
+        else localStorage.setItem(PREVIOUS_KEY,previous);
+        throw error;
+      }
+      location.reload();
+    }catch(error){toast('記録を切り替えられませんでした。保存容量と記録をご確認ください。',true);}
+  }
+  function refreshContinueButton(metadata=null){
+    const button=$('game-continue-button');
+    if(!button)return;
+    const data=metadata||saveMetadata(AUTO_KEY)||saveMetadata(MANUAL_KEY);
+    button.hidden=!data;
+    if(data){
+      button.textContent=(data.game_concluded?'結末を見る':'続きから')+'　'+labelOf(data);
+      button.title=FACTION_LABEL[data.faction]+'・'+data.year+'年'+data.month+'月';
+    }
+    const other=$('title-other');
+    if(other)other.hidden=!(saveMetadata(PREVIOUS_KEY)||(saveMetadata(AUTO_KEY)&&saveMetadata(MANUAL_KEY)));
+    const prompt=$('title-prompt');
+    if(prompt)prompt.textContent=data?'新しく始める':'陣営を選択';
+  }
+
+
 
   function portraitForCommander(commander){return commander?.portrait||window.COMMANDER_SPECIAL_PORTRAITS_V0_77?.[commander?.id]||'';}
   function activeCommander(state,id){return state.commanders?.[id]||null;}
@@ -94,7 +159,9 @@
   $('game-continue-button')?.addEventListener('click',event=>{const conclusion=ui.getState().game_conclusion;if(!conclusion)return;event.preventDefault();event.stopImmediatePropagation();$('game-start-screen').hidden=true;showConclusion(conclusion);},true);
 
   // Do not replace an unreadable save during bootstrap: retain the original for recovery.
-  try{
+  if(window.__gameStartUI?.newCampaign){
+    try{storeSave(AUTO_KEY,'AUTO');}catch(error){window.__btsSaveRecoveryRequired=true;window.alert('新しい戦局を保存できません。保存容量をご確認ください。前の記録に戻ります。');location.reload();return;}
+  }else try{
     const automatic=readSave(AUTO_KEY);
     if(automatic)applySave(automatic);
     else {const manual=readSave(MANUAL_KEY);if(manual)applySave(manual);else autoSave();}
@@ -115,5 +182,5 @@
   // save restoration have finished. The initial political BGM may have tried
   // to start while these overlays did not yet exist.
   window.__bgmControl?.syncAll?.();
-  window.BeforeTheStarsSaveSystem={schema:SAVE_SCHEMA,version:VERSION,keys:{auto:AUTO_KEY,manual:MANUAL_KEY,rescue:RESCUE_KEY},buildSave,parseSave,manualSave,manualLoad,autoSave,applySave,finishGame,evaluateImmediateConclusion,politicalCollapseDecision,evaluatePoliticalCollapse,selectHonoredCommanders};
+  window.BeforeTheStarsSaveSystem={protectCampaign,newGameNote,otherRecords,restoreRecord,refreshContinueButton,schema:SAVE_SCHEMA,version:VERSION,keys:{auto:AUTO_KEY,manual:MANUAL_KEY,rescue:RESCUE_KEY,previous:PREVIOUS_KEY},buildSave,parseSave,manualSave,manualLoad,autoSave,applySave,finishGame,evaluateImmediateConclusion,politicalCollapseDecision,evaluatePoliticalCollapse,selectHonoredCommanders};
 })();

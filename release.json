@@ -1,9 +1,9 @@
 {
-  "public_version": "1.1.0-beta.3",
-  "label": "Ver.1.1 β3",
+  "public_version": "1.1.0-beta.4",
+  "label": "Ver.1.1 β4",
   "release_status": "published",
-  "release_date": "2026-12-28",
+  "release_date": "2026-12-29",
   "entry": "index.html",
   "game": "runtime/game.html",
-  "patch_id": "20261228-opt1-b3"
+  "patch_id": "20261229-title-a2-opening-c3-b4"
 }
