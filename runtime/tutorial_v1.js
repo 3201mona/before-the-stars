@@ -171,8 +171,12 @@
     }
     function layout() {
       if (!root.open) return;
-      const node = step.target && document.querySelector(step.target);
+      const phone = !!byId('mobile-dock')?.offsetHeight;
+      root.classList.remove('strip-below');
+      const stateRows = phone && step.target === '#state-info' && byId('state-vote')?.closest('label');
+      const node = stateRows ? byId('state-support').closest('label') : step.target && document.querySelector(step.target);
       const target = step.closest ? node?.closest(step.closest) : node;
+      root.classList.toggle('guide-rail',Boolean(target?.closest('aside.panel')));
       const h = root.clientHeight, w = root.clientWidth;
       panel.style.removeProperty('max-height');
       panel.style.removeProperty('bottom');
@@ -215,14 +219,42 @@
       if (step.chapter === '指令実習') {
         // Command targets live in the map, sidebar and original game modals.
         // Keep the same ring, but use the viewport rather than the council card.
-        let rect = target.getBoundingClientRect();
-        if (rect.top < 8 || rect.bottom > h-8 || rect.left < 8 || rect.right > w-8) {
+        const measure = () => {
+          const rect = target.getBoundingClientRect();
+          if (stateRows) rect.height = stateRows.getBoundingClientRect().bottom - rect.top;
+          return rect;
+        };
+        let rect = measure();
+        // A tablet's map and command panel scroll independently. A target
+        // may be inside the window but clipped behind the other pane.
+        const pane = byId('board-tools')?.offsetHeight && target.closest('#strategy-map-scroll,aside.panel');
+        const box = pane && pane.getBoundingClientRect();
+        const clipped = box && (rect.top < box.top || rect.bottom > box.bottom ||
+          rect.left < box.left || rect.right > box.right);
+        if (clipped || rect.top < 8 || rect.bottom > h-8 || rect.left < 8 || rect.right > w-8) {
           target.scrollIntoView({block:'center',inline:'center'});
-          rect = target.getBoundingClientRect();
+          rect = measure();
+        }
+        if (phone && !step.compact) {
+          // Keep the entire instruction and target in view when a sheet can scroll.
+          const needed = Math.min(panel.offsetHeight + 21, h-rect.height-10);
+          if (rect.top < needed && h-rect.bottom < needed) {
+            for (let p=target.parentElement; p && p!==document.body; p=p.parentElement) {
+              if (p.scrollHeight<=p.clientHeight || !/auto|scroll/.test(getComputedStyle(p).overflowY)) continue;
+              const shift = needed - rect.top;
+              if (p.scrollTop >= shift || h-rect.bottom < rect.top && p.scrollTop>0) p.scrollTop -= Math.ceil(shift);
+              else p.scrollTop += Math.ceil(needed-(h-rect.bottom));
+              rect = measure();
+              break;
+            }
+          }
         }
         const pad = Math.max(0, Math.min(7,rect.left-1,rect.top-1,w-rect.right-1,h-rect.bottom-1));
-        if (step.compact) { positionRing(rect,pad); return; }
-        const gap=16, edge=12, height=panel.getBoundingClientRect().height;
+        if (step.compact) {
+          if (phone && rect.top-pad < root.querySelector('.guide-strip').offsetHeight+12) root.classList.add('strip-below');
+          positionRing(rect,pad); return;
+        }
+        const gap=phone?6:16, edge=phone?6:12, height=panel.getBoundingClientRect().height;
         const above=rect.top-pad-gap-height, below=rect.bottom+pad+gap;
         if (below+height <= h-edge) panel.style.top=Math.max(edge, Math.min((h-height)/2, h-edge-height), below)+'px';
         else if (above >= edge) panel.style.top=Math.min((h-height)/2,above)+'px';
@@ -235,6 +267,13 @@
             panel.style.transform='none';
             panel.style.top=Math.max(edge,(h-panel.getBoundingClientRect().height)/2)+'px';
           } else {
+            const before=rect.top-pad-gap-edge, after=h-edge-below;
+            if (phone && Math.max(before,after)>0) {
+              panel.style.maxHeight=Math.floor(Math.max(before,after))+'px';
+              panel.style.top=(before>=after?edge:below)+'px';
+              positionRing(rect,pad);
+              return;
+            }
             // Small screens: a compact instructional strip retains the
             // actual control and avoids an overlapping portrait panel.
             panel.style.top=Math.max(edge,above)+'px';
@@ -444,7 +483,7 @@
       window.addEventListener('keydown', keys, capture);
       window.addEventListener('resize', queueLayout, options);
       window.addEventListener('scroll', queueLayout, capture);
-      for (const el of [card,view.panel,detail,confirm,report,...[detail,report,confirm].map(m=>m.querySelector('section'))]) {
+      for (const el of [card,view.panel,detail,confirm,report,document.querySelector("#routine-order-confirm .routine-order-body"),...[detail,report,confirm].map(m=>m.querySelector('section'))]) {
         if (el) resize.observe(el);
       }
       content.observe(card,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style']});
