@@ -25,6 +25,21 @@ const url=pathToFileURL(path.resolve(__dirname,'../runtime/game.html')).href;
   assert.equal(await p.innerText('#tutorial-opt-in'),'チュートリアルから始める');
   await p.locator('#opening-confirm-message').waitFor();await p.waitForTimeout(320);
   assert.deepEqual(await p.locator('.brand').boundingBox(),title);
+  // The question and both answers must stay together at each breakpoint.
+  const checkAnswers=async()=>p.locator('#opening-confirm-screen .marquis').evaluate(panel=>{
+   const box=panel.getBoundingClientRect(),buttons=[...panel.querySelectorAll('[aria-labelledby="opening-question"] button')];
+   const visible=el=>{
+    const r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0&&r.left>=box.left&&r.right<=box.right&&r.top>=box.top&&r.bottom<=box.bottom&&r.bottom<=innerHeight;
+   };
+   return buttons.length===2&&visible(panel.querySelector('#opening-question'))&&buttons.every(visible)
+    &&getComputedStyle(buttons[0]).backgroundColor!==getComputedStyle(buttons[1]).backgroundColor;
+  });
+  for(const [width,height] of [[1366,768],[390,844],[320,568],[667,375]]){
+   await p.setViewportSize({width,height});
+   assert(await checkAnswers(),faction+' confirmation '+width+'x'+height);
+  }
+  await p.setViewportSize({width:1366,height:768});
   await p.keyboard.press('Escape');await p.locator('#title-menu').waitFor();
   await click(pick);await click(guide?'#tutorial-opt-in':'#opening-confirm-execute');
   for(let i=0;i<6;i++)await click('#opening-next');

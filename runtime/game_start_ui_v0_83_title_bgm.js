@@ -57,15 +57,8 @@
 #game-start-screen .game-start-card #title-aux button:hover,#game-start-screen .game-start-card a:hover,#game-start-screen .game-start-card button.title-back:hover{color:#ffda79;text-decoration:underline}
 #game-start-screen .game-start-card footer{display:block;font-size:13px;color:#a3b2c7;font-weight:400;letter-spacing:.02em;margin:4px auto 0;padding:0 14px 19px}
 #game-start-screen .game-start-card footer a{color:inherit;text-decoration:none}
-#game-start-screen .game-start-card #opening-confirm-screen{gap:10px}
-#game-start-screen .game-start-card #opening-confirm-message,#game-start-screen .game-start-card #title-records-heading{font-size:23px;color:var(--edge,var(--gold));display:flex;align-items:center;gap:18px;outline:none}
-#game-start-screen .game-start-card #opening-confirm-message span{font-size:19px;color:var(--soft)}
-#game-start-screen .game-start-card .marquis{display:flex;gap:18px;align-items:center;text-align:left;line-height:1.75}
-#game-start-screen .game-start-card .marquis img{object-fit:cover;image-rendering:pixelated;border:2px solid #b5a071}
-#game-start-screen .game-start-card .marquis strong{font-size:18px;color:var(--gold)}
-#game-start-screen .game-start-card .marquis p{font-size:18px;font-weight:500;margin-top:3px}
+#game-start-screen .game-start-card #title-records-heading{font-size:23px;color:var(--edge,var(--gold));display:flex;align-items:center;gap:18px;outline:none}
 #game-start-screen .game-start-card #title-save-note{font-size:15px;color:#ffd399;line-height:1.4}
-#game-start-screen .game-start-card #opening-confirm-screen .btn{height:61px;font-size:21px}
 #game-start-screen .game-start-card #tutorial-opt-in{background:#1c2e46;box-shadow:0 5px #050e1d,inset 0 -5px #142035;border-color:#c9a36c;color:#ffe2a3;text-shadow:2px 2px #0e1b2c}
 #game-start-screen .game-start-card #tutorial-opt-in:hover,#game-start-screen .game-start-card #tutorial-opt-in:focus-visible{border-color:#ffe485}
 #game-start-screen .game-start-card button.title-back{color:var(--soft);font-size:16px;margin-top:2px}
@@ -86,14 +79,10 @@
 #game-start-screen .game-start-card .flex{gap:10px}#game-start-screen .game-start-card button.side{font-size:clamp(15px,3.8vw,21px);height:80px}#game-start-screen .game-start-card .side small{font-size:12px}#game-start-screen .game-start-card .btn:before{display:none}
 #game-start-screen .game-start-card #game-continue-button,#game-start-screen .game-start-card #title-record-list button{font-size:15px}#game-start-screen .game-start-card #title-other{flex-basis:88px;font-size:13px}
 #game-start-screen .game-start-card #title-prompt,#game-start-screen .game-start-card #title-aux{font-size:16px}#game-start-screen .game-start-card #title-menu{gap:10px}
-#game-start-screen .game-start-card #opening-confirm-message{font-size:19px;gap:10px}#game-start-screen .game-start-card #opening-confirm-message span{font-size:15px}
-#game-start-screen .game-start-card .marquis{gap:10px}#game-start-screen .game-start-card .marquis p{font-size:15px}#game-start-screen .game-start-card .marquis strong{font-size:16px}#game-start-screen .game-start-card .marquis img{width:58px;height:70px}
-#game-start-screen .game-start-card #title-save-note{font-size:13px}#game-start-screen .game-start-card #opening-confirm-screen .btn{font-size:16px}
 #game-start-screen .game-start-card footer{font-size:12px}#game-start-screen .game-start-card footer a{display:block;margin-top:4px}
 }
 @media(max-width:540px){
 #game-start-screen .game-start-card .flex{flex-direction:column;gap:12px}#game-start-screen .game-start-card button.btn{flex:none;width:100%}#game-start-screen .game-start-card button.side{font-size:20px;height:70px;gap:1px}
-#game-start-screen .game-start-card #opening-confirm-screen .btn{height:48px;font-size:17px}#game-start-screen .game-start-card #opening-confirm-screen{gap:8px}
 #game-start-screen .game-start-card #game-continue-button{font-size:14px}#game-start-screen .game-start-card #title-other{flex-basis:74px}#game-start-screen .game-start-card .resume-row{gap:5px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -105,26 +94,28 @@
 #game-start-screen .game-start-card .pixel svg{overflow:visible}
 #game-start-screen .game-start-card .bts-starlight{transform-box:fill-box;transform-origin:center}
 #game-start-screen .game-start-card #opening-confirm-screen{gap:7px}
-#game-start-screen .game-start-card .marquis{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:10px 20px 10px 11px;align-items:center;border:2px solid #72d6c8;outline:1px solid #051f26;outline-offset:1px;background:linear-gradient(112deg,#123b44,#0d252f 52%,#0c202b);box-shadow:0 0 12px #48dac41a,inset 0 0 0 4px #081b22,inset 0 0 0 5px #376067;line-height:1.5}
-#game-start-screen .game-start-card .marquis img{display:block;width:104px;height:126px;object-fit:cover;object-position:center top;image-rendering:pixelated;border:1px solid #74c3bb;padding:2px;background:#0c171a}
-#game-start-screen .game-start-card #opening-confirm-message{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:18px;letter-spacing:0;line-height:1.4;padding-bottom:7px;border-bottom:1px solid #416369}
+#game-start-screen .game-start-card .marquis{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;padding:13px 16px 18px;align-items:center;text-align:left;border:2px solid #72d6c8;outline:1px solid #051f26;outline-offset:1px;background:linear-gradient(112deg,#123b44,#0d252f 52%,#0c202b);box-shadow:0 0 12px #48dac41a,inset 0 0 0 4px #081b22,inset 0 0 0 5px #376067;line-height:1.5}
+#game-start-screen .game-start-card .marquis img{display:block;width:92px;height:112px;object-fit:cover;object-position:center top;image-rendering:pixelated;border:1px solid #74c3bb;padding:2px;background:#0c171a}
+#game-start-screen .game-start-card #opening-confirm-message{display:flex;align-items:baseline;outline:none;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:18px;letter-spacing:0;line-height:1.4;padding-bottom:7px;border-bottom:1px solid #416369}
 #game-start-screen .game-start-card #opening-confirm-message strong{color:#ffdb8b;font-size:19px;letter-spacing:.03em}
 #game-start-screen .game-start-card #opening-confirm-message b{font-size:16px;color:var(--edge)}
-#game-start-screen .game-start-card #opening-confirm-message span{color:#c0d0cf;font-size:15px;font-weight:500;margin-left:12px}
+#game-start-screen .game-start-card #opening-confirm-message .campaign span{color:#c0d0cf;font-size:15px;font-weight:500;margin-left:12px}
 #game-start-screen .game-start-card .marquis p{font-size:20px;color:#fff6e3;font-weight:500;line-height:1.6;margin-top:11px}
-#game-start-screen .game-start-card #opening-confirm-screen .btn{height:56px;font-size:20px;letter-spacing:0}
+#game-start-screen .game-start-card .marquis p span{display:inline-block;max-width:100%}
+#game-start-screen .game-start-card .marquis .flex{grid-column:1/-1;gap:14px}
+#game-start-screen .game-start-card #opening-confirm-screen .btn{height:54px;font-size:20px;letter-spacing:0}
+#game-start-screen .game-start-card #opening-confirm-screen .btn:before{left:10px}
+#game-start-screen .game-start-card #opening-confirm-screen .btn:focus-visible{outline-offset:2px}
 #game-start-screen .game-start-card #opening-confirm-screen .title-back{padding:3px 16px}
-#game-start-screen .game-start-card #title-save-note{font-size:15px}
 @media(max-width:790px){
 #game-start-screen .game-start-card #opening-confirm-screen .btn{font-size:17px}
-#game-start-screen .game-start-card .marquis{gap:14px;padding:10px 16px 10px 10px}
+#game-start-screen .game-start-card .marquis{gap:10px 14px;padding:12px 14px 17px}
 #game-start-screen .game-start-card .marquis p{font-size:18px;margin-top:6px}
 #game-start-screen .game-start-card #opening-confirm-message strong{font-size:17px}
-#game-start-screen .game-start-card #opening-confirm-message b,#game-start-screen .game-start-card #opening-confirm-message span{font-size:14px}
-#game-start-screen .game-start-card #opening-confirm-message span{margin-left:6px}
+#game-start-screen .game-start-card #opening-confirm-message b,#game-start-screen .game-start-card #opening-confirm-message .campaign span{font-size:14px}
+#game-start-screen .game-start-card #opening-confirm-message .campaign span{margin-left:6px}
 }
 @media(max-width:700px){
-#game-start-screen .game-start-card .marquis img{width:92px;height:112px}
 #game-start-screen .game-start-card #opening-confirm-message{padding-bottom:4px;gap:3px 6px}
 #game-start-screen .game-start-card .marquis p{font-size:16px}
 #game-start-screen .game-start-card #title-save-note{font-size:13px}
@@ -132,17 +123,19 @@
 }
 @media(max-width:540px){
 #game-start-screen .game-start-card .bts-actions{min-height:332px}
-#game-start-screen .game-start-card .marquis{gap:10px;padding:11px}
+#game-start-screen .game-start-card .marquis{gap:11px 10px;padding:12px 12px 16px}
+#game-start-screen .game-start-card .marquis .flex{gap:10px}
 #game-start-screen .game-start-card .marquis img{width:84px;height:103px}
 #game-start-screen .game-start-card .marquis p{font-size:15px;line-height:1.5}
 #game-start-screen .game-start-card #opening-confirm-message strong{font-size:16px}
-#game-start-screen .game-start-card #opening-confirm-message b,#game-start-screen .game-start-card #opening-confirm-message span{font-size:12px}
+#game-start-screen .game-start-card #opening-confirm-message b,#game-start-screen .game-start-card #opening-confirm-message .campaign span{font-size:12px}
 #game-start-screen .game-start-card #opening-confirm-screen .btn{height:46px;font-size:17px}
 #game-start-screen .game-start-card #opening-confirm-screen{gap:8px}
 }
-@media(max-width:360px){
-#game-start-screen .game-start-card .marquis img{width:72px;height:88px}
-#game-start-screen .game-start-card #opening-confirm-message span{display:none}
+@media(max-width:365px){
+#game-start-screen .game-start-card .marquis img{width:70px;height:86px}
+#game-start-screen .game-start-card .marquis p{font-size:clamp(13px,4.1vw,15px);letter-spacing:-.04em}
+#game-start-screen .game-start-card #opening-confirm-message .campaign{font-size:12px}
 }
 @media(max-height:705px) and (min-width:651px){
 #game-start-screen .game-start-card .marquis img{width:89px;height:108px}
@@ -150,6 +143,28 @@
 #game-start-screen .game-start-card #opening-confirm-screen{gap:7px}
 }
 
+/* Short screens: keep both answers in view without changing the main menu. */
+@media(max-width:700px) and (max-height:705px){
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .bts-actions{min-height:0;margin:15px auto 12px}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .pixel svg{max-width:min(74vw,42vh)}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .pixel h1 svg+svg{max-width:min(65vw,38vh)}
+}
+@media(max-width:540px) and (max-height:620px){
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .brand :is(h2,.subtitle){display:none}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .bts-actions{margin-bottom:6px}
+}
+@media(max-height:555px){
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .brand{padding-top:19px;min-height:55px;justify-content:center}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .brand :is(h1,h2,.subtitle){display:none}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .pixel>svg{width:min(33vw,255px)}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) .bts-actions{min-height:0;margin:6px auto}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) footer{padding-bottom:14px}
+#game-start-screen .game-start-card:has(#opening-confirm-screen:not([hidden])) footer a{display:inline}
+#game-start-screen .game-start-card .marquis{gap:8px 12px;padding:10px 12px 14px}
+#game-start-screen .game-start-card .marquis img{width:70px;height:86px}
+#game-start-screen .game-start-card .marquis p{margin-top:4px;font-size:clamp(13px,4vw,16px)}
+#game-start-screen .game-start-card #opening-confirm-screen .btn{height:44px}
+}
 @keyframes bts-edge{0%,100%{border-color:#fff7bd}48%{border-color:white;box-shadow:inset 0 0 0 4px #ffcf65,0 0 9px #f6bb5b}}
 @keyframes bts-arrive{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
     #game-almanac-screen{position:fixed;inset:0;z-index:780;display:flex;flex-direction:column;background:#10181d;color:#f1ead7}
@@ -162,7 +177,7 @@
   start.id='game-start-screen';
   start.innerHTML=`<section class="game-start-card" aria-label="BEFORE THE STARS">
 <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
-<span class="edge version">Ver.1.1 β7</span><button id="bgm-toggle-title" class="edge bgm-toggle-button" type="button">BGM ON</button>
+<span class="edge version">Ver.1.1 β8</span><button id="bgm-toggle-title" class="edge bgm-toggle-button" type="button">BGM ON</button>
 <header class="brand">
 <div class="pixel"><svg aria-hidden="true" width="402" height="48" viewBox="0 0 402 48" fill="#eab965" shape-rendering="crispEdges"><path transform="translate(15 37) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(46 31) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(77 25) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(108 21) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(139 18) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(170 17) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(201 16) scale(2.4) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(232 17) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(263 18) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(294 21) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(325 25) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(356 31) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/><path transform="translate(387 37) scale(1.7) translate(-5.5 -5)" d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H6V9H5v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1Z"/></svg><h1 aria-label="BEFORE THE STARS"><svg aria-hidden="true" viewBox="0 0 108 13" width="540" height="65" shape-rendering="crispEdges"><path fill="#020915" transform="translate(1 2)" d="M2 0h8v1h-8zM13 0h10v1h-10zM24 0h10v1h-10zM38 0h4v1h-4zM46 0h8v1h-8zM58 0h10v1h-10zM74 0h10v1h-10zM85 0h5v1h-5zM91 0h5v1h-5zM97 0h10v1h-10zM4 1h2v1h-2zM9 1h2v1h-2zM15 1h2v1h-2zM21 1h2v1h-2zM26 1h2v1h-2zM32 1h2v1h-2zM37 1h2v1h-2zM41 1h2v1h-2zM48 1h2v1h-2zM53 1h2v1h-2zM60 1h2v1h-2zM66 1h2v1h-2zM74 1h2v1h-2zM78 1h2v1h-2zM82 1h2v1h-2zM86 1h2v1h-2zM93 1h2v1h-2zM99 1h2v1h-2zM105 1h2v1h-2zM4 2h2v1h-2zM9 2h2v1h-2zM15 2h2v1h-2zM22 2h1v1h-1zM26 2h2v1h-2zM33 2h1v1h-1zM36 2h2v1h-2zM42 2h2v1h-2zM48 2h2v1h-2zM54 2h2v1h-2zM60 2h2v1h-2zM67 2h1v1h-1zM74 2h1v1h-1zM78 2h2v1h-2zM83 2h1v1h-1zM86 2h2v1h-2zM93 2h2v1h-2zM99 2h2v1h-2zM106 2h1v1h-1zM3 3h2v1h-2zM8 3h2v1h-2zM14 3h2v1h-2zM18 3h1v1h-1zM25 3h2v1h-2zM29 3h1v1h-1zM34 3h2v1h-2zM42 3h2v1h-2zM47 3h2v1h-2zM53 3h2v1h-2zM59 3h2v1h-2zM63 3h1v1h-1zM77 3h2v1h-2zM85 3h2v1h-2zM92 3h2v1h-2zM98 3h2v1h-2zM102 3h1v1h-1zM3 4h2v1h-2zM8 4h2v1h-2zM14 4h2v1h-2zM18 4h1v1h-1zM25 4h2v1h-2zM29 4h1v1h-1zM34 4h2v1h-2zM42 4h2v1h-2zM47 4h2v1h-2zM52 4h2v1h-2zM59 4h2v1h-2zM63 4h1v1h-1zM77 4h2v1h-2zM85 4h2v1h-2zM92 4h2v1h-2zM98 4h2v1h-2zM102 4h1v1h-1zM3 5h6v1h-6zM14 5h5v1h-5zM25 5h5v1h-5zM34 5h2v1h-2zM42 5h2v1h-2zM47 5h6v1h-6zM59 5h5v1h-5zM77 5h2v1h-2zM85 5h9v1h-9zM98 5h5v1h-5zM3 6h2v1h-2zM8 6h2v1h-2zM14 6h2v1h-2zM18 6h1v1h-1zM25 6h2v1h-2zM29 6h1v1h-1zM34 6h2v1h-2zM42 6h2v1h-2zM47 6h2v1h-2zM51 6h2v1h-2zM59 6h2v1h-2zM63 6h1v1h-1zM77 6h2v1h-2zM85 6h2v1h-2zM92 6h2v1h-2zM98 6h2v1h-2zM102 6h1v1h-1zM2 7h2v1h-2zM8 7h2v1h-2zM13 7h2v1h-2zM17 7h1v1h-1zM24 7h2v1h-2zM28 7h1v1h-1zM33 7h2v1h-2zM41 7h2v1h-2zM46 7h2v1h-2zM51 7h2v1h-2zM58 7h2v1h-2zM62 7h1v1h-1zM76 7h2v1h-2zM84 7h2v1h-2zM91 7h2v1h-2zM97 7h2v1h-2zM101 7h1v1h-1zM2 8h2v1h-2zM8 8h2v1h-2zM13 8h2v1h-2zM20 8h1v1h-1zM24 8h2v1h-2zM34 8h2v1h-2zM40 8h2v1h-2zM46 8h2v1h-2zM51 8h2v1h-2zM58 8h2v1h-2zM65 8h1v1h-1zM76 8h2v1h-2zM84 8h2v1h-2zM91 8h2v1h-2zM97 8h2v1h-2zM104 8h1v1h-1zM2 9h2v1h-2zM7 9h2v1h-2zM13 9h2v1h-2zM19 9h2v1h-2zM24 9h2v1h-2zM35 9h2v1h-2zM39 9h2v1h-2zM46 9h2v1h-2zM52 9h2v1h-2zM58 9h2v1h-2zM64 9h2v1h-2zM76 9h2v1h-2zM84 9h2v1h-2zM91 9h2v1h-2zM97 9h2v1h-2zM103 9h2v1h-2zM0 10h8v1h-8zM11 10h10v1h-10zM22 10h6v1h-6zM36 10h4v1h-4zM44 10h6v1h-6zM52 10h3v1h-3zM56 10h10v1h-10zM74 10h6v1h-6zM83 10h5v1h-5zM89 10h5v1h-5zM95 10h10v1h-10z"/><path fill="#98603d" transform="translate(0 1)" d="M2 0h8v1h-8zM13 0h10v1h-10zM24 0h10v1h-10zM38 0h4v1h-4zM46 0h8v1h-8zM58 0h10v1h-10zM74 0h10v1h-10zM85 0h5v1h-5zM91 0h5v1h-5zM97 0h10v1h-10zM4 1h2v1h-2zM9 1h2v1h-2zM15 1h2v1h-2zM21 1h2v1h-2zM26 1h2v1h-2zM32 1h2v1h-2zM37 1h2v1h-2zM41 1h2v1h-2zM48 1h2v1h-2zM53 1h2v1h-2zM60 1h2v1h-2zM66 1h2v1h-2zM74 1h2v1h-2zM78 1h2v1h-2zM82 1h2v1h-2zM86 1h2v1h-2zM93 1h2v1h-2zM99 1h2v1h-2zM105 1h2v1h-2zM4 2h2v1h-2zM9 2h2v1h-2zM15 2h2v1h-2zM22 2h1v1h-1zM26 2h2v1h-2zM33 2h1v1h-1zM36 2h2v1h-2zM42 2h2v1h-2zM48 2h2v1h-2zM54 2h2v1h-2zM60 2h2v1h-2zM67 2h1v1h-1zM74 2h1v1h-1zM78 2h2v1h-2zM83 2h1v1h-1zM86 2h2v1h-2zM93 2h2v1h-2zM99 2h2v1h-2zM106 2h1v1h-1zM3 3h2v1h-2zM8 3h2v1h-2zM14 3h2v1h-2zM18 3h1v1h-1zM25 3h2v1h-2zM29 3h1v1h-1zM34 3h2v1h-2zM42 3h2v1h-2zM47 3h2v1h-2zM53 3h2v1h-2zM59 3h2v1h-2zM63 3h1v1h-1zM77 3h2v1h-2zM85 3h2v1h-2zM92 3h2v1h-2zM98 3h2v1h-2zM102 3h1v1h-1zM3 4h2v1h-2zM8 4h2v1h-2zM14 4h2v1h-2zM18 4h1v1h-1zM25 4h2v1h-2zM29 4h1v1h-1zM34 4h2v1h-2zM42 4h2v1h-2zM47 4h2v1h-2zM52 4h2v1h-2zM59 4h2v1h-2zM63 4h1v1h-1zM77 4h2v1h-2zM85 4h2v1h-2zM92 4h2v1h-2zM98 4h2v1h-2zM102 4h1v1h-1zM3 5h6v1h-6zM14 5h5v1h-5zM25 5h5v1h-5zM34 5h2v1h-2zM42 5h2v1h-2zM47 5h6v1h-6zM59 5h5v1h-5zM77 5h2v1h-2zM85 5h9v1h-9zM98 5h5v1h-5zM3 6h2v1h-2zM8 6h2v1h-2zM14 6h2v1h-2zM18 6h1v1h-1zM25 6h2v1h-2zM29 6h1v1h-1zM34 6h2v1h-2zM42 6h2v1h-2zM47 6h2v1h-2zM51 6h2v1h-2zM59 6h2v1h-2zM63 6h1v1h-1zM77 6h2v1h-2zM85 6h2v1h-2zM92 6h2v1h-2zM98 6h2v1h-2zM102 6h1v1h-1zM2 7h2v1h-2zM8 7h2v1h-2zM13 7h2v1h-2zM17 7h1v1h-1zM24 7h2v1h-2zM28 7h1v1h-1zM33 7h2v1h-2zM41 7h2v1h-2zM46 7h2v1h-2zM51 7h2v1h-2zM58 7h2v1h-2zM62 7h1v1h-1zM76 7h2v1h-2zM84 7h2v1h-2zM91 7h2v1h-2zM97 7h2v1h-2zM101 7h1v1h-1zM2 8h2v1h-2zM8 8h2v1h-2zM13 8h2v1h-2zM20 8h1v1h-1zM24 8h2v1h-2zM34 8h2v1h-2zM40 8h2v1h-2zM46 8h2v1h-2zM51 8h2v1h-2zM58 8h2v1h-2zM65 8h1v1h-1zM76 8h2v1h-2zM84 8h2v1h-2zM91 8h2v1h-2zM97 8h2v1h-2zM104 8h1v1h-1zM2 9h2v1h-2zM7 9h2v1h-2zM13 9h2v1h-2zM19 9h2v1h-2zM24 9h2v1h-2zM35 9h2v1h-2zM39 9h2v1h-2zM46 9h2v1h-2zM52 9h2v1h-2zM58 9h2v1h-2zM64 9h2v1h-2zM76 9h2v1h-2zM84 9h2v1h-2zM91 9h2v1h-2zM97 9h2v1h-2zM103 9h2v1h-2zM0 10h8v1h-8zM11 10h10v1h-10zM22 10h6v1h-6zM36 10h4v1h-4zM44 10h6v1h-6zM52 10h3v1h-3zM56 10h10v1h-10zM74 10h6v1h-6zM83 10h5v1h-5zM89 10h5v1h-5zM95 10h10v1h-10z"/><path fill="#fff9dc" d="M2 0h8v1h-8zM13 0h10v1h-10zM24 0h10v1h-10zM38 0h4v1h-4zM46 0h8v1h-8zM58 0h10v1h-10zM74 0h10v1h-10zM85 0h5v1h-5zM91 0h5v1h-5zM97 0h10v1h-10z"/><path fill="#fff9dc" d="M4 1h2v1h-2zM9 1h2v1h-2zM15 1h2v1h-2zM21 1h2v1h-2zM26 1h2v1h-2zM32 1h2v1h-2zM37 1h2v1h-2zM41 1h2v1h-2zM48 1h2v1h-2zM53 1h2v1h-2zM60 1h2v1h-2zM66 1h2v1h-2zM74 1h2v1h-2zM78 1h2v1h-2zM82 1h2v1h-2zM86 1h2v1h-2zM93 1h2v1h-2zM99 1h2v1h-2zM105 1h2v1h-2z"/><path fill="#ffeec0" d="M4 2h2v1h-2zM9 2h2v1h-2zM15 2h2v1h-2zM22 2h1v1h-1zM26 2h2v1h-2zM33 2h1v1h-1zM36 2h2v1h-2zM42 2h2v1h-2zM48 2h2v1h-2zM54 2h2v1h-2zM60 2h2v1h-2zM67 2h1v1h-1zM74 2h1v1h-1zM78 2h2v1h-2zM83 2h1v1h-1zM86 2h2v1h-2zM93 2h2v1h-2zM99 2h2v1h-2zM106 2h1v1h-1z"/><path fill="#ffeec0" d="M3 3h2v1h-2zM8 3h2v1h-2zM14 3h2v1h-2zM18 3h1v1h-1zM25 3h2v1h-2zM29 3h1v1h-1zM34 3h2v1h-2zM42 3h2v1h-2zM47 3h2v1h-2zM53 3h2v1h-2zM59 3h2v1h-2zM63 3h1v1h-1zM77 3h2v1h-2zM85 3h2v1h-2zM92 3h2v1h-2zM98 3h2v1h-2zM102 3h1v1h-1z"/><path fill="#ffeec0" d="M3 4h2v1h-2zM8 4h2v1h-2zM14 4h2v1h-2zM18 4h1v1h-1zM25 4h2v1h-2zM29 4h1v1h-1zM34 4h2v1h-2zM42 4h2v1h-2zM47 4h2v1h-2zM52 4h2v1h-2zM59 4h2v1h-2zM63 4h1v1h-1zM77 4h2v1h-2zM85 4h2v1h-2zM92 4h2v1h-2zM98 4h2v1h-2zM102 4h1v1h-1z"/><path fill="#ffeec0" d="M3 5h6v1h-6zM14 5h5v1h-5zM25 5h5v1h-5zM34 5h2v1h-2zM42 5h2v1h-2zM47 5h6v1h-6zM59 5h5v1h-5zM77 5h2v1h-2zM85 5h9v1h-9zM98 5h5v1h-5z"/><path fill="#ffeec0" d="M3 6h2v1h-2zM8 6h2v1h-2zM14 6h2v1h-2zM18 6h1v1h-1zM25 6h2v1h-2zM29 6h1v1h-1zM34 6h2v1h-2zM42 6h2v1h-2zM47 6h2v1h-2zM51 6h2v1h-2zM59 6h2v1h-2zM63 6h1v1h-1zM77 6h2v1h-2zM85 6h2v1h-2zM92 6h2v1h-2zM98 6h2v1h-2zM102 6h1v1h-1z"/><path fill="#f4d993" d="M2 7h2v1h-2zM8 7h2v1h-2zM13 7h2v1h-2zM17 7h1v1h-1zM24 7h2v1h-2zM28 7h1v1h-1zM33 7h2v1h-2zM41 7h2v1h-2zM46 7h2v1h-2zM51 7h2v1h-2zM58 7h2v1h-2zM62 7h1v1h-1zM76 7h2v1h-2zM84 7h2v1h-2zM91 7h2v1h-2zM97 7h2v1h-2zM101 7h1v1h-1z"/><path fill="#f4d993" d="M2 8h2v1h-2zM8 8h2v1h-2zM13 8h2v1h-2zM20 8h1v1h-1zM24 8h2v1h-2zM34 8h2v1h-2zM40 8h2v1h-2zM46 8h2v1h-2zM51 8h2v1h-2zM58 8h2v1h-2zM65 8h1v1h-1zM76 8h2v1h-2zM84 8h2v1h-2zM91 8h2v1h-2zM97 8h2v1h-2zM104 8h1v1h-1z"/><path fill="#f4d993" d="M2 9h2v1h-2zM7 9h2v1h-2zM13 9h2v1h-2zM19 9h2v1h-2zM24 9h2v1h-2zM35 9h2v1h-2zM39 9h2v1h-2zM46 9h2v1h-2zM52 9h2v1h-2zM58 9h2v1h-2zM64 9h2v1h-2zM76 9h2v1h-2zM84 9h2v1h-2zM91 9h2v1h-2zM97 9h2v1h-2zM103 9h2v1h-2z"/><path fill="#f4d993" d="M0 10h8v1h-8zM11 10h10v1h-10zM22 10h6v1h-6zM36 10h4v1h-4zM44 10h6v1h-6zM52 10h3v1h-3zM56 10h10v1h-10zM74 10h6v1h-6zM83 10h5v1h-5zM89 10h5v1h-5zM95 10h10v1h-10z"/></svg><svg aria-hidden="true" viewBox="0 0 60 13" width="480" height="104" shape-rendering="crispEdges"><path fill="#020915" transform="translate(1 2)" d="M4 0h5v1h-5zM10 0h2v1h-2zM13 0h10v1h-10zM29 0h2v1h-2zM37 0h8v1h-8zM51 0h5v1h-5zM57 0h2v1h-2zM3 1h2v1h-2zM8 1h4v1h-4zM13 1h2v1h-2zM17 1h2v1h-2zM21 1h2v1h-2zM28 1h3v1h-3zM39 1h2v1h-2zM44 1h2v1h-2zM50 1h2v1h-2zM55 1h4v1h-4zM2 2h2v1h-2zM10 2h2v1h-2zM13 2h1v1h-1zM17 2h2v1h-2zM22 2h1v1h-1zM28 2h4v1h-4zM39 2h2v1h-2zM45 2h2v1h-2zM49 2h2v1h-2zM57 2h2v1h-2zM1 3h2v1h-2zM10 3h1v1h-1zM16 3h2v1h-2zM26 3h2v1h-2zM29 3h2v1h-2zM38 3h2v1h-2zM44 3h2v1h-2zM48 3h2v1h-2zM57 3h1v1h-1zM2 4h3v1h-3zM16 4h2v1h-2zM26 4h2v1h-2zM30 4h2v1h-2zM38 4h2v1h-2zM43 4h2v1h-2zM49 4h3v1h-3zM4 5h4v1h-4zM16 5h2v1h-2zM25 5h2v1h-2zM30 5h2v1h-2zM38 5h6v1h-6zM51 5h4v1h-4zM7 6h3v1h-3zM16 6h2v1h-2zM25 6h2v1h-2zM30 6h3v1h-3zM38 6h2v1h-2zM42 6h2v1h-2zM54 6h3v1h-3zM0 7h1v1h-1zM8 7h2v1h-2zM15 7h2v1h-2zM23 7h9v1h-9zM37 7h2v1h-2zM42 7h2v1h-2zM47 7h1v1h-1zM55 7h2v1h-2zM0 8h2v1h-2zM8 8h2v1h-2zM15 8h2v1h-2zM23 8h2v1h-2zM30 8h2v1h-2zM37 8h2v1h-2zM42 8h2v1h-2zM47 8h2v1h-2zM55 8h2v1h-2zM0 9h4v1h-4zM7 9h2v1h-2zM15 9h2v1h-2zM23 9h2v1h-2zM31 9h2v1h-2zM37 9h2v1h-2zM43 9h2v1h-2zM47 9h4v1h-4zM54 9h2v1h-2zM0 10h2v1h-2zM3 10h5v1h-5zM13 10h6v1h-6zM22 10h5v1h-5zM29 10h5v1h-5zM35 10h6v1h-6zM43 10h3v1h-3zM47 10h2v1h-2zM50 10h5v1h-5z"/><path fill="#a05228" transform="translate(0 1)" d="M4 0h5v1h-5zM10 0h2v1h-2zM13 0h10v1h-10zM29 0h2v1h-2zM37 0h8v1h-8zM51 0h5v1h-5zM57 0h2v1h-2zM3 1h2v1h-2zM8 1h4v1h-4zM13 1h2v1h-2zM17 1h2v1h-2zM21 1h2v1h-2zM28 1h3v1h-3zM39 1h2v1h-2zM44 1h2v1h-2zM50 1h2v1h-2zM55 1h4v1h-4zM2 2h2v1h-2zM10 2h2v1h-2zM13 2h1v1h-1zM17 2h2v1h-2zM22 2h1v1h-1zM28 2h4v1h-4zM39 2h2v1h-2zM45 2h2v1h-2zM49 2h2v1h-2zM57 2h2v1h-2zM1 3h2v1h-2zM10 3h1v1h-1zM16 3h2v1h-2zM26 3h2v1h-2zM29 3h2v1h-2zM38 3h2v1h-2zM44 3h2v1h-2zM48 3h2v1h-2zM57 3h1v1h-1zM2 4h3v1h-3zM16 4h2v1h-2zM26 4h2v1h-2zM30 4h2v1h-2zM38 4h2v1h-2zM43 4h2v1h-2zM49 4h3v1h-3zM4 5h4v1h-4zM16 5h2v1h-2zM25 5h2v1h-2zM30 5h2v1h-2zM38 5h6v1h-6zM51 5h4v1h-4zM7 6h3v1h-3zM16 6h2v1h-2zM25 6h2v1h-2zM30 6h3v1h-3zM38 6h2v1h-2zM42 6h2v1h-2zM54 6h3v1h-3zM0 7h1v1h-1zM8 7h2v1h-2zM15 7h2v1h-2zM23 7h9v1h-9zM37 7h2v1h-2zM42 7h2v1h-2zM47 7h1v1h-1zM55 7h2v1h-2zM0 8h2v1h-2zM8 8h2v1h-2zM15 8h2v1h-2zM23 8h2v1h-2zM30 8h2v1h-2zM37 8h2v1h-2zM42 8h2v1h-2zM47 8h2v1h-2zM55 8h2v1h-2zM0 9h4v1h-4zM7 9h2v1h-2zM15 9h2v1h-2zM23 9h2v1h-2zM31 9h2v1h-2zM37 9h2v1h-2zM43 9h2v1h-2zM47 9h4v1h-4zM54 9h2v1h-2zM0 10h2v1h-2zM3 10h5v1h-5zM13 10h6v1h-6zM22 10h5v1h-5zM29 10h5v1h-5zM35 10h6v1h-6zM43 10h3v1h-3zM47 10h2v1h-2zM50 10h5v1h-5z"/><path fill="#fff2b4" d="M4 0h5v1h-5zM10 0h2v1h-2zM13 0h10v1h-10zM29 0h2v1h-2zM37 0h8v1h-8zM51 0h5v1h-5zM57 0h2v1h-2z"/><path fill="#fff2b4" d="M3 1h2v1h-2zM8 1h4v1h-4zM13 1h2v1h-2zM17 1h2v1h-2zM21 1h2v1h-2zM28 1h3v1h-3zM39 1h2v1h-2zM44 1h2v1h-2zM50 1h2v1h-2zM55 1h4v1h-4z"/><path fill="#ffd36d" d="M2 2h2v1h-2zM10 2h2v1h-2zM13 2h1v1h-1zM17 2h2v1h-2zM22 2h1v1h-1zM28 2h4v1h-4zM39 2h2v1h-2zM45 2h2v1h-2zM49 2h2v1h-2zM57 2h2v1h-2z"/><path fill="#ffd36d" d="M1 3h2v1h-2zM10 3h1v1h-1zM16 3h2v1h-2zM26 3h2v1h-2zM29 3h2v1h-2zM38 3h2v1h-2zM44 3h2v1h-2zM48 3h2v1h-2zM57 3h1v1h-1z"/><path fill="#ffd36d" d="M2 4h3v1h-3zM16 4h2v1h-2zM26 4h2v1h-2zM30 4h2v1h-2zM38 4h2v1h-2zM43 4h2v1h-2zM49 4h3v1h-3z"/><path fill="#ffd36d" d="M4 5h4v1h-4zM16 5h2v1h-2zM25 5h2v1h-2zM30 5h2v1h-2zM38 5h6v1h-6zM51 5h4v1h-4z"/><path fill="#ffd36d" d="M7 6h3v1h-3zM16 6h2v1h-2zM25 6h2v1h-2zM30 6h3v1h-3zM38 6h2v1h-2zM42 6h2v1h-2zM54 6h3v1h-3z"/><path fill="#efad49" d="M0 7h1v1h-1zM8 7h2v1h-2zM15 7h2v1h-2zM23 7h9v1h-9zM37 7h2v1h-2zM42 7h2v1h-2zM47 7h1v1h-1zM55 7h2v1h-2z"/><path fill="#efad49" d="M0 8h2v1h-2zM8 8h2v1h-2zM15 8h2v1h-2zM23 8h2v1h-2zM30 8h2v1h-2zM37 8h2v1h-2zM42 8h2v1h-2zM47 8h2v1h-2zM55 8h2v1h-2z"/><path fill="#efad49" d="M0 9h4v1h-4zM7 9h2v1h-2zM15 9h2v1h-2zM23 9h2v1h-2zM31 9h2v1h-2zM37 9h2v1h-2zM43 9h2v1h-2zM47 9h4v1h-4zM54 9h2v1h-2z"/><path fill="#efad49" d="M0 10h2v1h-2zM3 10h5v1h-5zM13 10h6v1h-6zM22 10h5v1h-5zM29 10h5v1h-5zM35 10h6v1h-6zM43 10h3v1h-3zM47 10h2v1h-2zM50 10h5v1h-5z"/></svg></h1></div>
 <h2>星々が輝く前</h2><div class="subtitle">アメリカ独立戦争</div>
@@ -178,12 +193,18 @@
 <nav id="title-aux"><button id="game-open-almanac">人物図鑑</button><span></span><a href="../about.html" target="_blank" rel="noopener">遊び方</a></nav>
 </section>
 <section id="opening-confirm-screen" aria-labelledby="opening-confirm-message" hidden>
-<div class="marquis"><img src="assets/commander_portraits/lafayette.png" alt="" width="104" height="126"><div><h3 id="opening-confirm-message" tabindex="-1"><strong>ラファイエット侯爵</strong><div><b></b><span>1775年6月</span></div></h3><p>進め方と勝利条件を、私がご案内しましょうか？</p></div></div>
-<p id="title-save-note" hidden></p>
-<div class="flex">
-<button id="opening-confirm-execute" class="btn">そのまま始める</button>
-<button id="tutorial-opt-in" class="btn">チュートリアルから始める</button>
+<div class="marquis">
+  <img src="assets/commander_portraits/lafayette.png" alt="" width="104" height="126">
+  <div>
+    <h3 id="opening-confirm-message" tabindex="-1"><strong>ラファイエット侯爵</strong><span class="campaign"><b></b><span>1775年6月</span></span></h3>
+    <p id="opening-question"><span>進め方と勝利条件を、</span><span>私がご案内しましょうか？</span></p>
+  </div>
+  <div class="flex" role="group" aria-labelledby="opening-question">
+    <button id="opening-confirm-execute" class="btn">そのまま始める</button>
+    <button id="tutorial-opt-in" class="btn">チュートリアルから始める</button>
+  </div>
 </div>
+<p id="title-save-note" hidden></p>
 <button class="title-back" id="opening-confirm-cancel">← 陣営選択に戻る</button>
 </section>
 <section id="title-records" aria-label="他の記録" hidden>

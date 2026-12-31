@@ -57,7 +57,8 @@ async function check(browser,side,capped=false){
   await click('#political-phase-continue');await click('#political-close-cancel');
   assert.deepEqual(await read(),before);
   await click('#political-phase-continue');
-  for(let k=0;k<3&&await visible('#political-close-confirm-modal');k++)await click('#political-close-execute');
+  await click('#political-close-execute');
+  assert.equal(await visible('#political-close-confirm-modal'),false,'One click closes the council even while the adjutant is speaking');
   await page.locator(notice).waitFor({state:'visible'});
   const after=await read();
   assert.equal(after.phase,'COMMAND');

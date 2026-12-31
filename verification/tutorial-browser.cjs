@@ -326,8 +326,8 @@ async function run(browser,side,mode) {
           await stop(); await click('political-close-cancel');
           assert(await council.isVisible()); assert.equal(await snapshot(),submitted);
         } else {
-          for(let i=0;i<3 && await p.locator('#political-close-confirm-modal').isVisible();i++)
-            await click('political-close-execute');
+          await click('political-close-execute');
+          assert.equal(await p.locator('#political-close-confirm-modal').isVisible(),false);
           await step('report');
           assert.equal((await state()).runtime_flow_phase,'COMMAND');
           assert.deepEqual(await dismissReports(),['今回の議会審議結果','指令フェーズ']);

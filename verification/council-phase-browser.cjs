@@ -76,7 +76,8 @@ async function test(browser,side) {
     assert.equal(await el('#political-close-title').innerText(),assembly+'閉会の確認');
     await click('#political-close-cancel');
     await click('#political-phase-continue');
-    for(let n=0;n<3 && await el('#political-close-confirm-modal').isVisible();n++)await click('#political-close-execute');
+    await click('#political-close-execute');
+    assert.equal(await el('#political-close-confirm-modal').isVisible(),false);
     await reports();
     await wait('#next-month');
     assert.equal((await board())[0],'COMMAND');
