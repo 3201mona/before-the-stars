@@ -1,9 +1,9 @@
 {
-  "public_version": "1.1.0-beta.6",
-  "label": "Ver.1.1 β6",
+  "public_version": "1.1.0-beta.7",
+  "label": "Ver.1.1 β7",
   "release_status": "published",
   "release_date": "2026-12-31",
   "entry": "index.html",
   "game": "runtime/game.html",
-  "patch_id": "20261231-expedition-b6"
+  "patch_id": "20261231-council-b7"
 }

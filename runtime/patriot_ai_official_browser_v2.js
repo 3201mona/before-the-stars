@@ -582,13 +582,21 @@ function theaterAppointmentCandidate(m,cityState,f){
 }
 
 function add(rows,id,score,target=null){if(!id||rows.some(x=>x.id===id))return;rows.push(target?{id,score,target}:{id,score});}
+// Test the actual change, even when it stays in the same aid tier.
+function diplomacyChange(m,f,proposal){
+ if(proposal?.effect_type!=='DIPLOMACY')return null;
+ const current=Number(m.political_phase?.foreign_intervention?.PATRIOT?.[proposal.country])||0;
+ const after=Math.max(0,Math.min(100,current+(f==='PATRIOT'?1:-1)*Number(proposal.amount||0)));
+ return {current,after};
+}
 function finalize(rows,m,c,f){
  const urgency=Trust.forecast(m,c,f),used=new Set(m.political_phase?.proposal_ids_used?.[f]||[]);
  const ranked=rows.filter(r=>!used.has(r.id)).map(r=>{
   const proposal=P.proposalById(f,r.id,config);let gain=0;
-  if(proposal?.effect_type==='DIPLOMACY'){
-   const current=Number(m.political_phase?.foreign_intervention?.PATRIOT?.[proposal.country])||0;
-   const after=Math.max(0,Math.min(100,current+(f==='PATRIOT'?1:-1)*Number(proposal.amount||0)));
+  const change=diplomacyChange(m,f,proposal);
+  if(change){
+   const {current,after}=change;
+   if(current===after)return null;
    if(P.foreignAidStage(current,config).id!==P.foreignAidStage(after,config).id)gain=Number(config.diplomatic_stage_trust_change)||1;
   }else if(proposal?.effect_type==='GERMAN_AUXILIARY_DIPLOMACY'){
    const current=Number(m.political_phase?.german_auxiliaries?.BRITISH)||0;
@@ -597,7 +605,7 @@ function finalize(rows,m,c,f){
   const chance=proposal?P.approvalChance(proposal,P.indicatorSummary(m,f,config).trust_level,config)/100:0;
   return {...r,score:r.score+gain*urgency.weight*chance};
  });
- return ranked.sort((a,b)=>b.score-a.score).slice(0,3).map(({id,target})=>target?{id,target}:{id});
+ return ranked.filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,3).map(({id,target})=>target?{id,target}:{id});
 }
 function domesticSupportTarget(m,c,faction){
  const chief=Object.values(m.commanders||{}).find(x=>x.faction===faction&&x.role==='総司令官');
@@ -651,7 +659,24 @@ function britishPlan(m,c){
  return finalize(rows,m,c,BRITISH);
 }
 function plan(m,c,faction){return faction===PATRIOT?patriotPlan(m,c):britishPlan(m,c);}
-function execute(m,c,faction){let state=m;const results=[];for(const step of plan(state,c,faction)){try{if(step.target)globalThis.__pendingPoliticalProposalTarget=step.target;const out=P.submitProposal(state,c,faction,step.id,config);state=out.state;results.push(out.result);}catch(error){if(!['POLITICAL_PROPOSAL_LIMIT_REACHED','POLITICAL_PROPOSAL_ALREADY_USED','STATE_VOTES_INSUFFICIENT','NATIONAL_BUDGET_INSUFFICIENT','DISPATCH_CANDIDATE_EMPTY','PROPOSAL_TARGET_REQUIRED','THEATER_COMMANDER_LIMIT','COMMANDER_NOT_ELIGIBLE'].includes(error.message))throw error;}finally{globalThis.__pendingPoliticalProposalTarget=null;}}return{state,results};}
+function execute(m,c,faction){
+ let state=m;const results=[],steps=plan(state,c,faction);
+ for(let step of steps){
+  try{
+   // A preceding dispatch may have capped intervention since planning.
+   const change=diplomacyChange(state,faction,P.proposalById(faction,step.id,config));
+   if(change&&change.current===change.after){
+    step=plan(state,c,faction).find(next=>!steps.some(planned=>planned.id===next.id));
+    if(!step)continue;
+   }
+   if(step.target)globalThis.__pendingPoliticalProposalTarget=step.target;
+   const out=P.submitProposal(state,c,faction,step.id,config);
+   state=out.state;results.push(out.result);
+  }catch(error){if(!['POLITICAL_PROPOSAL_LIMIT_REACHED','POLITICAL_PROPOSAL_ALREADY_USED','STATE_VOTES_INSUFFICIENT','NATIONAL_BUDGET_INSUFFICIENT','DISPATCH_CANDIDATE_EMPTY','PROPOSAL_TARGET_REQUIRED','THEATER_COMMANDER_LIMIT','COMMANDER_NOT_ELIGIBLE'].includes(error.message))throw error;}
+  finally{globalThis.__pendingPoliticalProposalTarget=null;}
+ }
+ return{state,results};
+}
 module.exports={plan,execute,approvedEver,budgetProposal,manpowerUrgency,theaterAppointmentCandidate,domesticSupportTarget,OFFICIAL_POLITICAL_AI_BASELINE:'2026-09-29-THEATER-APPOINTMENT-REVISION'};
 };
 const aliases=Object.create(null);

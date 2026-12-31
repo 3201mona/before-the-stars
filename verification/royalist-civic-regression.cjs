@@ -1,0 +1,78 @@
+'use strict';
+// Exercise the same factories as the browser without adding a public debug API.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const {ctx}=require('./stage3-battle-scenario.cjs');
+const source=fs.readFileSync(path.join(__dirname,'../runtime/royalist_ai_official_browser_v3.js'),'utf8');
+const scope={...ctx};scope.window=scope;
+const predictions=[];
+scope.ArmyPhase2Engine={...ctx.ArmyPhase2Engine,previewOpinionCampaign(...args){
+ const p=ctx.ArmyPhase2Engine.previewOpinionCampaign(...args);
+ predictions.push(p);return p;
+}};
+vm.runInNewContext(source.replace('const api=load(',`window.civil=load('AI_OFFICIAL_CURRENT/civil_operations_v1.js');
+ window.late=load('AI_OFFICIAL_CURRENT/royalist_late_vote_strategy_v1.js');const api=load(`),scope);
+const {civil,late,PoliticalPhaseEngine:P,POLITICAL_PHASE_CONFIG:PC,ArmyPhase2Engine:E,PHASE2_CONFIG:F}=scope;
+const B='BRITISH',id='NC_02',m=P.ensureState(structuredClone(ctx.PHASE2_STATE_SEED),PC),c=structuredClone(ctx.CITY_COMMAND_DATA);
+m.current_faction=B;m.calendar.month=1;
+const city=c.cities[id],state=()=>P.stateSummaries(c,PC).find(s=>s.colony_id==='NC');
+const army=m.field_armies.ARM_BRI_BURGOYNE;army.location_city_id=id;
+for(const x of Object.values(c.cities))x.politics.independence_support=
+ ['VA','NY','GA'].includes(x.parent_colony_id)?35:x.parent_colony_id==='NC'?60:85;
+c.cities.NC_01.politics.independence_support=58;
+assert.equal(P.voteTally(c,PC).BRITISH,3);
+assert.equal(P.voteTally(c,PC).PATRIOT,10);
+const plan=late.assess(m,c);
+assert.equal(plan.target,'NC');
+assert.equal(civil.opinionCandidates(m,c,B).length,0);
+const paid=civil.opinionCandidates(m,c,B,plan.target);
+assert.equal(paid.length,1);assert.equal(paid[0].neutralizes,true);
+const action=paid[0].action;
+assert.equal(action.city.slice(0,2),'NC');
+const trial=E.executeOpinionCampaign(m,c,action.city,action.tier,F,null);
+assert.ok(predictions.some(x=>x.city_id===id));
+assert.ok(predictions.every(x=>x.commander_id===null));
+const expected=predictions.find(x=>x.city_id===action.city&&x.tier_id===action.tier);
+assert.equal(expected.after,trial.result.after);
+assert.equal(expected.treasury_cost,trial.result.treasury_cost);
+assert.equal(trial.state.field_armies[army.id].acted_this_month,army.acted_this_month);
+const campaign={...paid[0],score:40};
+civil.reweightPoliticalRows(m,c,B,[campaign]);assert.equal(campaign.score,18);
+late.prioritize(m,c,[campaign],plan);assert.equal(campaign.score,40);
+assert.equal(P.voteTally(trial.city_state,PC).NEUTRAL,1);
+assert.equal(civil.opinionCandidates(trial.state,trial.city_state,B,'NC').length,0);
+const limited=structuredClone(m);limited.factions[B].treasury=149;
+assert.equal(civil.opinionCandidates(limited,c,B,'NC').length,0);
+const sec={type:'SECURITY',city:id,commander_id:null};
+const score=(type,value=79)=>{
+ const row={action:sec,score:64};
+ late.prioritize(m,c,[{action:{type},score:value},row],plan);return row.score;
+};
+assert.equal(state().opinion,60);
+assert.equal(score('MOVE'),82);
+for(const type of ['GARRISON','ATTACK','TRANSPORT','FORCED_REQUISITION_AI'])assert.equal(score(type),64);
+assert.equal(score('MOVE',115),64);
+const mid=civil.execute(m,c,B,sec);
+assert.equal(P.voteTally(mid.c,PC).NEUTRAL,1);
+assert.equal(P.voteTally(mid.c,PC).BRITISH,3);
+assert.equal(civil.opinionCandidates(mid.m,mid.c,B,'NC').length,1);
+c.cities.NC_01.politics.independence_support=60;
+assert.equal(score('MOVE'),64); // city progress alone does not remove a vote
+const pol=city.politics;pol.independence_support=10;pol.public_cooperation=90;
+city.stockpile={FOOD:2100,MATERIALS:1400};city.capacity={FOOD:9000,MATERIALS:9000};
+army.location_city_id='MA_03';
+Object.assign(m.garrisons[id],{faction:B,manpower:200});
+const discount=type=>civil.candidates(m,c,B).find(r=>r.action.city===id&&r.action.type===type&&r.action.strategic_reason==='CIVIL_CONSOLIDATION').civicDiscount||0;
+m.action_log=[{type:'STOCKPILE_AID_EXECUTED',year:m.calendar.year-1,month:12,city_id:id,faction:B}];
+assert.equal(discount('SECURITY'),4);
+assert.equal(discount('STOCKPILE_AID'),8);
+m.action_log[0].month=10;
+assert.equal(discount('SECURITY'),0);
+assert.equal(discount('STOCKPILE_AID'),4);
+m.action_log[0].month=11;
+pol.public_cooperation=79;assert.equal(discount('STOCKPILE_AID'),0);
+pol.public_cooperation=90;pol.independence_support=43;assert.equal(discount('SECURITY'),0);
+pol.independence_support=10;
+for(const x of Object.values(c.cities))if(x.parent_colony_id==='NC'&&x!==city)x.politics.independence_support=50;
+assert.equal(state().opinion,40);
+assert.equal(discount('STOCKPILE_AID'),0); // 40 to 39
+console.log('PASS royalist civic priorities: 10-3, weighted flips, guard/supply, campaign limits, repeat window, 40 to 39');
