@@ -1,9 +1,9 @@
 {
-  "public_version": "1.1.0-beta.5",
-  "label": "Ver.1.1 β5",
+  "public_version": "1.1.0-beta.6",
+  "label": "Ver.1.1 β6",
   "release_status": "published",
-  "release_date": "2026-12-30",
+  "release_date": "2026-12-31",
   "entry": "index.html",
   "game": "runtime/game.html",
-  "patch_id": "20261230-council-mobile-b5"
+  "patch_id": "20261231-expedition-b6"
 }

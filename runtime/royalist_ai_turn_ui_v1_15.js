@@ -34,7 +34,7 @@
    }catch(error){if(error?.message==='RETREAT_RECOVERY_ATTACK_LOCKED'){line('撤退直後の部隊による攻撃候補を破棄しました。');console.warn('Royalist retreat-recovery attack candidate skipped',error);await sleep(450);return true;}line(`王党派の処理を中断しました：${error.message}`);console.error('Royalist turn failed',error);await sleep(1200);return false;
    }finally{hideWait();running=false;}
  }
- function runPolitical(m,c){if(m.player_faction!=='PATRIOT'||!m.political_phase)return{state:m,notices:[]};const out=AI.politicalDecisions(m,c,P,window.POLITICAL_PHASE_CONFIG),notices=out.results.map(r=>r.proposal_id==='BRI_GENERAL_DISPATCH'?'本国議会で将軍派遣が審議されているようです。':r.proposal_id==='BRI_ADDITIONAL_MILITARY_SUPPORT'?'本国議会で追加軍需支援が審議されているようです。':'本国議会で軍事予算の審議が進んでいるようです。');
+ function runPolitical(m,c){if(m.player_faction!=='PATRIOT'||!m.political_phase)return{state:m,notices:[]};const out=AI.politicalDecisions(m,c,P,window.POLITICAL_PHASE_CONFIG),notices=out.results.map(r=>r.proposal_id==='BRI_EXPEDITION'?'本国議会で遠征軍の派遣が審議されているようです。':r.proposal_id==='BRI_GENERAL_DISPATCH'?'本国議会で将軍派遣が審議されているようです。':r.proposal_id==='BRI_ADDITIONAL_MILITARY_SUPPORT'?'本国議会で追加軍需支援が審議されているようです。':'本国議会で軍事予算の審議が進んでいるようです。');
    for(const notice of notices)window.__cityCommandUI?.addLog?.(notice,'event','王党派の動静');return{state:out.state,notices};
  }
  window.__royalistAiTurnUI={run,runPolitical,isRunning:()=>running};

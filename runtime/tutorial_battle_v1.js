@@ -26,15 +26,11 @@
     const forces='#battle-forces', actions='.battle-actions';
     // Compare strength only once, but a first defense still has its own decision.
     if(kind==='defense'||kind==='tactics'||kind==='garrison'){
-      const opening=kind==='defense'||kind==='garrison'
-        ?'むむぅ……敵が攻めて参りましたねぇ。将軍、まずは両軍の戦力を見比べましょう。'
-        :'ンふぅ……。いよいよ'+other+'に仕掛けるのですね、将軍。兵の数だけで勝敗が決まるほど、戦は単純ではございません。';
-      const intro=ctx.role==='defender'&&kind==='tactics'
-        ?'将軍、まずは両軍の戦力を見比べましょう。':opening;
-      add('forces','両軍の戦力',intro+'\n**兵数、士気、練度、装備、指揮官の力量**をよく見極めましょう。',forces);
+      const intro=ctx.role==='defender'?'むむぅ……敵が攻めて参りましたねぇ。':'ンふぅ……。'+other+'との戦いです、将軍。';
+      add('forces','両軍の戦力',intro+'\n両軍の**兵力は合計**、**士気・練度・装備は平均**で示されます。指揮官の力量も見極めましょう。',forces);
     }
     if(kind==='defense'){
-      add('defense','迎撃か撤退か',ctx.canWithdraw
+      add('defense',ctx.canWithdraw?'迎撃か撤退か':'退路なし・迎撃',ctx.canWithdraw
         ?(record.seen.includes('forces')?'むむぅ……敵が攻めて参りましたねぇ。\n':'')+'十分な戦力があれば迎え撃ちましょう。ですが、時にはあえて退くこともまた戦略です。\nさあ、**迎撃するか、戦わずに撤退するか**、ご決断を。'
         :'むむぅ……どうやら退路がありませんねぇ。こうなれば迎え撃つほかございません。\n将軍、我が軍の力を存分に発揮できる戦闘方針を選びましょう。',
         ctx.canWithdraw?actions:'#battle-primary');
@@ -48,11 +44,11 @@
     if(kind==='result'&&!ctx.skipped){
       const opening=['major_victory','victory'].includes(ctx.band)?'お見事ですねぇ、将軍。':
         ['major_defeat','defeat'].includes(ctx.band)?'むむぅ……厳しい結果でございますねぇ。':'さて、戦果を見てみましょうか。';
-      add('result','戦闘結果の見方',opening+'\n勝ち負けだけでなく、**どれだけの兵を失い、士気がどう変わったか**も重要です。戦争はまだ続きますからねぇ。','.battle-result-grid');
+      add('result','戦闘結果の見方',opening+'\n勝ち負けだけでなく、**どれだけの兵を失い、士気がどう変わったか**も重要です。','.battle-result-grid');
     }
     if((kind==='result'&&ctx.continuing&&!ctx.skipped)||kind==='continuation'){
       if(ctx.canWithdraw){
-        add('continuation','戦闘の継続か撤収か','ンふぅ……まだ決着はつきませんでしたねぇ。\n**翌月も戦闘を継続**することができ、その間に援軍を送ることも可能です。無理に戦い続ける必要はございませんよぉ。',actions);
+        add('continuation','戦闘の継続か撤収か','ンふぅ……まだ決着はつきませんでしたねぇ。\n**翌月も戦闘を継続**するなら、援軍を送れるか確かめましょう。**撤収には退路が必要**ですよぉ。',actions);
       }else{
         add('garrison-continuation','守備戦の継続','むむぅ……まだ決着はつきませんでしたねぇ。\n守備隊は現在の士気を引き継ぎ、**翌月も守備戦を継続**するのです。','#battle-primary');
       }
@@ -72,9 +68,19 @@
     const events=new AbortController(), opts={signal:events.signal};
     const initialScroll=card.scrollTop;
     let index=0,confirming=false,frame=0,done=false;
-    const relayout=()=>{if(!frame&&!done)frame=requestAnimationFrame(()=>{frame=0;if(!done){try{view.layout();}catch(error){close();console.warn('Battle tutorial closed',error);}}});};
+    function render(draw){
+      if(done)return;
+      try{draw();}catch(error){close();console.warn('Battle tutorial closed',error);}
+    }
+    const relayout=()=>{if(!frame&&!done)frame=requestAnimationFrame(()=>{frame=0;render(()=>view.layout());});};
     const resize=new ResizeObserver(relayout);
-    const hidden=new MutationObserver(()=>{if(modal.hidden)close();});
+    // A report can cover the native control. Keep the same unread page until it closes.
+    function sync(){
+      if(modal.hidden)return close();
+      if(window.__eventNotificationUI?.isOpen?.())view.root.close();
+      else show();
+    }
+    const hidden=new MutationObserver(sync);
     function close(){
       if(done)return;
       done=true; events.abort(); resize.disconnect(); hidden.disconnect(); cancelAnimationFrame(frame);
@@ -85,13 +91,13 @@
       if(!modal.hidden)$('battle-primary')?.focus({preventScroll:true});
     }
     active={close};
-    function show(){
+    const show=()=>render(()=>{
       const entry=pages[index];
       view.paint(confirming?{id:'exit',chapter:'会戦案内',title:'案内を終了しますか？',text:'これからの戦闘案内を終了します。戦況や選択した内容はそのまま残ります。'}:entry.page,1,1,confirming);
       // No action is chosen by the guide. All available native decisions
       // remain available once the explanation is acknowledged.
       if(!confirming)$('guide-next').textContent='了解';
-    }
+    });
     function confirmExit(){confirming=!confirming;show();}
     view.root.addEventListener('click',e=>{
       if(e.detail>1)return;
@@ -106,9 +112,11 @@
     view.root.addEventListener('cancel',e=>{e.preventDefault();confirmExit();},opts);
     window.addEventListener('resize',relayout,opts);
     window.addEventListener('pagehide',close,opts);
-    hidden.observe(modal,{attributes:true,attributeFilter:['hidden']});
+    for(const el of [modal,$('event-notification-modal'),$('major-event-modal')]){
+      if(el)hidden.observe(el,{attributeFilter:['hidden']});
+    }
     resize.observe(view.panel);
-    try {show();} catch(error){close();throw error;}
+    sync();
   }
   window.BTSBattleLesson={enable,reset,offer};
 })();

@@ -89,7 +89,8 @@ async function run(browser,side,month){
       }
       await tap(target);
       // Wait for the strategy lesson's polling tick before probing the next button.
-      if(guide.startsWith('r9-') && target!=='#guide-next'){
+      // A first tap may only finish the typewriter. Re-read report controls in the bounded loop.
+      if(guide.startsWith('r9-') && target!=='#guide-next' && !guide.endsWith('-report')){
         await p.waitForFunction(id=>document.querySelector('#bts-guide[open]')?.dataset.step!==id,guide);
       }
       if(guide==='r9-council'||guide==='r9-farewell'&&side==='PATRIOT'||month===7&&guide==='r9-farewell'||month===8&&guide==='r9-vote'){

@@ -61,6 +61,11 @@ async function run(browser,sc,mode){
     __battleUI.beginAttack(args);
    }
   },{m,c,args,defending});
+  const event=p.locator('#event-notification-confirm');
+  for(let i=0;i<10&&await event.isVisible();i++){
+   assert(!await guide.isVisible(),'report must not cover a battle lesson');
+   await event.click();
+  }
   if(defending){
    await guide.waitFor({state:'visible'});
    await ack('forces');await ack(mode==='garrison'?'garrison':'defense');
@@ -75,7 +80,8 @@ async function run(browser,sc,mode){
   // Native typewriter reports: advance only native controls, never dismiss a
   // tutorial by simulating a battle decision.
   for(let i=0;i<30&&!await guide.isVisible();i++){
-   if(await primary.isVisible())try{await primary.click({timeout:600});}catch(e){if(!await guide.isVisible())throw e;}
+   if(await event.isVisible())await event.click();
+   else if(await primary.isVisible())try{await primary.click({timeout:600});}catch(e){if(!await guide.isVisible())throw e;}
    await p.waitForTimeout(100);
   }
   await ack('result');

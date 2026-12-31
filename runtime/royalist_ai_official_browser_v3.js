@@ -997,6 +997,10 @@ function britishPlan(m,c){
  const budget=budgetProposal(m,BRITISH,votes);if(budget)add(rows,budget,budgetPriority(m,BRITISH));
  if(votes>=2&&candidates&&reserves<=1)add(rows,'BRI_GENERAL_DISPATCH',reserves===0?115:100);
  {const support=supplyProposal(m,c,BRITISH,votes,null);if(support)add(rows,support,55);}
+ if(votes>=4){
+  const expedition=P.expeditionPreview(m,c,config);
+  if(!expedition.error)add(rows,'BRI_EXPEDITION',70+30*expedition.arrival_rate);
+ }
  if(votes>=3&&manpowerUrgency(m,BRITISH)>0)add(rows,'BRI_MOBILIZATION',mobilisationPriority(m,BRITISH));
  if(votes>=3)add(rows,'BRI_DUTCH_TRADE',48);
  const theater=theaterAppointmentCandidate(m,c,BRITISH);if(votes>=2&&theater)add(rows,'BRI_THEATER_APPOINTMENT',Math.min(104,theater.score),theater.commander_id);
