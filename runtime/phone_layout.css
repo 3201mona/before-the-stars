@@ -54,19 +54,19 @@
   .app #route-lens-open-command{min-width:0!important}
   .app .panel #city-info,.app .panel #state-info{padding:6px!important}
   .app .panel #field-army-formation-global{font-size:14px}
-  #field-army-modal,#field-army-formation-modal,#routine-order-confirm,#adjutant-notice-modal,#political-close-confirm-modal,
+  #field-army-modal,#routine-order-confirm,#adjutant-notice-modal,#political-close-confirm-modal,
   #proposal-detail-modal,#political-phase-modal {padding:5px!important;overflow:auto}
-  #field-army-modal .field-army-card,#field-army-formation-modal .field-army-formation-card,
+  #field-army-modal .field-army-card,
   #political-phase-modal .political-phase-card,#routine-order-confirm .routine-order-card,
   .adjutant-notice-card,#proposal-detail-modal .proposal-detail-card {
     width:min(720px,calc(100vw - 12px));max-height:calc(100dvh - 14px);min-width:0;
     padding:12px;overflow:auto;overscroll-behavior:contain}
-  #routine-order-confirm .routine-order-typewriter{min-height:1.65em}
-  #routine-order-confirm .routine-order-message{font-size:17px}
-  #routine-order-confirm .routine-order-row{grid-template-columns:85px minmax(0,1fr);padding:5px 3px;gap:5px}
-  #routine-order-confirm .routine-order-row span,#routine-order-confirm .routine-order-row strong{font-size:15px}
-  #routine-order-confirm .routine-order-actions{display:flex;position:sticky;bottom:0;background:#111e27;padding:6px 0;z-index:3}
-  #routine-order-confirm .routine-order-actions button{flex:1}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-typewriter{min-height:1.65em}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-message{font-size:17px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-row{grid-template-columns:85px minmax(0,1fr);padding:5px 3px;gap:5px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-row span,:is(#routine-order-confirm,#naval-operation-modal) .routine-order-row strong{font-size:15px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-actions{display:flex;position:sticky;bottom:0;background:#111e27;padding:6px 0;z-index:3}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-actions button{flex:1}
   .adjutant-notice-card .adjutant-heading{font-size:20px}
   .adjutant-notice-card .adjutant-speech{font-size:16px;line-height:1.6}
   #political-phase-modal .political-phase-card .political-phase-titleline{font-size:18px;white-space:normal}
@@ -89,11 +89,11 @@
   #field-army-modal .army-detail-layout{grid-template-columns:125px minmax(0,1fr)}
   #field-army-modal .commander-name{font-size:17px}
   #field-army-modal .army-section-title{font-size:15px;flex-wrap:wrap}
-  #routine-order-confirm .routine-order-body{display:block}
-  #routine-order-confirm .routine-order-adjutant{width:72px;height:90px;float:left;margin-right:8px}
-  #routine-order-confirm .routine-order-summary{clear:both;padding-top:6px}
-  #routine-order-confirm .routine-order-card h2{font-size:21px}
-  #adjutant-notice-modal .adjutant-notice-card,#political-close-confirm-modal .adjutant-notice-card{grid-template-columns:84px minmax(0,1fr);gap:9px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-body{display:block}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-adjutant{width:72px;height:90px;float:left;margin-right:8px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-summary{clear:both;padding-top:6px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-card h2{font-size:21px}
+  :is(#abandonment-confirm-modal,#adjutant-notice-modal,#political-close-confirm-modal) .adjutant-notice-card{grid-template-columns:84px minmax(0,1fr);gap:9px}
   .adjutant-notice-card .adjutant-portrait{width:84px;height:113px;align-self:start}
   .adjutant-notice-card .adjutant-actions{flex-wrap:wrap}
   .adjutant-notice-card .adjutant-actions button{font-size:15px;padding:9px}
@@ -126,18 +126,94 @@
   .adjutant-notice-card .adjutant-actions{position:sticky;bottom:0;background:#15222a;padding-block:5px}
 }
 @media(max-width:959px) and (max-height:519px){
-  #routine-order-confirm .routine-order-card{padding:8px 12px}
-  #routine-order-confirm .routine-order-card h2{font-size:20px;line-height:1.2;margin:0 0 3px}
-  #routine-order-confirm .routine-order-body{grid-template-columns:124px minmax(0,1fr);gap:12px}
-  #routine-order-confirm .routine-order-adjutant{width:124px;height:157px}
-  #routine-order-confirm .routine-order-summary{gap:3px;margin-top:3px}
-  #routine-order-confirm .routine-order-row{padding:3px 6px;line-height:1.32}
-  #routine-order-confirm .routine-order-actions{margin:3px 0 0;padding:2px 0}
-  #routine-order-confirm .routine-order-actions button{min-height:40px;padding:6px}
-  #political-close-confirm-modal .adjutant-notice-card,#adjutant-notice-modal .adjutant-notice-card {grid-template-columns:140px minmax(0,1fr);gap:12px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-card{padding:8px 12px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-card h2{font-size:20px;line-height:1.2;margin:0 0 3px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-body{grid-template-columns:124px minmax(0,1fr);gap:12px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-adjutant{width:124px;height:157px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-summary{gap:3px;margin-top:3px}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-row{padding:3px 6px;line-height:1.32}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-actions{margin:3px 0 0;padding:2px 0}
+  :is(#routine-order-confirm,#naval-operation-modal) .routine-order-actions button{min-height:40px;padding:6px}
+  :is(#abandonment-confirm-modal,#political-close-confirm-modal,#adjutant-notice-modal) .adjutant-notice-card {grid-template-columns:140px minmax(0,1fr);gap:12px}
   .adjutant-notice-card .adjutant-portrait{width:140px;height:185px}
   .adjutant-notice-card .adjutant-speech{margin:4px 0;min-height:65px}
   .adjutant-notice-card .adjutant-details{font-size:15px}
+}
+
+/* Destination orders are anchored to the desktop map column on wide screens. */
+@media(max-width:959px) {
+  body #map-command-popup {
+    --edge-x:max(6px,env(safe-area-inset-left),env(safe-area-inset-right));
+    --edge-y:max(6px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+    left:50%!important;top:50dvh!important;width:min(560px,100% - 2 * var(--edge-x))!important;
+    max-height:calc(100dvh - 2 * var(--edge-y));padding:10px 10px 0;
+    overscroll-behavior:contain;scroll-padding-bottom:66px
+  }
+  #map-command-popup .command-form {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #map-command-popup #formation-row {grid-column:1/-1}
+  #map-command-popup #transport-row:has(+ #army-row[hidden]) {grid-column:1/-1}
+  #map-command-popup .command-actions {
+    position:sticky;bottom:0;z-index:3;margin-top:5px;padding:7px 0 9px;background:#101b23
+  }
+  #map-command-popup .command-actions button {flex:1;margin:0;min-height:44px}
+}
+
+@media(max-width:519px) {
+  #map-command-popup .command-form {grid-template-columns:minmax(0,1fr)}
+  #routine-order-confirm .attack-confirm-grid {clear:both;padding-top:6px}
+  #routine-order-confirm .attack-confirm-line strong {flex-shrink:0}
+}
+@media(min-width:600px) and (max-height:640px) {
+  #routine-order-confirm .routine-order-actions,
+  :is(#abandonment-confirm-modal,#adjutant-notice-modal,#political-close-confirm-modal) .adjutant-actions {
+    position:sticky;bottom:0;z-index:3;padding-block:5px;background:#15222a
+  }
+}
+
+/* Limit each order dialog to the space available. Keep the scrolling
+   inside the card even outside the phone UI breakpoints. */
+:is(#naval-operation-modal,.stockpile-aid-modal,#opinion-command-modal,
+    #field-army-formation,.garrison-command,#army-equipment-picker) {
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+  box-sizing:border-box;max-height:100dvh
+}
+:is(#naval-operation-modal,.stockpile-aid-modal,#opinion-command-modal,
+    #field-army-formation,.garrison-command,#army-equipment-picker)>:is(section,#garrison-editor) {
+  box-sizing:border-box;min-width:0;max-width:100%;max-height:100%;
+  overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:76px
+}
+@media(max-width:719px),(max-height:640px) {
+  :is(#naval-operation-modal,.stockpile-aid-modal,#opinion-command-modal,
+    #field-army-formation,.garrison-command,#army-equipment-picker) {
+    padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right))
+            max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))
+  }
+  :is(#naval-operation-modal,.stockpile-aid-modal,#opinion-command-modal,
+    #field-army-formation,.garrison-command,#army-equipment-picker)>:is(section,#garrison-editor) {
+    width:min(100%,var(--dialog-width,720px));padding:10px 10px 0
+  }
+  #field-army-formation {--dialog-width:560px}
+  .garrison-command {--dialog-width:520px}
+  .stockpile-aid-modal {--dialog-width:620px}
+  #opinion-command-modal {--dialog-width:650px}
+  :is(.stockpile-actions,.opinion-command-actions,#naval-operation-modal .naval-operation-actions,
+      .field-army-formation-actions,.garrison-actions,#army-equipment-picker .army-action-confirm-actions) {
+    position:sticky;bottom:0;z-index:3;background:#111e27;padding:6px 0 9px;margin-top:5px
+  }
+  :is(.stockpile-actions,.opinion-command-actions,#naval-operation-modal .naval-operation-actions,
+      .field-army-formation-actions,.garrison-actions,#army-equipment-picker .army-action-confirm-actions) button {
+    flex:1;min-width:0;min-height:44px;margin:0;padding:6px;line-height:1.35
+  }
+  .stockpile-actions button {font-size:16px;font-weight:800}
+  :is(.stockpile-aid-card,.opinion-command-card) .civil-commander-choice {margin:0;min-height:40px}
+  .stockpile-aid-card .stockpile-resource-row {grid-template-columns:2.5em minmax(70px,28%) minmax(0,1fr);gap:6px}
+  #naval-operation-modal .naval-modal-options {margin:6px 0 0;padding-top:6px}
+  #naval-operation-modal .naval-modal-options:empty {display:none}
+  #naval-operation-modal .naval-target-buttons button {min-height:40px}
+}
+@media(min-width:500px) and (max-height:519px) {
+  #naval-operation-modal .routine-order-body {display:grid}
+  #naval-operation-modal .routine-order-adjutant {margin:0}
 }
 @media(max-width:339px){
   #board-tools #mobile-date::before{content:''}
@@ -185,11 +261,18 @@
   #bts-guide.compact .guide-strip{box-sizing:border-box;max-width:98vw;gap:4px 7px}
   #bts-guide.compact.strip-below .guide-strip {top:auto;bottom:6px}
   #bts-guide.compact #guide-instruction {min-width:0;white-space:normal}
-  #battle-modal:not(.bts-battle-teaching) {padding:5px!important}
+  #battle-modal:not(.bts-battle-teaching) {padding:5px!important;grid-template:minmax(0,1fr) / minmax(0,1fr)}
+  #battle-modal:not(.bts-battle-teaching) .battle-card {
+    max-height:100%;scroll-padding-bottom:72px;overscroll-behavior:contain;padding-bottom:0
+  }
+  #battle-modal:not(.bts-battle-teaching) .battle-actions {
+    position:sticky;bottom:0;z-index:2;gap:6px;padding:6px 0 max(7px,env(safe-area-inset-bottom));background:#101b23
+  }
+  #battle-modal:not(.bts-battle-teaching) .battle-actions button {min-height:44px;min-width:0;padding:6px 10px;margin:0}
+  #battle-modal:not(.bts-battle-teaching) #battle-primary {flex-shrink:0;max-width:55%}
+  #battle-modal:not(.bts-battle-teaching) .battle-force-stats {flex-wrap:wrap;gap:4px 12px}
   #battle-modal .battle-card{max-width:calc(100vw - 12px);padding:10px;overflow:auto}
   #battle-modal.bts-battle-teaching{padding-inline:5px}
-  #opinion-command-modal {padding:5px!important;overflow:auto}
-  #opinion-command-modal>section {max-height:calc(100dvh - 14px);width:calc(100vw - 12px);max-width:700px;min-width:0;padding:10px;overflow:auto}
   #adjutant-notice-modal.first-council .adjutant-notice-card {grid-template-columns:75px 1fr;max-height:calc(100dvh - 12px)}
   #adjutant-notice-modal.first-council .adjutant-portrait {width:72px;height:96px}
   #adjutant-notice-modal.first-council .adjutant-copy {display:contents}
@@ -198,6 +281,18 @@
   #adjutant-notice-modal.first-council .adjutant-speech,
   #adjutant-notice-modal.first-council .adjutant-details,
   #adjutant-notice-modal.first-council .adjutant-actions {grid-column:1/-1;margin:0}
+}
+@media(min-width:520px) and (max-width:959px) and (max-height:519px) {
+  #battle-modal:not(.bts-battle-teaching) .battle-forces {grid-template-columns:1fr auto 1fr;gap:6px;margin:6px 0}
+  #battle-modal:not(.bts-battle-teaching) .battle-force {padding:6px}
+  #battle-modal:not(.bts-battle-teaching) .battle-force-name {font-size:15px}
+  #battle-modal:not(.bts-battle-teaching) .battle-head>div {display:flex;gap:10px;align-items:center}
+  #battle-modal:not(.bts-battle-teaching) .battle-head {padding-bottom:4px}
+  #battle-modal:not(.bts-battle-teaching) .battle-head h2 {font-size:19px}
+  #battle-modal:not(.bts-battle-teaching) .battle-force-meta {margin-top:2px;font-size:14px;line-height:1.25}
+  #battle-modal:not(.bts-battle-teaching) .battle-force-stats {margin-top:3px;padding-top:3px}
+  #battle-modal:not(.bts-battle-teaching) .battle-tactics {grid-template-columns:1fr 1fr}
+  #battle-modal:not(.bts-battle-teaching) .battle-stage {padding:8px}
 }
 @media(max-width:959px) and (max-height:519px){
   #bts-guide .guide-panel {padding:8px 10px;gap:5px 10px;max-height:calc(100dvh - 20px)}

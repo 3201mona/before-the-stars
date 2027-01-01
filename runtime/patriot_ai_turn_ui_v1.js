@@ -2,7 +2,7 @@
  'use strict';
  const AI=window.PatriotAiTurn,E=window.ArmyPhase2Engine,B=window.BattleEngine,P=window.PoliticalPhaseEngine;
  if(!AI||!E||!B||!P)return;
- const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),DOT_STEP_MS=1000,NARRATION_CHAR_MS=18,NARRATION_HOLD_MS=450;
+ const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),DOT_STEP_MS=800,NARRATION_CHAR_MS=18,NARRATION_HOLD_MS=450;
  const waitStyle=document.createElement('style');waitStyle.textContent='#patriot-turn{position:fixed;inset:0;z-index:320;display:grid;place-items:center;background:transparent;padding:18px;color:#f3ead5}#patriot-turn[hidden]{display:none!important}';document.head.append(waitStyle);
  const curtain=document.createElement('div');curtain.id='patriot-turn';curtain.hidden=true;curtain.setAttribute('role','status');curtain.innerHTML='<div class="royalist-turn-card"><h2 id="patriot-wait-title">独立派が考えています</h2><p id="patriot-narration">敵軍の動静を探っています……</p></div>';document.body.append(curtain);
  let dots=null,running=false;

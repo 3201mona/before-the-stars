@@ -40,6 +40,20 @@
   // Fit the commander in the initial viewport. Once the player starts panning,
   // keep R2's normal rotation behaviour and let the date button recenter.
   let moved=false;
+  // Reveal the real board only after the engine accepts a destination order.
+  rail.addEventListener('click',event=>{
+    if(!small.matches)return;
+    const button=event.target.closest('[data-command]');
+    if(!button)return;
+    const selection=window.__cityCommandUI.getSelection();
+    if(selection.activeCommand===button.dataset.command&&selection.candidates.length)panel(false);
+  });
+  window.addEventListener('bts:enemy-march-start',()=>{
+    if(!small.matches)return;
+    moved=true;
+    panel(false);
+    tools.querySelector('[aria-expanded="true"]')?.click();
+  });
   function center(){
     if(!small.matches||document.querySelector('#bts-guide[open]'))return;
     const state=window.__phase2UI?.getState();
