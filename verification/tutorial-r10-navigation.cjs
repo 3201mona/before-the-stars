@@ -62,10 +62,36 @@ for(const side of ['PATRIOT','BRITISH']){
  k.$('field-army-formation-close').onClick=()=>k.hide('field-army-formation');
  k.env.BTSCommandLesson.start(side,k.createView);
  const show=id=>{k.hide(id,false);k.flush()},hide=id=>{k.hide(id);k.flush()};
- k.step('cmd-count');assert.match(k.page.text,/^それでは実際に/);k.click('guide-next');k.step('cmd-chief');k.click('guide-back');k.step('cmd-count');assert.match(k.page.text,/^それでは実際に/);k.click('guide-next');show('field-army-modal');k.step('cmd-recruit');k.click('guide-strip-back');k.step('cmd-chief');show('field-army-modal');show('routine-order-confirm');k.step('cmd-order-confirm');k.click('guide-strip-back');k.step('cmd-recruit');assert.equal(k.snapshot(),initial);
- k.regular(chief.id,'REGULAR_RECRUITMENT');k.flush();k.step('cmd-recruit-result');
- const inc=k.m.field_armies[chief.id].manpower-chief.manpower;
- assert(inc>0 && k.page.text.includes(inc.toLocaleString('ja-JP')+'名増えました'));assert(!k.page.text.includes('→'));assert.match(k.page.text,/人望.*民衆協力度.*補給/);assert.equal(k.m.factions[side].commands_remaining,2);assert(!k.page.back);k.click('guide-next');hide('field-army-modal');k.step('cmd-second');show('field-army-modal');k.step('cmd-train');k.click('guide-strip-back');k.step('cmd-second');show('field-army-modal');show('routine-order-confirm');k.click('guide-strip-back');k.step('cmd-train');k.regular(second.id,'TRAINING');k.flush();k.step('cmd-train-result');assert(k.page.text.includes('**新しい軍を編成**'));k.click('guide-next');hide('field-army-modal');k.step('cmd-form-map');k.click('guide-next');k.step('cmd-form');const site=side==='PATRIOT'?'MA_02':'VA_04';assert.equal(k.selected,site);k.click('guide-back');k.step('cmd-form-map');k.click('guide-next');show('field-army-formation');k.step('cmd-reserve');k.click('guide-strip-back');k.step('cmd-form');show('field-army-formation');show('routine-order-confirm');k.step('cmd-order-confirm');k.click('guide-strip-back');k.step('cmd-reserve');
+ const orders=side==='PATRIOT'?['recruit','train']:['train','recruit'];
+ k.step('cmd-count');assert.match(k.page.text,/^それでは実際に/);
+ k.click('guide-next');k.step('cmd-chief');k.click('guide-back');k.step('cmd-count');k.click('guide-next');
+ for(const [i,army] of [chief,second].entries()){
+  const marker=i?'cmd-second':'cmd-chief',key='cmd-'+orders[i],train=orders[i]==='train';
+  const kind=train?'TRAINING':'REGULAR_RECRUITMENT',before=k.snapshot();
+  k.step(marker);assert(k.page.title.includes(train?'訓練':'通常募兵'));
+  show('field-army-modal');k.step(key);
+  assert.equal(k.page.progress,i?'2 / 3':'3 / 4');assert(k.page.target.includes(kind));
+  k.click('guide-strip-back');k.step(marker);show('field-army-modal');show('routine-order-confirm');
+  k.step('cmd-order-confirm');assert.equal(k.page.progress,i?'3 / 3':'4 / 4');
+  k.click('guide-strip-back');k.step(key);assert.equal(k.snapshot(),before);
+  k.regular(army.id,kind);k.flush();k.step(key+'-result');
+  const after=k.m.field_armies[army.id];
+  if(train){
+   assert(after.training>army.training&&after.morale>army.morale);
+   assert(k.page.text.includes(army.training+' → '+after.training));
+   assert.equal(k.page.target,'#army-training');
+  }else{
+   const inc=after.manpower-army.manpower;
+   assert(inc>0&&k.page.text.includes(inc.toLocaleString('ja-JP')+'名増えました'));
+   assert(!k.page.text.includes('→'));assert.match(k.page.text,/人望.*民衆協力度.*補給/);
+   assert.equal(k.page.target,'#army-manpower');
+  }
+  assert.equal(k.m.factions[side].commands_remaining,2-i);
+  assert(k.page.text.includes((2-i)+'コマンド'));assert(!k.page.back);
+  if(i)assert(k.page.text.includes('**新しい軍を編成**'));
+  k.click('guide-next');k.step(i?'cmd-city':key+'-close');hide('field-army-modal');
+ }
+ k.step('cmd-form-map');k.click('guide-next');k.step('cmd-form');const site=side==='PATRIOT'?'MA_02':'VA_04';assert.equal(k.selected,site);k.click('guide-back');k.step('cmd-form-map');k.click('guide-next');show('field-army-formation');k.step('cmd-reserve');k.click('guide-strip-back');k.step('cmd-form');show('field-army-formation');show('routine-order-confirm');k.step('cmd-order-confirm');k.click('guide-strip-back');k.step('cmd-reserve');
  const reserve=k.m.political_phase.commander_reserves[side][0];k.m=E.formFieldArmyFromReserve(k.m,site,reserve.id,F).state;k.hide('field-army-formation');k.flush();k.step('cmd-formed');assert.equal(k.page.target,'#city-army-summary');
  assert(k.page.text.includes(k.m.commanders[reserve.id].name));assert.match(k.page.text,/1,000名/);assert(!k.page.text.includes('0／3'));
  const postForm=k.snapshot();assert(!k.page.back);k.click('guide-next');k.step('cmd-zero');assert.match(k.page.text,/0／3/);assert.equal(k.page.target,'#phase2-current');
@@ -86,8 +112,8 @@ for(const side of ['PATRIOT','BRITISH']){
  // Drive production layout() and positionRing() with synthetic geometry changes.
  const source=read('tutorial_v1.js'),ring={style:{},classList:{toggle(){}}};
  const box={left:485,top:420,width:125,height:44,right:610,bottom:464};
- const target=g.$('routine-order-execute');target.getBoundingClientRect=()=>box;
- const context={root:{open:true,clientWidth:1366,clientHeight:768},document:g.env.document,step:g.page,
+ const target=g.$('routine-order-execute');target.getBoundingClientRect=()=>box;target.closest=()=>null;
+ const context={root:{open:true,clientWidth:1366,clientHeight:768,classList:{remove(){},toggle(){}}},byId:g.$,document:g.env.document,step:g.page,
   visible:n=>n&&!n.hidden,panel:{style:{removeProperty(){}}},ring,missing:{},highlight(){}};
  vm.runInNewContext(source.slice(source.indexOf('function layout()'),source.indexOf('return {root, panel, paint, layout}')),context);
  g.env.probe=()=>context.layout();
@@ -143,7 +169,7 @@ b.click('guide-next');b.step('r9-support');assert.match(b.page.text,/58％以上
 assert.match(b.page.text,/ボルティモア.*★4.*独立支持率が足りず.*★4/);
 b.click('guide-next');b.step('r9-review');b.c.cities.MD_03.politics.independence_support=58;
 b.click('guide-back');b.step('r9-support');assert.match(b.page.text,/★4.*確保しています/);assert.doesNotMatch(b.page.text,/足りず/);
-assert.match(read('opening_sequence_v0_89_title_bgm.js'),/案内役はラファイエット侯爵！？.*勝利条件/);
+assert.match(read('game_start_ui_v0_83_title_bgm.js'),/ラファイエット侯爵[\s\S]*進め方と勝利条件を、[\s\S]*私がご案内しましょうか？/);
 console.log('PASS Baltimore fallback, map and exact field highlights, troop minimum');
 
 for(const side of ['PATRIOT','BRITISH']){

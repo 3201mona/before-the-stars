@@ -3,10 +3,10 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
 const url=pathToFileURL(path.resolve(__dirname,'../runtime/game.html')).href;
-const viewports=[[1366,768],[1280,720],[1024,768],[960,540],[820,680],[768,1024],[656,650],[600,900],[390,844],[360,720],[320,640]];
+const viewports=[[1366,768],[1280,720],[1024,768],[960,540],[820,680],[768,1024],[656,650],[600,900],[390,844],[360,720],[320,640],[320,568],[361,700],[375,667],[412,785],[430,932],[451,800],[568,320],[667,375],[740,360],[844,390],[915,412],[960,450]];
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.BTS_CHROMIUM||undefined,
-   args:['--disable-background-networking','--disable-sync','--disable-breakpad','--disable-component-update','--disable-domain-reliability','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND']});
+   args:['--mute-audio','--disable-background-networking','--disable-sync','--disable-breakpad','--disable-component-update','--disable-domain-reliability','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND']});
  try{
  for(const side of ['PATRIOT','BRITISH'])for(const guide of [false,true]){
   const p=await browser.newPage({viewport:{width:1366,height:768},offline:true,serviceWorkers:'block',reducedMotion:guide?'reduce':'no-preference'});
@@ -48,8 +48,16 @@ const viewports=[[1366,768],[1280,720],[1024,768],[960,540],[820,680],[768,1024]
    assert.equal(data[5],i===5?'ゲーム開始':'次へ');
    if(guide)for(const [width,height] of viewports){
      await p.setViewportSize({width,height});
-     const good=await p.evaluate(()=>{
+     const good=await p.evaluate(async()=>{
+       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
        const d=document.querySelector('.opening-dialogue'),n=document.querySelector('#opening-next').getBoundingClientRect();
+       const art=document.querySelector('.opening-scene').getBoundingClientRect();
+       const body=d.getBoundingClientRect(),text=document.querySelector('#opening-speaker-text');
+       if(text.textContent.includes('見逃さず')){
+        const span=[...text.querySelectorAll('.clause')].find(x=>x.textContent.endsWith('見逃さず、'));
+        if(!span||span.getBoundingClientRect().height>parseFloat(getComputedStyle(text).lineHeight)+1)return false;
+       }
+       if(art.height<88||art.width<150||(art.right>body.left+1&&art.bottom>body.top+1))return false;
        return d.scrollHeight<=d.clientHeight+1&&d.scrollWidth<=d.clientWidth+1&&n.right<=innerWidth&&n.bottom<=innerHeight;
      });
      assert(good,side+' scene '+(i+1)+' at '+width);

@@ -224,19 +224,33 @@ function patch(api,f){
  const originalCandidates=api.operationalCandidates?.bind(api),originalChoose=api.chooseAction?.bind(api);
  if(!originalChoose||!originalCandidates)return;
  api.operationalCandidates=function(m,c){const base=originalCandidates(m,c);if(!enabled(f))return base;const added=candidates(m,c,f,base);if(!added.length)return base;const merged=[...base.candidates,...added].sort((a,b)=>b.score-a.score);return{...base,candidates:merged,choice:merged[0],operational_comparison:{horizon_months:3,alternatives:base.candidates.slice(0,6).map(x=>({operation:x.operation,score:x.score})),deliberate:added[0].forecast}};};
+ for(const method of ['executeNonBattle','prepareAttack']){
+  const execute=api[method]?.bind(api);
+  if(!execute)continue;
+  api[method]=function(m,c,a,...args){
+   let out;
+   try{out=execute(m,c,a,...args);}
+   finally{
+    const next=out?.withdrawn===false||out?.ok===false?null:out?.military||out?.state;
+    api.Operations?.finishOrder(m,next,f,a);
+    if(next&&enabled(f)){
+     if(a?.operational_reason==='DELIBERATE_ENGAGEMENT'||a?.operational_reason==='PLANNED_DECISIVE_REINFORCEMENT')note(next,f,a);
+     else if(a?.type==='BATTLE_REINFORCEMENT')planSlot(next,f,true).last_reinforced[a.battle_id]=serial(m);
+    }
+   }
+   return out;
+  };
+ }
  api.chooseAction=function(m,c,...args){
+  api.Operations?.beginOrder(m);
   if(!enabled(f))return originalChoose(m,c,...args);
   const staged=plannedReinforcement(m,c,f);
-  if(staged){note(m,f,staged);return staged;}
+  if(staged)return staged;
   // Old patched continuation holds precedence for urgent rescue, free battles, and critical crisis.
   const original=originalChoose(m,c,...args);
   if(original?.type==='BATTLE_REINFORCEMENT'){
    const check=evaluateOrdinaryReinforcement(m,c,f,original);
-   if(check.allow){
-    const slot=planSlot(m,f,true);
-    slot.last_reinforced[original.battle_id]=serial(m);
-    return original;
-   }
+   if(check.allow)return original;
    // If a battle has turned against us and one reinforcement cannot reverse it,
    // preserve the trapped formation by an actual legal withdrawal, when possible.
    const b=m.battles?.[original.battle_id];
@@ -251,8 +265,9 @@ function patch(api,f){
    }
    // Blocking a wasteful reinforcement does not consume the turn. Compare alternative
    // front movement, force improvement and civil operations at the same decision step.
-   const alternatives=originalCandidates(m,c)?.candidates||[];
+   const fallback=originalCandidates(m,c),alternatives=fallback?.candidates||[];
    const choice=alternatives.find(row=>row?.action&&row.action.type!=='BATTLE_REINFORCEMENT');
+   if(choice)api.Operations?.stageOrder(m,c,f,fallback,choice.action);
    return choice?.action||null;
   }
   if(!original||['BATTLE_WITHDRAW','CONTINUE'].includes(original.type)||original.strategic_reason?.startsWith('BREAKTHROUGH_CRISIS'))return original;
@@ -262,7 +277,6 @@ function patch(api,f){
   if(best.action.origin===original.origin&&best.action.target===original.target&&original.type==='ATTACK')return original;
   const trust=api.TrustPolicy;
   if(trust?.allowsAction&&!trust.allowsAction(m,c,f,best.action))return original;
-  note(m,f,best.action);
   return best.action;
  };
  api.__operationCampaignV1=true;

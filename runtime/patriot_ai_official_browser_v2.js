@@ -25,7 +25,6 @@ function monthIndex(year,month){return Number(year)*12+Number(month);}
 function historyMonthIndex(entry){const parts=String(entry?.month||'').split('-').map(Number);return parts.length>=2&&Number.isFinite(parts[0])&&Number.isFinite(parts[1])?monthIndex(parts[0],parts[1]):-999999;}
 function currentMonthOpinionCount(m,f){const key=`${m.calendar.year}-${m.calendar.month}`;return(m.opinion_campaign_history||[]).filter(x=>x.faction===f&&x.month===key).length;}
 function recentOpinionCounts(m,colony,months=6){const now=monthIndex(m.calendar.year,m.calendar.month),counts={PATRIOT:0,BRITISH:0};for(const x of m.opinion_campaign_history||[]){const city=String(x.city_id||''),entryColony=city.startsWith('ME_')?'MA':city.slice(0,2);if(entryColony!==colony)continue;const age=now-historyMonthIndex(x);if(age<0||age>=months)continue;if(x.faction in counts)counts[x.faction]++;}return counts;}
-function bestPoliticalCommander(m,id,f){return Object.values(m.field_armies||{}).filter(a=>a.faction===f&&a.location_city_id===id&&a.manpower>0&&!a.acted_this_month&&(!a.battle_id||!['active','awaiting_tactic','awaiting_continuation'].includes(m.battles?.[a.battle_id]?.status))).sort((a,b)=>(Number(m.commanders?.[b.commander_id]?.stats?.politics)||0)-(Number(m.commanders?.[a.commander_id]?.stats?.politics)||0))[0]||null;}
 function politicalFocus(m,c,f){
  const enemy=enemyOf(f),summaries=P.stateSummaries(c,political),ownControlled=new Set(Object.values(c.cities||{}).filter(city=>P.militaryControl(m,city.city_id,political)===f).map(city=>city.city_id));
  const rows=[];
@@ -51,8 +50,9 @@ function opinionCandidates(m,c,f){
   const before=P.stateSummaries(c,political).find(x=>x.colony_id===ctx.colony);if(!before)continue;
   let best=null;
   for(const city of stateCities(c,ctx.colony))for(const tier of ['SMALL','MEDIUM','LARGE']){try{
-   const input=copy(m);input.current_faction=f;const commander=P.militaryControl(m,city.city_id,political)===f?bestPoliticalCommander(m,city.city_id,f):null;
-   const p=E.previewOpinionCampaign(input,c,city.city_id,tier,phase,commander?.commander_id||null),direction=f==='PATRIOT'?p.after-p.before:p.before-p.after;if(direction<=0||p.treasury_cost>cash)continue;
+   // Same unassigned staff as executeNonBattle. Do not spend an army's action.
+   const input=copy(m);input.current_faction=f;
+   const p=E.previewOpinionCampaign(input,c,city.city_id,tier,phase,null),direction=f==='PATRIOT'?p.after-p.before:p.before-p.after;if(direction<=0||p.treasury_cost>cash)continue;
    const board=copy(c);board.cities[city.city_id].politics.independence_support=p.after;const after=P.stateSummaries(board,political).find(x=>x.colony_id===ctx.colony);if(!after)continue;
    const delta=f==='PATRIOT'?Number(after.opinion)-Number(before.opinion):Number(before.opinion)-Number(after.opinion),finishes=after.vote===f;
    const reserve=Math.min(600,Math.max(200,Math.round(cash*.18)));if(cash-p.treasury_cost<reserve&&!finishes)continue;
@@ -170,7 +170,7 @@ function candidates(m,c,f){
    const base={type:'SECURITY',city:id,commander_id:commanderId,strategic_reason:'CIVIL_CONSOLIDATION',operational_reason:'SECURE_LOCAL_SUPPORT'};
    try{const p=preview(m,c,f,base),gain=Math.abs(p.support_change);if(gain<=0)continue;let score=48+gain*share*8+(dist>0&&gain>=dist?star*12:dist>0?Math.max(0,9-dist)*1.4:-16)+voteProgress+focusBonus+(p.cooperation_change>=3&&city.politics.public_cooperation<70?3:0)-(commanderId?7:0)-(threatened&&own>1000?8:0);
     const stalled=dist>2&&repeatedSecurityWithoutProgress(m,id,f,support);if(stalled)score-=40;
-    if(dist>12)score-=8;rows.push({operation:'CIVIL_CONSOLIDATION',score,action:base,politicalFocus:ctx||null,...(stalled?{civil_stagnation_penalty:40}:{})});}catch{}
+    if(dist>12)score-=8;rows.push({operation:'CIVIL_CONSOLIDATION',score,action:base,supportAfter:p.after,politicalFocus:ctx||null,...(stalled?{civil_stagnation_penalty:40}:{})});}catch{}
   }
   const reserve=safeReserves(m,c,id),scorch=threatened&&remote&&own<=900&&reserve.food_net>=0&&reserve.materials_net>=0&&Number(city.stockpile.FOOD)+Number(city.stockpile.MATERIALS)>900;
   const normalFood=Math.max(0,Math.min(1200,city.stockpile.FOOD-reserve.food)),normalMaterials=Math.max(0,Math.min(700,city.stockpile.MATERIALS-reserve.materials));
@@ -180,7 +180,7 @@ function candidates(m,c,f){
    for(const commanderId of [null,...(selected?[commander]:[])]){
     const a={type:'STOCKPILE_AID',city:id,food:Math.floor(plan.food),materials:Math.floor(plan.materials),commander_id:commanderId,strategic_reason:plan.scorch?'DENY_INVADER_SUPPLY':'CIVIL_CONSOLIDATION',operational_reason:plan.scorch?'SCORCHED_STOCKPILE_AID':'DISTRIBUTE_SURPLUS_STOCKPILE'};
     try{const p=preview(m,c,f,a),gain=Math.abs(p.support_change);if(gain<2&&!plan.scorch)continue;let score=42+gain*share*9+(dist>0&&gain>=dist?star*12:dist===0?-12:0)+voteProgress+focusBonus+(p.cooperation_change>=5&&city.politics.public_cooperation<70?5:0)-(plan.scorch?10:0)-(commanderId?6:0)-(plan.food+plan.materials)/550;
-     if(dist>12)score-=8;rows.push({operation:plan.scorch?'SCORCHED_STOCKPILE_AID':'CIVIL_STOCKPILE_AID',score,action:a,politicalFocus:ctx||null});}catch{}
+     if(dist>12)score-=8;rows.push({operation:plan.scorch?'SCORCHED_STOCKPILE_AID':'CIVIL_STOCKPILE_AID',score,action:a,supportAfter:p.after,politicalFocus:ctx||null});}catch{}
    }
   }
  }
@@ -434,6 +434,7 @@ const Garrison=require('./garrison_strategy_v1.js');
 const ReserveFormation=require('./reserve_formation_strategy_v1.js');
 const Operations=require('./operational_command_v1.js');
 const BaseCampaign=require('./patriot_base_campaign_v1.js');
+const {compareFrontPlans,regionalFronts,regionalReview,reviewMoves}=require('./front_review_v1.js')('PATRIOT');
 const period=m=>`${m.calendar.year}-${String(m.calendar.month).padStart(2,'0')}`;
 function patriotEquipmentCandidates(m,c){return require('./normal_operations_v1.js').fieldCandidates(m,c,'PATRIOT').filter(row=>row.action.kind==='EQUIPMENT_PURCHASE');}
 function navalPoliticalLeverage(board,zone,f){const direction=f==='PATRIOT'?1:-1;let score=0;for(const city of Object.values(board.cities||{})){if(city.geography?.sea_zone_id!==zone||city.geography?.naval_class==='INLAND')continue;const support=Number(city.politics?.independence_support)||50,importance=Number(city.politics?.political_importance)||1,next=support+direction;if(f==='PATRIOT'&&support>=52&&support<60)score+=importance*(next>=60?3:1);if(f==='BRITISH'&&support>=40&&support<=48)score+=importance*(next<40?3:1);}return Math.min(16,score);}
@@ -449,41 +450,7 @@ function available(m,row){const a=row.action||{},ids=[...(a.ids||[]),a.army_id].
   if(!defenders&&!guard&&P.militaryControl(m,a.target,political)!=='BRITISH')return false; // Deployment-controlled, empty British cities remain valid unopposed targets.
 }
 return ids.every(id=>{const army=m.field_armies?.[id],battle=army?.battle_id&&m.battles?.[army.battle_id];return !battle||!['awaiting_tactic','active','awaiting_continuation'].includes(battle.status);});}
-// A5: compare the leading ordinary retreat with legal, one-command relief.
-function reliefReview(m,c,f,rows,run){
- const move=rows[0]?.action;
- if(move?.type!=='MOVE'||move.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE')return;
- const id=move.origin,city=c.cities[id];
- if(!city||P.militaryControl(m,id,political)!==f)return;
- const now=Crisis.directThreat(m,c,f,id).ratio;
- if(now<1.30||!Number.isFinite(now))return;
- const local=a=>a.type!=='MOVE'&&a.city===id;
- const help=(a,r)=>a.type==='MOVE'&&a.target===id&&a.origin!==id&&
-  a.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE'&&r.departure?.safe&&!r.departure.exchange?.pivot&&
-  r.departure.origin_ratio<1&&!(a.ids||[]).includes(Crisis.chiefArmy(m,f)?.id);
- const opts=['FORM','RECRUIT','GARRISON','MOVE'].flatMap(t=>rows.filter(r=>r.score>0&&r.operational_readiness?.admissible!==false&&r.action.type===t&&(local(r.action)||help(r.action,r))).slice(0,2));
- const engine={army:E,naval:N,political:P,phaseConfig:phase,politicalConfig:political,cityConfig,battle:require('../runtime/battle_engine_v0_74_retreat.js')};
- const stars=Number(city.politics.political_importance)||0;
- const stake=stars*(P.supportFaction(city.politics.independence_support,political)===f?4:2)+(city.geography.is_port?6:0);
- const clone=x=>JSON.parse(JSON.stringify(x));
- for(const r of opts){
-  let result;
-  try{result=run(clone(m),clone(c),clone(r.action),engine);}catch{continue;}
-  const v=result.military||result.state,b=result.cities||c;
-  if(!v||v.factions[f].commands_remaining!==m.factions[f].commands_remaining-1)continue;
-  const months=Logistics.balanceFor(v,b,id)?.months;
-  if(!(months>=2))continue;
-  const direct=Crisis.directThreat(v,b,f,id),future=Crisis.nextTurnThreat(v,b,f,id);
-  if(!direct.origin||direct.ratio>=1||future.ratio>=1.30)continue;
-  if(r.action.type==='MOVE'&&Crisis.nextTurnThreat(v,b,f,r.action.origin).ratio>=1.30)continue;
-  const margin=Math.min(1,(1-direct.ratio)/.20,(1.30-future.ratio)/.30);
-  const credit=stake*margin;
-  r.relief={now,after:direct.ratio,next:future.ratio,months,credit,original:r.score};
-  r.score+=credit;
- }
- rows.sort((a,b)=>b.score-a.score);
-}
-function availablePlan(m,plan,c){Operations.applyRows(m,c,'PATRIOT',plan.candidates||[]);const evaluated=require('./operational_readiness_v1.js').applyRows(m,c,'PATRIOT',TrustPolicy.applyRows(m,c,'PATRIOT',plan.candidates||[]).filter(row=>row.score>0&&available(m,row)));ReserveFormation.preferEquivalentFlexibleFormation(m,c,'PATRIOT',evaluated,plan);const candidates=evaluated.filter(row=>row.score>0).sort((a,b)=>b.score-a.score);if(plan.patriot_base_campaign&&!plan.lifecycle?.breakthrough_crisis?.active)reliefReview(m,c,'PATRIOT',candidates,execute);return{...plan,readiness_rejections:evaluated.filter(r=>r.operational_readiness?.admissible===false),candidates,choice:candidates[0]||null,trust:TrustPolicy.forecast(m,c,'PATRIOT')};}
+function availablePlan(m,plan,c){Operations.applyRows(m,c,'PATRIOT',plan.candidates||[]);const evaluated=require('./operational_readiness_v1.js').applyRows(m,c,'PATRIOT',TrustPolicy.applyRows(m,c,'PATRIOT',plan.candidates||[]).filter(row=>row.score>0&&available(m,row)));ReserveFormation.preferEquivalentFlexibleFormation(m,c,'PATRIOT',evaluated,plan);const candidates=evaluated.filter(row=>row.score>0).sort((a,b)=>b.score-a.score);if(plan.patriot_base_campaign&&!plan.lifecycle?.breakthrough_crisis?.active)reviewMoves(m,c,candidates,execute);return{...plan,readiness_rejections:evaluated.filter(r=>r.operational_readiness?.admissible===false),candidates,choice:candidates[0]||null,trust:TrustPolicy.forecast(m,c,'PATRIOT')};}
 function operationalCandidates(m,c,variant='ADAPTIVE_PRESSURE'){
   const crisis=Crisis.crisisCandidates(m,c,'PATRIOT');
   const supply=chiefSupplyCandidate(m,c);
@@ -513,28 +480,34 @@ function operationalCandidates(m,c,variant='ADAPTIVE_PRESSURE'){
   candidates=Garrison.applyPolicy(m,c,'PATRIOT',candidates);
   const baseCampaign=BaseCampaign.evaluate(m,c);
   BaseCampaign.apply(m,c,candidates,baseCampaign);
+  compareFrontPlans(m,c,candidates,crisis.assessment.snapshot);
   const viable=applyCrossSwapGuard(m,candidates).filter(row=>row.score>0).sort((a,b)=>b.score-a.score);
   const profile=[{id:'PATRIOT_BASE_CAMPAIGN',score:baseCampaign.active?92:52,reason:baseCampaign.active?'継続中の王党派拠点攻略を前線準備と安全な攻撃に接続':'州票・兵力・補給の基盤を維持'},...(normal.profile||[])];
-  return availablePlan(m,{...normal,profile,patriot_base_campaign:baseCampaign,candidates:viable,choice:viable[0]||null,lifecycle:{...(normal.lifecycle||{}),breakthrough_crisis:crisis.assessment}},c);
+  const plan=availablePlan(m,{...normal,profile,patriot_base_campaign:baseCampaign,candidates:viable,choice:viable[0]||null,lifecycle:{...(normal.lifecycle||{}),breakthrough_crisis:crisis.assessment}},c);
+ const compare=window.BTS_AI_LAYER_TRIAL?window.BTS_AI_LAYER_TRIAL.connect:Operations.connectVoteGoal;
+ return compare?.(m,c,'PATRIOT',plan)??plan;
 }
 function action(m,c,variant='ADAPTIVE_PRESSURE'){
   if((m.factions?.PATRIOT?.commands_remaining||0)<1)return null;
   const continuation=require('./normal_operations_v1.js').continuation(m,'PATRIOT');
   if(continuation)return continuation;
   const p=operationalCandidates(m,c,variant),a=p.choice?.action||null;
-  BaseCampaign.record(m,c,p.patriot_base_campaign,a);
-  if(a&&p.choice?.operational_readiness){const v=p.choice.operational_readiness;a.readiness_decision={stage:v.stage,blockers:v.blockers||[],unknowns:v.unknowns||[],score_delta:v.score_delta||0};}
-  Operations.noteMissions(m,c,'PATRIOT',[...(p.candidates||[]),...(p.readiness_rejections||[])],a);
- Operations.noteAction(m,'PATRIOT',a);
-  if(a){if(a.strategic_reason==='BREAKTHROUGH_CRISIS')Crisis.noteChosenAction(m,'PATRIOT',a,c);else if(a.strategic_reason==='BREAKTHROUGH_CRISIS_SECONDARY')Crisis.noteSecondaryAction(m,'PATRIOT');else Crisis.noteNormalAction(m,'PATRIOT');}
-  else if(p.lifecycle?.breakthrough_crisis?.active)Crisis.noteNoLegalCrisisAction(m,'PATRIOT');
-  return a;
+  Crisis.commitAssessment(m,'PATRIOT',p.lifecycle?.breakthrough_crisis);
+ if(a&&p.choice?.operational_readiness){const v=p.choice.operational_readiness;a.readiness_decision={stage:v.stage,blockers:v.blockers||[],unknowns:v.unknowns||[],score_delta:v.score_delta||0};}
+ Operations.stageOrder(m,c,'PATRIOT',p,a,(dest,actual)=>{
+  BaseCampaign.record(dest,c,p.patriot_base_campaign,actual);
+  if(actual.strategic_reason==='BREAKTHROUGH_CRISIS')Crisis.noteChosenAction(dest,'PATRIOT',actual,c);
+  else if(actual.strategic_reason==='BREAKTHROUGH_CRISIS_SECONDARY')Crisis.noteSecondaryAction(dest,'PATRIOT');
+  else Crisis.noteNormalAction(dest,'PATRIOT');
+ });
+ if(!a&&p.lifecycle?.breakthrough_crisis?.active)Crisis.noteNoLegalCrisisAction(m,'PATRIOT');
+ return a;
 }
 function strategicMode(m,c,variant='ADAPTIVE_PRESSURE'){const a=Crisis.assess(m,c,'PATRIOT');return a.active?'BREAKTHROUGH_CRISIS':base.strategicMode(m,c,variant);}
 function defenseDecision(prepared,c){return Crisis.defenseDecision(prepared,'PATRIOT',c);}
 function execute(m,c,a,engine){if(a?.type==='TRANSPORT')return Logistics.executeTransport(m,c,'PATRIOT',a);if(a?.type==='MOVE')return Logistics.executeMoveWithSupply(m,c,'PATRIOT',a,engine,(military,cities,action,eng)=>base.execute(military,cities,action,eng));if(['SECURITY','STOCKPILE_AID'].includes(a?.type)){const r=Civil.execute(m,c,'PATRIOT',a);return{military:r.m,cities:r.c};}if(a?.type==='DAMAGE_REPAIR'){const r=Civil.executeRepair(m,c,'PATRIOT',a);return{military:r.m,cities:r.c};}if(a?.type==='FORCED_REQUISITION_AI'){const r=Logistics.executeRequisition(m,c,'PATRIOT',a);return{military:r.military,cities:r.cities};}return base.execute(m,c,a,engine);}
 function explainPlan(m,c,variant='ADAPTIVE_PRESSURE'){const p=operationalCandidates(m,c,variant);return{patriot_base_campaign:p.patriot_base_campaign||null,readiness_rejections:(p.readiness_rejections||[]).map(x=>({action:x.action,readiness:x.operational_readiness})),lifecycle:p.lifecycle,strategy:p.profile?.slice?.(0,10)||[],operations:(p.candidates||[]).slice(0,14).map(x=>({operation:x.operation,score:Math.round(x.score*10)/10,readiness:x.operational_readiness,commander_survival:x.commander_survival?.score_delta??null,action:x.action})),choice:p.choice?{operation:p.choice.operation,score:Math.round(p.choice.score*10)/10,commander_survival:p.choice.commander_survival||null,action:p.choice.action}:null};}
-module.exports={...base,action,operationalCandidates,strategicMode,defenseDecision,execute,explainPlan,crossSwapPenalty,Crisis,TrustPolicy,patriotEquipmentCandidates,patriotNavalCandidates,OFFICIAL_AI_REVISION:'2026-10-23-PATRIOT-BASE-CAMPAIGN',OFFICIAL_AI_BASELINE:'2026-09-30-V10-LOGISTICS-CIVIL-NAVAL-EQUIPMENT-OFFICIAL'};
+module.exports={...base,Operations,regionalFronts,regionalReview,action,operationalCandidates,strategicMode,defenseDecision,execute,explainPlan,crossSwapPenalty,Crisis,TrustPolicy,patriotEquipmentCandidates,patriotNavalCandidates,OFFICIAL_AI_REVISION:'2026-10-23-PATRIOT-BASE-CAMPAIGN',OFFICIAL_AI_BASELINE:'2026-09-30-V10-LOGISTICS-CIVIL-NAVAL-EQUIPMENT-OFFICIAL'};
 };
 modules['AI_OFFICIAL_CURRENT/political_strategy_official_v1.js']=function(require,module,exports){
 // Political strategy shared by the official AI development baseline.

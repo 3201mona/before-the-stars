@@ -53,7 +53,7 @@ async function run(browser,side,month){
    select:'[data-proposal=PAT_BUDGET_SMALL]',submit:'#proposal-detail-submit',personnel:'[data-category=PERSONNEL]',dispatch:'[data-proposal=PAT_GENERAL_DISPATCH]',choice:'[data-category=FOREIGN]',foreign:'[data-foreign-proposal=PAT_DUTCH_TRADE]',
    close:'#political-phase-continue',confirm:'#political-close-execute','cmd-chief':'[data-bts-tutorial-target]','cmd-second':'[data-bts-tutorial-target]',
    'cmd-recruit':'[data-army-action=REGULAR_RECRUITMENT]','cmd-train':'[data-army-action=TRAINING]',
-   'cmd-recruit-close':'#army-modal-close','cmd-city':'#army-modal-close','cmd-form':'#field-army-formation-global','cmd-reserve':'#field-army-formation-confirm',
+   'cmd-recruit-close':'#army-modal-close','cmd-train-close':'#army-modal-close','cmd-city':'#army-modal-close','cmd-form':'#field-army-formation-global','cmd-reserve':'#field-army-formation-confirm',
    'cmd-order-confirm':'#routine-order-execute','cmd-end':'#next-month','cmd-end-confirm':'#routine-order-execute','cmd-report':'#adjutant-notice-confirm',
    'r9-military':'[data-command-category=military]','r9-garrison':'#garrison-command-global','r9-garrison-input':'#garrison-confirm','r9-confirm':'#routine-order-execute',
    'r9-civil':'[data-command-category=civil]','r9-opinion':'[data-command=OPINION]','r9-none':'#opinion-commander-list button:last-child','r9-large':'[data-opinion-tier=LARGE]',
@@ -87,7 +87,9 @@ async function run(browser,side,month){
         await p.waitForFunction(id=>document.querySelector('#bts-guide[open]')?.dataset.step!==id,guide);
         continue;
       }
-      await tap(target);
+      // Ending a month can synchronously run the opposing AI before the tap returns.
+      if(guide==='cmd-end-confirm')await l(target).first().tap({timeout:15000});
+      else await tap(target);
       // Wait for the strategy lesson's polling tick before probing the next button.
       // A first tap may only finish the typewriter. Re-read report controls in the bounded loop.
       if(guide.startsWith('r9-') && target!=='#guide-next' && !guide.endsWith('-report')){

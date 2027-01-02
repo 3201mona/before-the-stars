@@ -99,12 +99,6 @@
   .adjutant-notice-card .adjutant-actions button{font-size:15px;padding:9px}
 }
 @media(max-width:959px) and (max-height:519px) {
-  #opening-sequence-screen .opening-card {min-height:0;--speech:min(49dvh,174px);--profile:70px;--words:15px}
-  #opening-sequence-screen .opening-dialogue {overflow:auto;padding:4px 9px}
-  #opening-sequence-screen .opening-speaker-text{line-height:1.32}
-  #opening-sequence-screen .opening-header{min-height:33px}
-  #opening-sequence-screen .opening-title{font-size:18px}
-  #opening-sequence-screen .opening-actions{padding:3px 8px}
   #field-army-modal .army-modal-head {position:sticky;top:0;background:#1b2d37;z-index:4}
 }
 @media(max-width:365px){

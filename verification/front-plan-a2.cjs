@@ -75,7 +75,9 @@ if(opts.rank){
  out.ranked=rows.slice(0,6).map(select);
  out.landing=rows.filter(r=>r.action?.target==='VA_05'&&r.action.origin===bos&&r.action.ids.length===4).map(select);
 }
-for(let i=0;i<(opts.full?3:1);i++){
+// A5 can put a single emergency reinforcement before the first sortie.
+const juneLimit=opts.full?3:opts.check&&fixture==='weak'?2:1;
+for(let i=0;i<juneLimit;i++){
  sync();const a=ai.chooseAction(m,c);
  if(!a)break;
  const rec={army:a.army_id,tier:a.tier,type:a.type,origin:a.origin,target:a.target||a.city,units:a.ids,reason:a.strategic_reason,route:a.route};
@@ -122,7 +124,14 @@ if(opts.check){
     &&out.mode!=='BREAKTHROUGH_CRISIS');
  }
  else if(fixture==='crisis')assert(first.route==='SEA_MOVE'&&first.units.length===4);
- else if(fixture==='weak')assert(first.type==='ATTACK'&&first.units.length>1&&first.units.length<4);
+ else if(fixture==='weak'){
+  // The weak-front test concerns how much of the Boston field force sorties.
+  // Permit only the existing Norfolk relief first, with the entire HQ still home.
+  const relief=first.type==='FORM'&&first.reason==='REINFORCE_ACTIVE_FRONT'&&first.target==='VA_04'&&first.after.field===out.before.field;
+  const strike=out.orders[relief?1:0];
+  assert(strike?.type==='ATTACK'&&strike.origin===bos&&strike.units.length>1&&strike.units.length<4);
+  assert(strike.during.field>0&&strike.during.control===bri);
+ }
 }
 
 if(opts.july&&out.july){

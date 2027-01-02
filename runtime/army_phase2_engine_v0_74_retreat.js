@@ -448,13 +448,16 @@
     if(state.runtime_flow_phase==='POLITICAL')fail('POLITICAL_PHASE_READ_ONLY');
     const preview = previewFieldArmyAction(state, armyId, actionType, config, cityRecord, option), army = requireArmy(state, armyId);
     if ((state.factions[army.faction].treasury || 0) < preview.treasury_cost) fail('TREASURY_INSUFFICIENT');
-    if ((state.city_logistics[army.location_city_id]?.material_stock || 0) < preview.materials_cost) fail('MATERIALS_INSUFFICIENT');
+    // The city is authoritative. Older callers may only have a logistics snapshot.
+    const live = cityRecord?.city_id === army.location_city_id ? cityRecord.stockpile?.MATERIALS : undefined;
+    const available = Number(live ?? state.city_logistics[army.location_city_id]?.material_stock ?? 0);
+    if (!Number.isFinite(available) || available < preview.materials_cost) fail('MATERIALS_INSUFFICIENT');
     if ((state.factions[army.faction].mobilizable_manpower || 0) < preview.mobilizable_manpower_cost) fail('MOBILIZABLE_MANPOWER_INSUFFICIENT');
     let next = executeArmyAction(state, armyId, actionType, config);
     Object.assign(next.field_armies[armyId], preview.after);
     next.factions[army.faction].treasury -= preview.treasury_cost;
     next.factions[army.faction].mobilizable_manpower -= preview.mobilizable_manpower_cost;
-    next.city_logistics[army.location_city_id].material_stock -= preview.materials_cost;
+    next.city_logistics[army.location_city_id].material_stock = available - preview.materials_cost;
     if (actionType === 'FORCED_REQUISITION') {const period=politicalPeriodKey(next),key=`${period}:${army.faction}:FORCED_REQUISITION`;next.forced_requisition_history=next.forced_requisition_history||{};next.forced_requisition_history[key]=(Number(next.forced_requisition_history[key])||0)+1;}
     if (actionType === 'FORCED_CONSCRIPTION') {
       const history = next.forced_recruitment_history[preview.period_key] || {total:0,cities:{}};

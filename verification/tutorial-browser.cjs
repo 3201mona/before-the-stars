@@ -401,29 +401,29 @@ async function commandRun(p,side,mode,step,click,snapshot,take){
   const before=await snapshot();
   await p.locator('#next-month').click({force:true});
   assert.equal(await snapshot(),before); assert(!await p.locator('#routine-order-confirm').isVisible());
-  await marker(chief).click(); await step('cmd-recruit');
-  await click('guide-strip-back'); await step('cmd-chief');
-  await marker(chief).click(); await step('cmd-recruit');
-  assert.match(await p.locator('#commander-name').innerText(),new RegExp(initial.commanders[chief.commander_id].name));
-  await p.locator('[data-army-action="REGULAR_RECRUITMENT"]').click(); await confirmOrder('cmd-recruit');
-  await p.locator('[data-army-action="REGULAR_RECRUITMENT"]').click(); await step('cmd-order-confirm');
-  await shot('recruit-confirm','#routine-order-execute');
-  await click('routine-order-execute'); await step('cmd-recruit-result'); await counter(2);
-  let s=await state();
-  assert(s.field_armies[chief.id].manpower>chief.manpower);
-  assert(s.field_armies[chief.id].acted_this_month);
-  assert(s.action_log.some(a=>a.type==='ARMY_IMPROVED'&&a.army_id===chief.id&&a.improvement==='REGULAR_RECRUITMENT'));
-  assert.match(await copy(),/2コマンド/); await shot('recruited','#army-manpower');
-  await click('guide-next'); await step('cmd-recruit-close'); await click('army-modal-close'); await step('cmd-second');
-  await shot('second','.field-army-marker[data-army-id="'+second.id+'"]');
-  await marker(second).click(); await step('cmd-train');
-  await p.locator('[data-army-action="TRAINING"]').click(); await confirmOrder('cmd-train');
-  await p.locator('[data-army-action="TRAINING"]').click(); await step('cmd-order-confirm');
-  await click('routine-order-execute'); await step('cmd-train-result'); await counter(1);
-  s=await state(); assert(s.field_armies[second.id].training>second.training); assert(s.field_armies[second.id].acted_this_month);
-  assert.match(await copy(),/1コマンド/); await shot('trained','#army-training');
-  await click('guide-next'); await step('cmd-city'); await click('army-modal-close'); await step('cmd-form-map');
-  await click('guide-next'); await step('cmd-form'); await click('guide-back'); await step('cmd-form-map'); await click('guide-next'); await step('cmd-form');
+  const orders=side==='PATRIOT'?['recruit','train']:['train','recruit'];
+  let s;
+  for(const [i,unit] of [chief,second].entries()){
+   const key='cmd-'+orders[i],training=orders[i]==='train',kind=training?'TRAINING':'REGULAR_RECRUITMENT';
+   const button=p.locator('[data-army-action="'+kind+'"]');
+   if(i)await shot('second','.field-army-marker[data-army-id="'+unit.id+'"]');
+   await marker(unit).click();await step(key);
+   await click('guide-strip-back');await step(i?'cmd-second':'cmd-chief');
+   await marker(unit).click();await step(key);
+   assert.match(await p.locator('#commander-name').innerText(),new RegExp(initial.commanders[unit.commander_id].name));
+   await button.click();await confirmOrder(key);
+   await button.click();await step('cmd-order-confirm');
+   await shot(orders[i]+'-confirm','#routine-order-execute');
+   await click('routine-order-execute');await step(key+'-result');await counter(2-i);
+   s=await state();
+   const stat=training?'training':'manpower';
+   assert(s.field_armies[unit.id][stat]>unit[stat]&&s.field_armies[unit.id].acted_this_month);
+   assert(s.action_log.some(a=>a.type==='ARMY_IMPROVED'&&a.army_id===unit.id&&a.improvement===kind));
+   assert((await copy()).includes((2-i)+'コマンド'));
+   await shot(training?'trained':'recruited','#army-'+stat);
+   await click('guide-next');await step(i?'cmd-city':key+'-close');await click('army-modal-close');await step(i?'cmd-form-map':'cmd-second');
+  }
+   await click('guide-next'); await step('cmd-form');
   await shot('formation','#field-army-formation-global');
   await click('field-army-formation-global'); await step('cmd-reserve');
   await click('guide-strip-back'); await step('cmd-form');
@@ -452,8 +452,9 @@ async function commandRun(p,side,mode,step,click,snapshot,take){
   await click('next-month'); await step('cmd-end-confirm');
   await click('routine-order-execute');
   await p.waitForFunction(()=>!document.querySelector('#bts-guide.command-lesson'));
-  console.log('COMMAND PASS',side,mode,'3→2→1→0', 'recruit',chief.manpower,'→',s.field_armies[chief.id].manpower,
-    'training',second.training,'→',s.field_armies[second.id].training,'formed',chosen,army.manpower,army.location_city_id);
+  const [recruited,trained]=side==='PATRIOT'?[chief,second]:[second,chief];
+  console.log('COMMAND PASS',side,mode,'3→2→1→0', 'recruit',recruited.manpower,'→',s.field_armies[recruited.id].manpower,
+    'training',trained.training,'→',s.field_armies[trained.id].training,'formed',chosen,army.manpower,army.location_city_id);
   // The opponent may initiate battle and require human decisions before July.
   // Inspect the real flow, without bypassing the engine or injecting states.
   for(let i=0;i<160;i++){

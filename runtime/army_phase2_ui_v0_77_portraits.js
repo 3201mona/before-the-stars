@@ -117,6 +117,7 @@
       nextCityState.cities[cityId].stockpile.MATERIALS=out.state.city_logistics[cityId].material_stock;state=out.state;
       try{window.__cityCommandUI.setState(nextCityState);}catch(syncError){state=priorMilitaryState;window.__cityCommandUI?.setState?.(priorCityState);throw syncError;}
       markCityBenefitUsed(cityId,'GARRISON_FORMED');closeGarrisonEditor();render();window.__cityCommandUI?.refreshMilitaryStatus?.(cityId);window.__cityCommandUI?.addLog(`${cityName}で都市守備隊${troops.toLocaleString()}名を編成。軍資金${out.treasury_cost.toLocaleString()}・物資${out.materials_cost.toLocaleString()}・動員可能数を使用。`,'result','守備隊編成');
+      try{window.__gameSFX?.play?.('status_up');}catch(soundError){console.warn('Garrison SFX unavailable',soundError);}
     }catch(error){garrisonBox.hidden=false;$('garrison-error').textContent=`実行不可：${garrisonErrorLabel(error.message)}`;}
   }
   function renderCityArmies(cityId){

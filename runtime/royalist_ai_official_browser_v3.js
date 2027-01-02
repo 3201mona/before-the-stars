@@ -371,13 +371,17 @@ function missionRows(m,c,plan){
  // the detached commander can still perform local security in the same month.
  if(Civil.currentMonthOpinionCount(m,'BRITISH')===0&&treasury>=1200){
   const reserve=Math.max(700,Math.min(1500,treasury*.18));const boardCash={...m,current_faction:'BRITISH'};
+  const population=cities.reduce((n,x)=>n+x.bases.population,0)||1;
   let best=null;
   for(const city of cities)for(const tier of ['SMALL','MEDIUM','LARGE'])try{
    const p=E.previewOpinionCampaign(boardCash,c,city.city_id,tier,F,null);if(p.before<=p.after||treasury-p.treasury_cost<reserve)continue;
    const hypothetical={...c,cities:{...c.cities,[city.city_id]:{...city,politics:{...city.politics,independence_support:p.after}}}};
-   const after=P.stateSummaries(hypothetical,PC).find(x=>x.colony_id===data.state),effect=Math.max(0,data.opinion-Number(after?.opinion||data.opinion));
-   if(effect<.7)continue;
-   const finishes=after?.vote==='BRITISH',postGap=Math.max(0,Number(after?.opinion||100)-39.9),secured=control(m,city.city_id)==='BRITISH';
+   // Compare contributions before rounding. Only the actual state vote uses rounded opinion.
+   const after=P.stateSummaries(hypothetical,PC).find(x=>x.colony_id===data.state);
+   if(!after)continue;
+   const finishes=after.vote==='BRITISH',effect=(p.before-p.after)*city.bases.population/population;
+   if(!finishes&&(effect<.7||after.opinion>=data.opinion))continue;
+   const postGap=Math.max(0,after.opinion-39.9),secured=control(m,city.city_id)==='BRITISH';
    // A tier is valuable when it saves several military command turns;
    // expensive tier spam with a tiny remaining gap is discouraged.
    const score=65+effect*7.2+(finishes?36:0)+Math.min(9,Math.max(0,6-postGap)*1.5)+(secured?7:0)-p.treasury_cost/33;
@@ -610,6 +614,7 @@ const Garrison=require('./garrison_strategy_v1.js');
 const ReserveFormation=require('./reserve_formation_strategy_v1.js');
 const VotePortfolio=require('./royalist_vote_portfolio_v1.js');
 const LateVote=require('./royalist_late_vote_strategy_v1.js');
+const {compareFrontPlans,regionalFronts,regionalReview,reviewMoves}=require('./front_review_v1.js')('BRITISH');
 const Operations=require('./operational_command_v1.js');
 const copy=x=>JSON.parse(JSON.stringify(x));
 const period=m=>m.calendar.year+'-'+String(m.calendar.month).padStart(2,'0');
@@ -747,143 +752,8 @@ function navalCandidates(m,c){
  }
  return result;
 }
-// A2: bounded one-month follow-up. Value mobile options, not another charge for lost stars.
-// A3: mutually exclusive catchments, recalculated on demand, not persistent commands.
-// A5: compare the leading ordinary retreat with legal, one-command relief.
-function reliefReview(m,c,f,rows,run){
- const move=rows[0]?.action;
- if(move?.type!=='MOVE'||move.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE')return;
- const id=move.origin,city=c.cities[id];
- if(!city||P.militaryControl(m,id,political)!==f)return;
- const now=Crisis.directThreat(m,c,f,id).ratio;
- if(now<1.30||!Number.isFinite(now))return;
- const local=a=>a.type!=='MOVE'&&a.city===id;
- const help=(a,r)=>a.type==='MOVE'&&a.target===id&&a.origin!==id&&
-  a.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE'&&r.departure?.safe&&!r.departure.exchange?.pivot&&
-  r.departure.origin_ratio<1&&!(a.ids||[]).includes(Crisis.chiefArmy(m,f)?.id);
- const opts=['FORM','RECRUIT','GARRISON','MOVE'].flatMap(t=>rows.filter(r=>r.score>0&&r.operational_readiness?.admissible!==false&&r.action.type===t&&(local(r.action)||help(r.action,r))).slice(0,2));
- const engine={army:E,naval:N,political:P,phaseConfig:phase,politicalConfig:political,cityConfig,battle:require('../runtime/battle_engine_v0_74_retreat.js')};
- const stars=Number(city.politics.political_importance)||0;
- const stake=stars*(P.supportFaction(city.politics.independence_support,political)===f?4:2)+(city.geography.is_port?6:0);
- const clone=x=>JSON.parse(JSON.stringify(x));
- for(const r of opts){
-  let result;
-  try{result=run(clone(m),clone(c),clone(r.action),engine);}catch{continue;}
-  const v=result.military||result.state,b=result.cities||c;
-  if(!v||v.factions[f].commands_remaining!==m.factions[f].commands_remaining-1)continue;
-  const months=Logistics.balanceFor(v,b,id)?.months;
-  if(!(months>=2))continue;
-  const direct=Crisis.directThreat(v,b,f,id),future=Crisis.nextTurnThreat(v,b,f,id);
-  if(!direct.origin||direct.ratio>=1||future.ratio>=1.30)continue;
-  if(r.action.type==='MOVE'&&Crisis.nextTurnThreat(v,b,f,r.action.origin).ratio>=1.30)continue;
-  const margin=Math.min(1,(1-direct.ratio)/.20,(1.30-future.ratio)/.30);
-  const credit=stake*margin;
-  r.relief={now,after:direct.ratio,next:future.ratio,months,credit,original:r.score};
-  r.score+=credit;
- }
- rows.sort((a,b)=>b.score-a.score);
-}
-function regionalFronts(m,c){
- const zone=id=>({ME:1,NH:1,MA:1,RI:1,CT:1,NY:2,NJ:2,PA:2,DE:2,MD:2,VA:3,NC:3,SC:3,GA:3})[c.cities[id]?.state_id];
- const loc=new Map();
- for(const u of Object.values(m.field_armies)){
-  if(u.faction!=='BRITISH'||!(u.manpower>0)||u.battle_id||!zone(u.location_city_id))continue;
-  const id=u.location_city_id;if(!loc.has(id))loc.set(id,[]);
-  loc.get(id).push(u);
- }
- const main=Crisis.chiefArmy(m,'BRITISH')?.location_city_id;
- if(!zone(main))return [];
- const used=new Set(),covered=new Set(),fronts=[];
- function reserve(id){
-  const ring=[id,...Crisis.landNeighbors(c,id)].filter(x=>!covered.has(x));
-  const units=ring.flatMap(x=>loc.get(x)||[]);
-  if(id!==main&&(units.length<2||units.reduce((s,u)=>s+u.manpower,0)<2000))return;
-  fronts.push({id,zone:zone(id),ring,units:units.map(u=>u.id)});
-  used.add(zone(id));for(const x of ring)covered.add(x);
- }
- reserve(main);
- const ranked=[];
- for(const [id,group] of loc){
-  const city=c.cities[id],stars=+city.politics.political_importance;
-  if(used.has(zone(id))||covered.has(id)||stars<3||P.militaryControl(m,id,political)!=='BRITISH')continue;
-  const own=P.supportFaction(city.politics.independence_support,political)==='BRITISH';
-  if(!own&&!city.geography.is_port)continue;
-  ranked.push({id,value:stars*4+(own?10:0)+(city.geography.is_port?5:0)+Math.min(8,group.reduce((s,u)=>s+u.manpower,0)/500)});
- }
- ranked.sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id));
- for(const x of ranked)if(!used.has(zone(x.id))&&!covered.has(x.id))reserve(x.id);
- return fronts;
-}
-// A secondary plan may only refine a move already chosen by A2.
-// Do not create actions, compete with HQ, or promote an inadmissible row.
-function regionalReview(m,c,rows){
- const top=rows[0],a=top?.action;
- if(a?.type!=='MOVE'||!top.departure?.exchange||!a.ids?.length)return;
- const fronts=regionalFronts(m,c),front=fronts.slice(1).find(x=>x.id===a.origin);
- if(!front||fronts[0].ring.includes(a.target)&&a.strategic_reason!=='PRESERVE_THREATENED_FIELD_FORCE')return;
- const ex=top.departure.exchange, danger=Crisis.directThreat(m,c,'BRITISH',a.origin).ratio;
- const local=rows.filter(r=>r.action.origin===a.origin&&r.action.type==='MOVE'&&r.departure?.exchange&&r.operational_readiness?.admissible!==false);
- let pick,mode;
- if(danger>=1.30&&ex.canHold<.2&&ex.forceShare<.99){
-  // One evacuation order instead of two: same or safer destination, sustainable logistics.
-  const safe=local.filter(r=>r.departure.exchange.forceShare>=.999&&a.ids.every(x=>r.action.ids.includes(x))&&
-    r.operational_readiness?.stage==='SUSTAINABLE'&&r.departure.target_ratio<=Math.min(1,top.departure.target_ratio+.02)&&
-    (r.action.target===a.target||front.ring.includes(r.action.target)&&r.action.route==='MOVE'));
-  const hqUrgent=fronts[0].ring.includes(a.target)&&Crisis.directThreat(m,c,'BRITISH',a.target).ratio>=1;
-  const grade=r=>r.score+(r.action.route==='MOVE'&&front.ring.includes(r.action.target)&&!hqUrgent?18:0);
-  pick=safe.filter(r=>!hqUrgent||r.action.target===a.target).sort((x,y)=>grade(y)-grade(x))[0];
-  if(!pick||grade(pick)+Math.min(36,20*danger)<top.score)return;
-  mode='EVACUATE_TOGETHER';
- }else if(ex.canHold>.65&&ex.pivot&&ex.months>=2){
-  // With a defensible base, prefer a smaller move serving the same objective.
-  pick=local.find(r=>r.action.target===a.target&&r.score>=top.score-12&&!r.departure.exchange.pivot&&r.departure.origin_ratio<1&&r.departure.target_ratio<1&&r.operational_readiness?.stage==='SUSTAINABLE');
-  if(!pick)return;
-  mode='KEEP_SCREEN';
- }else return;
- pick.regional_review={mode,center:front.id,previous:pick.score};
- pick.score=top.score+.01;
- rows.splice(rows.indexOf(pick),1);rows.unshift(pick);
-}
-
-function compareFrontPlans(m,c,rows){
- const snap=Crisis.buildSnapshot(m,c,'BRITISH'),id=snap.hqCityId;
- if(!id||snap.crisisTriggered)return;
- const group=Object.values(m.field_armies).filter(x=>x.faction==='BRITISH'&&x.location_city_id===id&&x.manpower>0&&!x.battle_id);
- const senior=u=>['総司令官','方面軍司令官'].includes(m.commanders[u.commander_id]?.role);
- if(group.length<2||!group.some(senior))return;
- const mass=group.reduce((s,x)=>s+x.manpower,0), clamp=x=>Math.max(0,Math.min(1,x));
- const next=snap.nextTurnEnemyToFriendlyPowerRatio, now=snap.enemyToFriendlyPowerRatio;
- const supply=Logistics.balanceFor(m,c,id)?.months??0;
- const history=m.ai_strategy_state.BRITISH, last=history.frontForecast;
- const month=m.calendar.year*12+m.calendar.month;
- // Compare observed pressure trend with feasible recruitment, not the number of legal attack targets.
- const prior=last?.id===id&&last.month===month?last.prior:last?.id===id&&last.month===month-1?last.pressure:null;
- const pressure=now*mass;
- history.frontForecast={id,month,pressure,prior};
- const growth=prior?Math.max(-.08,Math.min(.15,(pressure-prior)/mass)):0;
- const gain=Math.max(0,...rows.filter(r=>r.action.city===id&&r.action.type==='RECRUIT').map(r=>Math.max(0,(r.field_value?.mission?.before_threat||0)-(r.field_value?.mission?.after_threat||0))));
- const projection=Math.max(now,next+growth-gain);
- const weight=clamp((1.10-projection)/.13)*clamp((supply-1)/1.5)*clamp((now-.34)/.30);
- if(!weight)return;
- for(const row of rows){
-  const a=row.action,ex=row.combat_value?.departure?.exchange||row.departure?.exchange;
-  let delta=0;
-  if(a.origin===id&&ex&&!ex.relief&&['ATTACK','MOVE'].includes(a.type)){
-   const left=group.filter(u=>!(a.ids||[]).includes(u.id));
-   const commandLoss=left.length<2||!left.some(senior);
-   const targetChief=Object.values(m.field_armies).some(u=>u.faction==='PATRIOT'&&u.location_city_id===a.target&&m.commanders[u.commander_id]?.role==='総司令官');
-   const option=commandLoss?Math.min(18,6*(group.length-1)):0;
-   const followup=ex.local?0:Math.min(12,4+8*ex.forceShare);
-   delta=-weight*(option+followup)*(targetChief?.12:ex.local?.45:1);
-  }else if(a.city===id&&row.field_value&&['TRAINING','RECRUIT'].includes(a.type)){
-   const mission=row.field_value.mission;
-   const improvement=Math.max(0,(mission?.before_threat||0)-(mission?.after_threat||0));
-   delta=weight*(Math.min(10,improvement*550)+(senior(m.field_armies[a.army_id])?4:0)+2);
-  }
-  if(delta){row.score+=delta;row.front_plan={projection,growth,gain,weight,delta};}
- }
-}
-function valuePlan(m,c,normal,allowRepair=true){
+function valuePlan(m,c,normal,snapshot){
+ const allowRepair=!!snapshot;
  const goalPlan=ensureFirstVoteCampaign(m,c),lateVote=LateVote.assess(m,c);
  const votes=P.voteTally(c,political).BRITISH;
  let rows=(normal.candidates||[]).filter(row=>row.action?.type!=='OPINION').map(row=>({...row,action:{...row.action}}));
@@ -895,7 +765,7 @@ function valuePlan(m,c,normal,allowRepair=true){
  Civil.applyStrategicBalance(m,c,'BRITISH',rows);
  rows=Garrison.applyPolicy(m,c,'BRITISH',rows);
  const firstVoteCampaign=applyFirstVoteCampaignWeights(m,c,rows,goalPlan);
- if(allowRepair)compareFrontPlans(m,c,rows);
+ if(allowRepair)compareFrontPlans(m,c,rows,snapshot);
  const votePortfolio=VotePortfolio.mixRows(m,c,rows);
  VotePortfolio.addCandidates(m,c,rows);
  LateVote.mixRows(m,c,rows,lateVote);
@@ -909,7 +779,7 @@ function valuePlan(m,c,normal,allowRepair=true){
  const evaluated=require('./operational_readiness_v1.js').applyRows(m,c,'BRITISH',[...dedup.values()]);ReserveFormation.preferEquivalentFlexibleFormation(m,c,'BRITISH',evaluated);
  if(allowRepair)LateVote.prioritize(m,c,evaluated.filter(row=>row.score>0),lateVote);
  const candidates=evaluated.filter(row=>row.score>0).sort((a,b)=>b.score-a.score);
- if(allowRepair){reliefReview(m,c,'BRITISH',candidates,executeNonBattle);regionalReview(m,c,candidates);}
+ if(allowRepair)reviewMoves(m,c,candidates,executeNonBattle);
  return {...normal,readiness_rejections:evaluated.filter(r=>r.operational_readiness?.admissible===false),candidates,choice:candidates[0]||null,firstVoteCampaign,votePortfolio,lateVote};
 }
 function operationalCandidates(m,c){
@@ -921,24 +791,29 @@ function operationalCandidates(m,c){
   Logistics.reweightRows(m,c,'BRITISH',crisisRows);
   const viable=require('./operational_readiness_v1.js').applyRows(m,c,'BRITISH',TrustPolicy.applyRows(m,c,'BRITISH',Garrison.applyPolicy(m,c,'BRITISH',crisisRows)).filter(row=>row.score>0&&available(m,row))).filter(row=>row.score>0).sort((a,b)=>b.score-a.score);
   if(viable.length)return {profile,lifecycle:{breakthrough_crisis:crisis.assessment},candidates:viable,choice:viable[0],voteTargets:[]};
-  const normal=valuePlan(m,c,base.operationalCandidates(m,c),false);
+  const normal=valuePlan(m,c,base.operationalCandidates(m,c),null);
   const chiefId=Crisis.chiefArmy(m,'BRITISH')?.id;
   const secondary=normal.candidates.filter(row=>row.action?.type!=='GARRISON'&&(!['ATTACK','MOVE'].includes(row.action?.type)||!(row.action.ids||[]).includes(chiefId))).map(row=>({...row,action:{...row.action,strategic_reason:'BREAKTHROUGH_CRISIS_SECONDARY'}}));
   return {...normal,profile,lifecycle:{breakthrough_crisis:crisis.assessment},candidates:secondary,choice:secondary[0]||null};
  }
- const normal=valuePlan(m,c,base.operationalCandidates(m,c));
- return {...normal,lifecycle:{...(normal.lifecycle||{}),breakthrough_crisis:crisis.assessment,first_vote_campaign:normal.firstVoteCampaign||null,vote_portfolio:normal.votePortfolio||null,late_vote_strategy:normal.lateVote||null}};
+ const normal=valuePlan(m,c,base.operationalCandidates(m,c),crisis.assessment.snapshot);
+ const plan={...normal,lifecycle:{...(normal.lifecycle||{}),breakthrough_crisis:crisis.assessment,first_vote_campaign:normal.firstVoteCampaign||null,vote_portfolio:normal.votePortfolio||null,late_vote_strategy:normal.lateVote||null}};
+ const compare=window.BTS_AI_LAYER_TRIAL?window.BTS_AI_LAYER_TRIAL.connect:Operations.connectVoteGoal;
+ return compare?.(m,c,'BRITISH',plan)??plan;
 }
 function chooseAction(m,c){
  if((m.factions?.BRITISH?.commands_remaining||0)<1)return null;
  const continuation=require('./normal_operations_v1.js').continuation(m,'BRITISH');
  if(continuation)return continuation;
  const p=operationalCandidates(m,c),a=p.choice?.action||null;
+ Crisis.commitAssessment(m,'BRITISH',p.lifecycle?.breakthrough_crisis);
  if(a&&p.choice?.operational_readiness){const v=p.choice.operational_readiness;a.readiness_decision={stage:v.stage,blockers:v.blockers||[],unknowns:v.unknowns||[],score_delta:v.score_delta||0};}
- Operations.noteMissions(m,c,'BRITISH',[...(p.candidates||[]),...(p.readiness_rejections||[])],a);
- Operations.noteAction(m,'BRITISH',a);
- if(a){if(a.strategic_reason==='BREAKTHROUGH_CRISIS')Crisis.noteChosenAction(m,'BRITISH',a,c);else if(a.strategic_reason==='BREAKTHROUGH_CRISIS_SECONDARY')Crisis.noteSecondaryAction(m,'BRITISH');else Crisis.noteNormalAction(m,'BRITISH');}
- else if(p.lifecycle?.breakthrough_crisis?.active)Crisis.noteNoLegalCrisisAction(m,'BRITISH');
+ Operations.stageOrder(m,c,'BRITISH',p,a,(dest,actual)=>{
+  if(actual.strategic_reason==='BREAKTHROUGH_CRISIS')Crisis.noteChosenAction(dest,'BRITISH',actual,c);
+  else if(actual.strategic_reason==='BREAKTHROUGH_CRISIS_SECONDARY')Crisis.noteSecondaryAction(dest,'BRITISH');
+  else Crisis.noteNormalAction(dest,'BRITISH');
+ });
+ if(!a&&p.lifecycle?.breakthrough_crisis?.active)Crisis.noteNoLegalCrisisAction(m,'BRITISH');
  return a;
 }
 function strategicMode(m,c){const a=Crisis.assess(m,c,'BRITISH');return a.active?'BREAKTHROUGH_CRISIS':base.strategicMode(m,c);}
@@ -953,7 +828,7 @@ function executeNonBattle(m,c,a,engines){
  if(['RECRUIT','TRAINING'].includes(a?.type)&&a.kind){const out=engines.army.improveFieldArmy(m,a.army_id,a.kind,engines.phaseConfig,c.cities[a.city]),cities=copy(c),city=cities.cities[a.city];city.stockpile.MATERIALS-=out.result.materials_cost;city.politics.independence_support=Math.max(0,Math.min(100,city.politics.independence_support+(out.result.support_change||0)));city.politics.public_cooperation=Math.max(0,Math.min(100,city.politics.public_cooperation+(out.result.cooperation_change||0)));return{military:out.state,cities,kind:a.type,city_id:a.city};}
  return base.executeNonBattle(m,c,a,engines);
 }
-module.exports={...base,regionalFronts,regionalReview,chooseAction,operationalCandidates,strategicMode,defenseDecision,explainPlan,executeNonBattle,crossSwapPenalty,Crisis,TrustPolicy,navalCandidates,ensureFirstVoteCampaign,firstVoteCampaignMetrics,applyFirstVoteCampaignWeights,OFFICIAL_AI_REVISION:'2026-10-23-POST2-VOTE-LADDER',OFFICIAL_AI_BASELINE:'2026-09-30-V9-LOGISTICS-CIVIL-NAVAL-FIRST-VOTE-OFFICIAL'};
+module.exports={...base,Operations,regionalFronts,regionalReview,chooseAction,operationalCandidates,strategicMode,defenseDecision,explainPlan,executeNonBattle,crossSwapPenalty,Crisis,TrustPolicy,navalCandidates,ensureFirstVoteCampaign,firstVoteCampaignMetrics,applyFirstVoteCampaignWeights,OFFICIAL_AI_REVISION:'2026-10-23-POST2-VOTE-LADDER',OFFICIAL_AI_BASELINE:'2026-09-30-V9-LOGISTICS-CIVIL-NAVAL-FIRST-VOTE-OFFICIAL'};
 };
 modules['AI_OFFICIAL_CURRENT/political_strategy_official_v1.js']=function(require,module,exports){
 // Political strategy shared by the official AI development baseline.

@@ -98,6 +98,9 @@ for(const s of [
   for(const [id,where] of [[s.initial,s.origin],[s.reinforcement,s.supportOrigin],[s.senior,s.supportOrigin],[s.enemy,s.target]]){
     Object.assign(m.field_armies[id],{location_city_id:where,manpower:3000,morale:75,acted_this_month:false,battle_id:null});
   }
+  // Isolate the 3,000 vs 3,000 field engagement from the opening city's garrison.
+  Object.assign(m.garrisons[s.target],{manpower:0,faction:null});
+  c.cities[s.target].garrison.troops=0;
   // Make the senior unavailable for this turn: only an ordinary relief column
   // is eligible for the AI to consider after the first battle round.
   m.field_armies[s.senior].acted_this_month=true;

@@ -30,7 +30,10 @@
     const view=createView(), events=new AbortController(), opts={signal:events.signal};
     const capture={...opts,capture:true};
     let phase='intro', page, confirming=false, frame=0, finished=false;
-    let recruitment, training, formed, selectedMarker=null;
+    const recruit={kind:'REGULAR_RECRUITMENT',label:'通常募兵',id:'cmd-recruit'};
+    const train={kind:'TRAINING',label:'訓練',id:'cmd-train'};
+    const orders=side==='PATRIOT'?[recruit,train]:[train,recruit];
+    let index=0, improved, formed, selectedMarker=null;
     const beginning=initial.next_action_sequence;
     const resize=new ResizeObserver(schedule);
     const changes=new MutationObserver(schedule);
@@ -59,10 +62,10 @@
       }
       clearMarker();
       const nav={
-        'cmd-count':['1 / 4',false],'cmd-chief':['2 / 4',true],'cmd-recruit':['3 / 4',true],
-        'cmd-second':['1 / 3',false],'cmd-train':['2 / 3',true],
+        'cmd-count':['1 / 4',false],'cmd-chief':['2 / 4',true],[orders[0].id]:['3 / 4',true],
+        'cmd-second':['1 / 3',false],[orders[1].id]:['2 / 3',true],
         'cmd-form-map':['1 / 4',false],'cmd-form':['2 / 4',true],'cmd-reserve':['3 / 4',true],
-        'cmd-form-blocked':['3 / 4',true],'cmd-order-confirm':[phase==='recruit'?'4 / 4':phase==='train'?'3 / 3':'4 / 4',true],
+        'cmd-form-blocked':['3 / 4',true],'cmd-order-confirm':[phase==='order'&&index?'3 / 3':'4 / 4',true],
         'cmd-formed':['1 / 4',false],'cmd-zero':['2 / 4',true],
         'cmd-end':['3 / 4',true],'cmd-end-confirm':['4 / 4',true]
       }[next.id];
@@ -97,15 +100,11 @@
       if (!valid(s,side)) return close();
       if (phase==='unavailable') return view.layout();
       const records=history(s), remaining=count(s,side);
-      if (phase==='recruit') {
-        const result=records.find(a=>a.type==='ARMY_IMPROVED'&&a.improvement==='REGULAR_RECRUITMENT'&&a.army_id===chief.id);
-        if (result&&remaining===2&&!visible(routine)) { recruitment=result; phase='recruit-result'; }
-        else if (remaining!==3) return unavailable();
-      }
-      if (phase==='train') {
-        const result=records.find(a=>a.type==='ARMY_IMPROVED'&&a.improvement==='TRAINING'&&a.army_id===second.id);
-        if (result&&remaining===1&&!visible(routine)) { training=result; phase='train-result'; }
-        else if (remaining!==2) return unavailable();
+      if (phase==='order') {
+        const army=index?second:chief;
+        const result=records.find(a=>a.type==='ARMY_IMPROVED'&&a.improvement===orders[index].kind&&a.army_id===army.id);
+        if (result&&remaining===2-index&&!visible(routine)) { improved=result; phase='order-result'; }
+        else if (remaining!==3-index) return unavailable();
       }
       if (phase==='form') {
         const result=records.find(a=>a.type==='FIELD_ARMY_FORMED'&&a.city_id===formationSite.location_city_id);
@@ -128,31 +127,32 @@
           return show(detail('cmd-count','毎月のコマンド',
             'それでは実際に都市や部隊に命令を出していきますよぉ、将軍。\n毎月使えるコマンドは**3回**。命令を実行すると1回分を消費します。まずは部隊を強くしてみましょう。',
             '#phase2-current','6月'));
-        case 'recruit':
-          if (visible(armyModal)) return show(compact('cmd-recruit','部隊コマンドの「通常募兵」を押してください',
-            '[data-army-action="REGULAR_RECRUITMENT"]','#army-modal-close'));
-          return show(action('cmd-chief','第1命令：通常募兵',
-            '**'+city(chief)+'**に駐屯している**'+name(chief)+'**が総司令官、あなたですねぇ。\nまずは'+(side==='PATRIOT'?'ワシントン':'ゲージ')+'の部隊の兵を増やしてみましょう。地図上の部隊の旗を押してみましょう。',marker(chief.id),'2 / 4',{hint:'地図上の部隊の旗をタップ／クリック'}));
-        case 'recruit-result': {
-          const p=recruitment.preview;
-          return show(detail('cmd-recruit-result','募兵が完了しました',
-            (side==='PATRIOT'?'さすがは人望のお厚い将軍、お見事です。':'お見事です、将軍。')+'兵数が**'+fmt(p.after.manpower-p.before.manpower)+'名増えました**。\n募兵数は将軍の**人望**と都市の**民衆協力度**次第。**補給**に長ければ軍資金も物資も節約できます。新兵が加わると練度も変わりますよぉ。残り**2コマンド**です。',
-            visible(armyModal)?'#army-manpower':'#phase2-current','1 / 3'));
+        case 'order': {
+          const {id,label,kind}=orders[index];
+          if (visible(armyModal)) return show(compact(id,'部隊コマンドの「'+label+'」を押してください',
+            '[data-army-action="'+kind+'"]','#army-modal-close'));
+          const purpose=kind==='TRAINING'?'訓練で練度と士気を高めましょう。':'通常募兵で兵を増やしましょう。';
+          if (!index) return show(action('cmd-chief','第1命令：'+label,
+            '**'+city(chief)+'**に駐屯している**'+name(chief)+'**が総司令官、あなたですねぇ。\nまずは地図上のご自身の旗を押して、'+purpose,
+            marker(chief.id),'2 / 4',{hint:'地図上の部隊の旗をタップ／クリック'}));
+          return show(action('cmd-second','第2命令：'+label,
+            '行動済みの部隊には今月もう命令できません。次は別の部隊です。\n**'+city(second)+'**の**'+name(second)+'**の旗を押し、'+purpose,
+            marker(second.id),'1 / 3',{hint:'地図上の部隊の旗をタップ／クリック'}));
         }
-        case 'recruit-close':
-          if (visible(armyModal)) return show(compact('cmd-recruit-close','部隊詳細を「閉じる」で戻りましょう','#army-modal-close'));
-          phase='train'; return sync();
-        case 'train':
-          if (visible(armyModal)) return show(compact('cmd-train','部隊コマンドの「訓練」を押してください',
-            '[data-army-action="TRAINING"]','#army-modal-close'));
-          return show(action('cmd-second','第2命令：訓練',
-            '行動済みの部隊には今月もう命令できません。次は別の部隊です。\n**'+city(second)+'**の**'+name(second)+'**の旗を押し、訓練で練度と士気を高めましょう。',marker(second.id),'1 / 3',{hint:'地図上の部隊の旗をタップ／クリック'}));
-        case 'train-result': {
-          const p=training.preview;
-          return show(detail('cmd-train-result','訓練が完了しました',
-            '練度が**'+p.before.training+' → '+p.after.training+'**、士気が**'+p.before.morale+' → '+p.after.morale+'**になりました。\n残りは**1コマンド**。最後に**新しい軍を編成**いたしましょう。',
-            visible(armyModal)?'#army-training':'#phase2-current','2 / 3'));
+        case 'order-result': {
+          const {id,kind}=orders[index],p=improved.preview;
+          const next=index?'残りは**1コマンド**。最後に**新しい軍を編成**いたしましょう。':'残り**2コマンド**です。';
+          const progress=index?'2 / 3':'1 / 3';
+          if (kind==='TRAINING') return show(detail(id+'-result','訓練が完了しました',
+            '練度が**'+p.before.training+' → '+p.after.training+'**、士気が**'+p.before.morale+' → '+p.after.morale+'**になりました。\n'+next,
+            visible(armyModal)?'#army-training':'#phase2-current',progress));
+          return show(detail(id+'-result','募兵が完了しました',
+            (side==='PATRIOT'?'さすがは人望のお厚い将軍、お見事です。':'お見事です、将軍。')+'兵数が**'+fmt(p.after.manpower-p.before.manpower)+'名増えました**。\n募兵数は将軍の**人望**と都市の**民衆協力度**次第。**補給**に長ければ軍資金も物資も節約できます。新兵が加わると練度も変わりますよぉ。'+next,
+            visible(armyModal)?'#army-manpower':'#phase2-current',progress));
         }
+        case 'order-close':
+          if (visible(armyModal)) return show(compact(orders[index].id+'-close','部隊詳細を「閉じる」で戻りましょう','#army-modal-close'));
+          index++; phase='order'; return sync();
         case 'city':
           if (visible(armyModal)) return show(compact('cmd-city','部隊詳細を閉じて地図に戻りましょう','#army-modal-close'));
           phase='form-map'; return sync();
@@ -210,9 +210,8 @@
       }
       if(id!=='guide-next')return;
       if(confirming||phase==='unavailable')return close();
-      if(phase==='intro')phase='recruit';
-      else if(phase==='recruit-result')phase='recruit-close';
-      else if(phase==='train-result')phase='city';
+      if(phase==='intro')phase='order';
+      else if(phase==='order-result')phase=index?'city':'order-close';
       else if(phase==='form-map'){
         window.__cityCommandUI.selectCity(formationSite.location_city_id);
         document.querySelector('[data-info-tab="city"]')?.click();

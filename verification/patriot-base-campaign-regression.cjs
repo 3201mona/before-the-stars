@@ -20,7 +20,7 @@ function get(){const m=clone(snap.military),c=clone(snap.cities);m.current_facti
  const totals=E.logisticsTroopsByCity(m),cons=E.logisticsConsumptionTroopsByCity(m,ctx.PHASE2_CONFIG).totals||{};
  for(const [id,city] of Object.entries(c.cities)){city.politics.military_control=P.militaryControl(m,id,PC);city.garrison={...city.garrison,troops:Number(m.garrisons?.[id]?.manpower)||0};city.stationed_field_army_troops=totals[id]||0;city.stationed_field_army_consumption_troops=cons[id]||0;}
  return{m,c};}
-function ok(label,predicate,data){assert.ok(predicate,label);console.log('PASS',label,JSON.stringify(data||{}));}
+let checks=0;function ok(label,predicate,data){assert.ok(predicate,label);checks++;console.log('PASS',label,JSON.stringify(data||{}));}
 const {m,c}=get(),before=JSON.stringify(m),beforeC=JSON.stringify(c),goal=T.evaluate(m,c);
 ok('Five-plus votes activates a meaningful British base objective',goal.active&&goal.votes>=5&&goal.target==='NC_02'&&goal.phase==='APPROACH_BASE',{votes:goal.votes,target:goal.target,ranked:goal.ranked});
 ok('Enemy commander is not selected for a forced-win campaign',goal.ranked.every(x=>!x.enemy_chief));
@@ -30,7 +30,30 @@ const moves=approach.map(r=>({ids:r.action.ids,score:r.score,departure:r.departu
 T.apply(m,c,raw.candidates,goal);
 const changed=approach.filter(r=>r.patriot_base_campaign?.role==='ADVANCE_TO_ASSAULT_BASE');
 console.log('AUDIT southern staging MOVE rows',JSON.stringify({raw:moves,boosted:approach.map(r=>({ids:r.action.ids,score:r.score,campaign:r.patriot_base_campaign}))}));
-ok('Whole safe maneuver group earns preference, not an exposed single detachment',changed.length>0&&changed.every(x=>x.patriot_base_campaign.bonus<=66&&x.action.ids.length>1),changed.map(x=>({score:x.score,ids:x.action.ids})));
+// Two opposing juniors cannot combine, but either can raid the unguarded port.
+// Check both the actual saved board and positive controls for safe staging.
+const full=moves.find(r=>r.ids.length===2);
+ok('Enemy solo attack exposes the vacated origin and suppresses the advance bonus',
+ full?.departure.exchange.vacant&&full.departure.exchange.before>0&&full.departure.target_ratio>0&&
+ full.score<=20&&changed.length===0,{score:full?.score,threat:full?.departure.exchange.before});
+for(const guard of [true,false]){
+ const q=get();
+ if(guard){
+  q.m.garrisons.NC_04={...q.m.garrisons.NC_04,faction:'PATRIOT',manpower:200};
+  q.c.cities.NC_04.garrison.troops=200;
+ }else for(const army of Object.values(q.m.field_armies)){
+  if(army.location_city_id==='NC_02'&&army.faction==='BRITISH')army.morale=9;
+ }
+ const stageGoal=T.evaluate(q.m,q.c);
+ assert.equal(stageGoal.target,goal.target);
+ const rows=Normal.operationalCandidates(q.m,q.c,'PATRIOT').candidates.filter(r=>
+   r.action.type==='MOVE'&&r.action.origin==='NC_04'&&r.action.target==='NC_03');
+ T.apply(q.m,q.c,rows,stageGoal);
+ const promoted=rows.filter(x=>x.patriot_base_campaign?.role==='ADVANCE_TO_ASSAULT_BASE');
+ ok(guard?'Guarded port permits a group advance':'Ineligible enemy forces permit a group advance',
+  rows.some(x=>x.action.ids.length===1)&&promoted.length===1&&promoted[0].action.ids.length===2&&
+  promoted[0].patriot_base_campaign.bonus===66, promoted.map(x=>({score:x.score,ids:x.action.ids})));
+}
 const mk=(type,origin,target,ids,route)=>({score:60,action:{type,origin,target,ids,route}});
 const a=mk('ATTACK','NC_03','NC_02',['ARM_PAT_LEE'],'ATTACK'),no=mk('ATTACK','MA_03','NH_03',['ARM_PAT_WASHINGTON'],'ATTACK');
 const sea=mk('MOVE','NC_04','NC_03',['ARM_PAT_LEE'],'SEA_MOVE');
@@ -106,7 +129,7 @@ const viableGoal=T.evaluate(remote.m,viableSea),seaMove={score:60,departure:{saf
 ok('Recovered naval control shifts the campaign from patrol to bridgehead preparation',viableGoal.phase==='SEA_BRIDGEHEAD_PREPARATION'&&viableGoal.naval.arrival_rate>=.85,viableGoal);
 T.apply(remote.m,viableSea,[seaMove],viableGoal);
 ok('Only a safe high-arrival amphibious bridgehead receives strategy support',seaMove.score>60);
-console.log('PASS patriot base campaign: 25 focused tests');
+console.log('PASS patriot base campaign',checks,'focused tests');
 if(process.env.BTS_PROBE_GAME_SNAPSHOT){const d=JSON.parse(require('./read-ai-source.cjs')(process.env.BTS_PROBE_GAME_SNAPSHOT,'utf8'));
  const p=d.military,c=d.cities,pair=Object.values(p.field_armies||{}).filter(a=>a.faction==='PATRIOT'&&a.location_city_id==='NC_03').map(a=>a.id),move={type:'MOVE',ids:pair,origin:'NC_03',target:'NC_02',route:'MOVE'};
  const normal=Normal.operationalCandidates(p,c,'PATRIOT'),patriot=ctx.PatriotAiTurn.operationalCandidates(p,c);

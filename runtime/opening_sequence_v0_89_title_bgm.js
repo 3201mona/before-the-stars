@@ -12,11 +12,10 @@
       "speaker": "CHIEF",
       "lines": [
         "諸君、あの船が見えるか。",
-        "百五十年ほど前、|厳冬のニューイングランドに|降り立った人々は、|遠い本国を当てにすることもできなかった。",
-        "*自ら土地を拓き、自らを治め、|信仰と共に生き抜く。*",
+        "百五十年ほど前、|厳冬のニューイングランドに|降り立った人々は、|遠い本国を|当てにすることもできなかった。",
+        "*自ら土地を拓き、|自らを治め、|信仰と共に生き抜く。*",
         "我らが父祖たる彼らの気風は、|今も我々に受け継がれている。"
-      ],
-      "balance": true
+      ]
     },
     {
       "date": "1763年以後",
@@ -25,12 +24,11 @@
       "speaker": "CHIEF",
       "lines": [
         "父祖の時代から時は流れ、|七年戦争を終えた英国は、|その膨大な戦費を賄うため|我々にも負担を求めてきた。",
-        "本国議会に我々の代表は一人もいない。",
-        "すべては旧大陸の都合にすぎないにもかかわらず、|我々に税を課すというのだ。",
+        "本国議会に|我々の代表は一人もいない。",
+        "すべては旧大陸の都合に|すぎないにもかかわらず、|我々に税を課すというのだ。",
         "ならば答えは一つだ。",
         "*「代表なくして課税なし！」*"
-      ],
-      "balance": true
+      ]
     },
     {
       "date": "1770年3月",
@@ -38,9 +36,9 @@
       "image": "assets/opening/03_boston_massacre.png",
       "speaker": "CHIEF",
       "lines": [
-        "ボストンのあの夜を、諸君も覚えているだろう。",
-        "英軍兵士が群衆に向けて発砲し、五人の市民が命を落とした。",
-        "この知らせが各地に伝わるにつれ、英国への不信は怒りへと変わっていった。"
+        "ボストンのあの夜を、|諸君も覚えているだろう。",
+        "英軍兵士が|群衆に向けて発砲し、|五人の市民が命を落とした。",
+        "この知らせが各地に伝わるにつれ、|英国への不信は|怒りへと変わっていった。"
       ]
     },
     {
@@ -49,10 +47,10 @@
       "image": "assets/opening/04_boston_tea_party.png",
       "speaker": "CHIEF",
       "lines": [
-        "ボストンの人々は、茶法に抗議し、積み荷の茶をことごとく港に投げ捨てた。",
-        "そもそも、茶にいくらの税がかかるかという話ではない。",
-        "誰がその税を決めるのか。これこそが重要なのだ。",
-        "*我々自身の意志こそが重要なのだ。*"
+        "ボストンの人々は、|茶法に抗議し、|積み荷の茶をことごとく|港に投げ捨てた。",
+        "そもそも、茶にいくらの税が|かかるかという話ではない。",
+        "誰がその税を決めるのか。|これこそが重要なのだ。",
+        "*我々自身の意志こそが|重要なのだ。*"
       ]
     },
     {
@@ -61,11 +59,11 @@
       "image": "assets/opening/05_boston_port_closed.png",
       "speaker": "CHIEF",
       "lines": [
-        "英国はついにボストン港を閉鎖した。",
-        "マサチューセッツを孤立させれば、反抗の火は消える|――本国議会はそう考えたようだ。",
+        "英国はついに|ボストン港を閉鎖した。",
+        "マサチューセッツを|孤立させれば、|反抗の火は消える|――本国議会は|そう考えたようだ。",
         "だが、結果はどうだったか。",
-        "各地の代表者たちは集い、マサチューセッツを支えることを決断、|ここにおいて大陸会議が開かれたのだ。",
-        "*我々は共に助け合い、英国と向き合う道を選んだのだ！*"
+        "各地の代表者たちは集い、|マサチューセッツを|支えることを決断、|ここにおいて|大陸会議が開かれたのだ。",
+        "*我々は共に助け合い、|英国と向き合う道を選んだのだ！*"
       ]
     },
     {
@@ -74,9 +72,9 @@
       "image": "assets/opening/06_june_1775_standoff.png",
       "speaker": "CHIEF",
       "lines": [
-        "この四月、レキシントンとコンコードで、ついに銃火が交わされた。",
-        "ゲージ将軍率いる英軍はボストンに集結している。|我が軍もウスターを中心に戦列を整えつつある。",
-        "十三植民地を結び、自由を勝ち取る。",
+        "この四月、|レキシントンとコンコードで、|ついに銃火が交わされた。",
+        "ゲージ将軍率いる英軍は|ボストンに集結している。|我が軍もウスターを中心に|戦列を整えつつある。",
+        "十三植民地を結び、|自由を勝ち取る。",
         "*諸君、ここからが我々の戦いだ！*"
       ]
     }
@@ -88,9 +86,9 @@
       "image": "assets/opening/01_pilgrim_arrival.png",
       "lines": [
         "将軍、あの船をご覧ください。",
-        "百五十年ほど前、国王の臣民たちは大西洋を渡り、|北米の厳しい土地に新たな共同体を築きました。",
-        "*本国の商船が物資を運び、海軍が航路を守る。*",
-        "そうして植民地は、帝国の重要な一部へと成長してきたのです。"
+        "百五十年ほど前、|国王の臣民たちは|大西洋を渡り、|北米の厳しい土地に|新たな共同体を築きました。",
+        "*本国の商船が物資を運び、|海軍が航路を守る。*",
+        "そうして植民地は、|帝国の重要な一部へと|成長してきたのです。"
       ]
     },
     {
@@ -98,23 +96,22 @@
       "title": "帝国を守る代償",
       "image": "assets/opening/02_imperial_taxation.png",
       "lines": [
-        "七年戦争で、本国はフランスを退け、北米植民地を守りました。",
-        "そのために費やした戦費は莫大なものです。",
-        "*植民地にその一部の負担を求めたい、*",
-        "この議会の要求はもっともなものと存じます。",
-        "ところが、これが思いのほか大きな反発を招きました。"
+        "七年戦争で、|本国はフランスを退け、|北米植民地を守りました。",
+        "そのために費やした戦費は|莫大なものです。",
+        "*植民地にその一部の負担を|求めたい、*",
+        "この議会の要求は|もっともなものと存じます。",
+        "ところが、これが思いのほか|大きな反発を招きました。"
       ]
     },
     {
       "date": "1770年3月",
       "title": "ボストンの衝突",
       "image": "assets/opening/03_boston_massacre.png",
-      "balance": true,
       "lines": [
-        "ボストンでは、かねてより|群衆と守備兵の衝突が絶えませんでした。",
-        "そしてあの夜、混乱の中で発砲が起こり、|五人の市民が命を落としました。",
+        "ボストンでは、かねてより|群衆と守備兵の衝突が|絶えませんでした。",
+        "そしてあの夜、|混乱の中で発砲が起こり、|五人の市民が命を落としました。",
         "まことに不幸な事件です。",
-        "ですが、急進派はこれを見逃さず、大いに利用しました。",
+        "ですが、急進派はこれを見逃さず、|大いに利用しました。",
         "*事件は各地に伝えられ、|軍への不信が一気に広まったのです。*"
       ]
     },
@@ -123,10 +120,10 @@
       "title": "踏みにじられた法",
       "image": "assets/opening/04_boston_tea_party.png",
       "lines": [
-        "覆面の一団が商船へ押し入り、東インド会社の茶を海へ投げ捨てました。",
-        "これが合法な抗議でありましょうか？",
-        "*私有財産と議会の権威が公然と否定されたのです。*",
-        "本国が秩序回復に動くのは当然のことでしょう。"
+        "覆面の一団が商船へ押し入り、|東インド会社の茶を|海へ投げ捨てました。",
+        "これが合法な抗議で|ありましょうか？",
+        "*私有財産と議会の権威が|公然と否定されたのです。*",
+        "本国が秩序回復に動くのは|当然のことでしょう。"
       ]
     },
     {
@@ -134,10 +131,10 @@
       "title": "ボストン港の封鎖",
       "image": "assets/opening/05_boston_port_closed.png",
       "lines": [
-        "議会は強圧諸法を定め、損害が償われるまでボストン港を閉鎖することとしました。",
-        "ところが、植民地の各委員会はかえって連携を強め、|大陸会議を開き、",
-        "各地で民兵の組織を進めだしたのです。",
-        "*将軍、もはやボストンだけの騒ぎではありません。*"
+        "議会は強圧諸法を定め、|損害が償われるまで|ボストン港を|閉鎖することとしました。",
+        "ところが、植民地の各委員会は|かえって連携を強め、|大陸会議を開き、",
+        "各地で民兵の組織を|進めだしたのです。",
+        "*将軍、もはやボストンだけの|騒ぎではありません。*"
       ]
     },
     {
@@ -146,11 +143,11 @@
       "image": "assets/opening/06_june_1775_standoff.png",
       "speaker": "CHIEF",
       "lines": [
-        "*そうだ、もはや一都市だけの問題ではない。*",
-        "レキシントンとコンコードでは、武装民兵が国王軍へと銃を向けた。",
-        "いま我が軍はボストンを確保している。|反乱軍はウスター方面に集結しつつある。",
+        "*そうだ、もはや一都市だけの|問題ではない。*",
+        "レキシントンとコンコードでは、|武装民兵が国王軍へと|銃を向けた。",
+        "いま我が軍は|ボストンを確保している。|反乱軍はウスター方面に|集結しつつある。",
         "すぐさま街道と港を押さえよ。",
-        "*植民地に国王陛下の秩序を取り戻すのだ！*"
+        "*植民地に国王陛下の|秩序を取り戻すのだ！*"
       ]
     }
   ]
@@ -181,8 +178,8 @@
     .opening-speech{min-width:0}
     .opening-speaker-name{color:var(--side);font-size:16px;font-weight:700;line-height:1.3;letter-spacing:.045em}
     .opening-speaker-text{margin-top:5px;font-size:var(--words);line-height:1.48;line-break:strict;overflow-wrap:break-word;color:#fcf4df}
-    .opening-speaker-text .verse{display:block;text-wrap:balance}
-    @media(min-width:651px){.opening-speaker-text .clause{display:inline-block;max-width:100%}}
+    .opening-speaker-text .verse{display:flow-root;text-wrap:balance}
+    .opening-speaker-text .clause{display:inline-block;max-width:100%}
     .opening-speaker-text strong{font-weight:700;color:#ffdc82}
     .opening-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 16px;background:#0b1114}
     .opening-actions button{box-sizing:border-box;cursor:pointer;min-height:42px;margin:0;padding:8px 17px;font-size:16px;border:1px solid #ad9656;background:#203443;color:#fff8e9}
@@ -219,15 +216,13 @@
     }
     @media(max-width:650px){
       #opening-sequence-screen{padding:5px}
-      .opening-card{height:min(870px,calc(100dvh - 10px));--words:16px;--profile:76px;--speech:284px}
+      .opening-card{height:min(870px,calc(100dvh - 10px));--words:16px;--profile:76px;--speech:296px}
       .opening-header{grid-template-columns:1fr auto;gap:2px;padding:6px 10px}
       .opening-title{grid-column:1/-1;grid-row:1;font-size:23px}
       .opening-faction,.opening-progress{grid-row:2;font-size:12px}
       .opening-dialogue{display:block;padding:12px}
       .opening-speaker-portrait{width:var(--profile);float:left;margin:0 12px 4px 0}
       .opening-scene-image.arrival{object-position:24% 49%}
-      .opening-speaker-text .verse:not(.balanced){text-wrap:pretty}
-      .opening-speaker-text .balanced .clause{display:inline-block;max-width:100%}
       .opening-speaker-name{font-size:15px}
       .opening-actions{padding:7px;gap:6px}
       .opening-actions button,.opening-actions button:not(#opening-return-title){min-width:0;padding:6px 9px;font-size:14px}
@@ -235,12 +230,39 @@
       .opening-scene-label{bottom:6px;font-size:17px}
     }
     @media(max-width:450px){
-      .opening-card{--speech:311px;--words:15.5px;--profile:70px}
+      .opening-card{--speech:311px;--words:clamp(14px,3.9vw,15.5px);--profile:clamp(58px,15vw,70px)}
       .opening-dialogue{padding:10px}
+      .opening-speaker-text{line-height:1.40}
     }
     @media(max-width:360px){
       .opening-card{--speech:320px;--words:14px;--profile:58px}
       .opening-actions button{font-size:13px;padding-inline:6px}
+    }
+    @media(max-width:959px) and (max-height:519px) and (max-aspect-ratio:4/3){
+      .opening-card{min-height:0;--speech:min(60dvh,255px);--profile:58px;--words:14px}
+      .opening-dialogue{padding:5px 9px}
+      .opening-speaker-text{line-height:1.32}
+      .opening-header{min-height:33px}
+      .opening-title{font-size:18px}
+      .opening-actions{padding:3px 8px}
+    }
+    /* Short landscape screens need both the illustration and the whole speech. */
+    @media(max-height:519px) and (min-aspect-ratio:4/3){
+      #opening-sequence-screen{padding:5px}
+      #opening-sequence-screen .opening-card{height:calc(100dvh - 10px);min-height:0;--art:38%;--profile:clamp(48px,8vw,74px);--words:clamp(13px,min(2.16vw,4.1dvh),16px)}
+      #opening-sequence-screen .opening-header{grid-template-columns:1fr auto 1fr;min-height:34px;padding:3px 9px;gap:4px}
+      #opening-sequence-screen .opening-header>*{grid-row:1;grid-column:auto}
+      #opening-sequence-screen .opening-title{font-size:clamp(17px,2.9vw,23px)}
+      #opening-sequence-screen .opening-faction,#opening-sequence-screen .opening-progress{font-size:12px}
+      .opening-scene{inset:0 calc(100% - var(--art)) 0 0;transition:right .4s ease-out}
+      #opening-sequence-screen.establish .opening-scene{right:0}
+      .opening-scene-label{gap:6px;font-size:16px;bottom:5px}
+      .opening-scene-label::before,.opening-scene-label::after{width:12%}
+      #opening-sequence-screen .opening-dialogue{display:block;inset:0 0 0 var(--art);height:auto;border-left:1px solid #b69c5e;border-top:0;padding:6px 8px}
+      .opening-speaker-portrait{width:var(--profile);float:left;margin:0 9px 3px 0}
+      .opening-speaker-name{font-size:var(--words)}
+      #opening-sequence-screen .opening-speaker-text{margin-top:3px;line-height:1.35}
+      #opening-sequence-screen .opening-actions{padding:3px 8px}
     }
     @media(prefers-reduced-motion:reduce){
       #opening-sequence-screen *{transition:none!important;transform:none!important}
@@ -282,7 +304,7 @@
     text.replaceChildren();
     for(const line of scene.lines){
       const row=document.createElement('span');
-      row.className=scene.balance?'verse balanced':'verse';
+      row.className='verse';
       line.split('*').forEach((s,i)=>{
         if(!s)return;
         const target=i%2?document.createElement('strong'):row;
